@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csstudy.backend.mapper.AnswerMapper">
+
+    <!-- 표 answers 의 한 줄을 Answer 객체로 옮기는 규칙 -->
+    <resultMap id="base" type="com.csstudy.backend.entity.Answer">
+        <id property="id" column="id"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="feedback" column="feedback"/>
+        <result property="matchedKeywords" column="matched_keywords"/>
+        <result property="missedKeywords" column="missed_keywords"/>
+        <result property="score" column="score"/>
+        <result property="userAnswer" column="user_answer"/>
+        <association property="question" column="question_id" select="com.csstudy.backend.mapper.QuestionMapper.findById"/>
+        <association property="user" column="user_id" select="com.csstudy.backend.mapper.UserMapper.findById"/>
+    </resultMap>
+
+    <sql id="columns">id, created_at, feedback, matched_keywords, missed_keywords, question_id, score, user_id, user_answer</sql>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        insert into answers (created_at, feedback, matched_keywords, missed_keywords, question_id, score, user_id, user_answer)
+        values (#{createdAt}, #{feedback}, #{matchedKeywords}, #{missedKeywords}, #{question.id}, #{score}, #{user.id}, #{userAnswer})
+    </insert>
+
+    <update id="update">
+        update answers
+        set feedback = #{feedback},
+            matched_keywords = #{matchedKeywords},
+            missed_keywords = #{missedKeywords},
+            question_id = #{question.id},
+            score = #{score},
+            user_id = #{user.id},
+            user_answer = #{userAnswer}
+        where id = #{id}
+    </update>
+
+    <select id="findById" resultMap="base">
+        select <include refid="columns"/> from answers where id = #{id}
+    </select>
+
+    <select id="findAll" resultMap="base">
+        select <include refid="columns"/> from answers order by id
+    </select>
+
+    <select id="count" resultType="long">
+        select count(*) from answers
+    </select>
+
+    <select id="existsById" resultType="boolean">
+        select count(*) > 0 from answers where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from answers where id = #{id}
+    </delete>
+
+    <delete id="deleteAll">
+        delete from answers
+    </delete>
+
+    <!-- 여기부터는 이 매퍼에만 있는 질의 -->
+
+    <select id="findByQuestionIdOrderByCreatedAtDesc" resultMap="base">
+        select <include refid="columns"/> from answers
+        where question_id = #{questionId}
+        order by created_at desc
+    </select>
+
+    <select id="findByQuestionIdAndUserIdOrderByCreatedAtDesc" resultMap="base">
+        select <include refid="columns"/> from answers
+        where question_id = #{questionId} and user_id = #{userId}
+        order by created_at desc
+    </select>
+
+    <select id="findByUserIdOrderByCreatedAtDesc" resultMap="base">
+        select <include refid="columns"/> from answers
+        where user_id = #{userId}
+        order by created_at desc
+    </select>
+
+    <select id="findAverageScoreByQuestionId" resultType="java.lang.Double">
+        select avg(score) from answers where question_id = #{questionId}
+    </select>
+
+    <select id="countByScoreGreaterThanEqual" resultType="long">
+        select count(*) from answers where score >= #{score}
+    </select>
+
+    <select id="countByScoreBetween" resultType="long">
+        select count(*) from answers where score between #{minScore} and #{maxScore}
+    </select>
+
+    <select id="countByScoreLessThan" resultType="long">
+        select count(*) from answers where score &lt; #{score}
+    </select>
+
+</mapper>

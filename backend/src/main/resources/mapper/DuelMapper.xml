@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csstudy.backend.mapper.DuelMapper">
+
+    <!-- 표 duels 의 한 줄을 Duel 객체로 옮기는 규칙 -->
+    <resultMap id="base" type="com.csstudy.backend.entity.Duel">
+        <id property="id" column="id"/>
+        <result property="code" column="code"/>
+        <result property="createKey" column="create_key"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="nextCode" column="next_code"/>
+        <result property="open" column="is_open"/>
+        <result property="questionIds" column="question_ids"/>
+        <result property="title" column="title"/>
+    </resultMap>
+
+    <sql id="columns">id, code, create_key, created_at, next_code, is_open, question_ids, title</sql>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        insert into duels (code, create_key, created_at, next_code, is_open, question_ids, title)
+        values (#{code}, #{createKey}, #{createdAt}, #{nextCode}, #{open}, #{questionIds}, #{title})
+    </insert>
+
+    <update id="update">
+        update duels
+        set code = #{code},
+            create_key = #{createKey},
+            created_at = #{createdAt},
+            next_code = #{nextCode},
+            is_open = #{open},
+            question_ids = #{questionIds},
+            title = #{title}
+        where id = #{id}
+    </update>
+
+    <select id="findById" resultMap="base">
+        select <include refid="columns"/> from duels where id = #{id}
+    </select>
+
+    <select id="findAll" resultMap="base">
+        select <include refid="columns"/> from duels order by id
+    </select>
+
+    <select id="count" resultType="long">
+        select count(*) from duels
+    </select>
+
+    <select id="existsById" resultType="boolean">
+        select count(*) > 0 from duels where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from duels where id = #{id}
+    </delete>
+
+    <delete id="deleteAll">
+        delete from duels
+    </delete>
+
+    <!-- 여기부터는 이 매퍼에만 있는 질의 -->
+
+    <select id="findByCode" resultMap="base">
+        select <include refid="columns"/> from duels where code = #{code}
+    </select>
+
+    <!-- 잠근 뒤의 값을 봐야 하므로 같은 트랜잭션에서 앞서 읽어 둔 결과(1차 캐시)를 쓰지 않는다 -->
+    <select id="findForUpdate" resultMap="base" flushCache="true">
+        select <include refid="columns"/> from duels where code = #{code} for update
+    </select>
+
+    <select id="existsByCode" resultType="boolean">
+        select count(*) > 0 from duels where code = #{code}
+    </select>
+
+    <select id="findByCreateKey" resultMap="base">
+        select <include refid="columns"/> from duels where create_key = #{createKey}
+    </select>
+
+    <select id="findTop20ByOpenTrueAndCreatedAtAfterOrderByCreatedAtDesc" resultMap="base">
+        select <include refid="columns"/> from duels
+        where is_open = true and created_at > #{after}
+        order by created_at desc
+        limit 20
+    </select>
+
+    <update id="updateNextCode">
+        update duels set next_code = #{nextCode} where id = #{id}
+    </update>
+
+</mapper>

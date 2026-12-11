@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csstudy.backend.mapper.AuthTokenMapper">
+
+    <!-- 표 auth_tokens 의 한 줄을 AuthToken 객체로 옮기는 규칙 -->
+    <resultMap id="base" type="com.csstudy.backend.entity.AuthToken">
+        <id property="id" column="id"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="tokenHash" column="token_hash"/>
+        <association property="user" column="user_id" select="com.csstudy.backend.mapper.UserMapper.findById"/>
+    </resultMap>
+
+    <sql id="columns">id, created_at, token_hash, user_id</sql>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        insert into auth_tokens (created_at, token_hash, user_id)
+        values (#{createdAt}, #{tokenHash}, #{user.id})
+    </insert>
+
+    <update id="update">
+        update auth_tokens
+        set token_hash = #{tokenHash},
+            user_id = #{user.id}
+        where id = #{id}
+    </update>
+
+    <select id="findById" resultMap="base">
+        select <include refid="columns"/> from auth_tokens where id = #{id}
+    </select>
+
+    <select id="findAll" resultMap="base">
+        select <include refid="columns"/> from auth_tokens order by id
+    </select>
+
+    <select id="count" resultType="long">
+        select count(*) from auth_tokens
+    </select>
+
+    <select id="existsById" resultType="boolean">
+        select count(*) > 0 from auth_tokens where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from auth_tokens where id = #{id}
+    </delete>
+
+    <delete id="deleteAll">
+        delete from auth_tokens
+    </delete>
+
+    <!-- 여기부터는 이 매퍼에만 있는 질의 -->
+
+    <select id="findByTokenHash" resultMap="base">
+        select <include refid="columns"/> from auth_tokens where token_hash = #{tokenHash}
+    </select>
+
+    <delete id="deleteByTokenHash">
+        delete from auth_tokens where token_hash = #{tokenHash}
+    </delete>
+
+    <delete id="deleteAllForUser">
+        delete from auth_tokens where user_id = #{userId}
+    </delete>
+
+</mapper>

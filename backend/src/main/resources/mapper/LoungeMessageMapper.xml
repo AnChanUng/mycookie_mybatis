@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csstudy.backend.mapper.LoungeMessageMapper">
+
+    <!-- 표 lounge_messages 의 한 줄을 LoungeMessage 객체로 옮기는 규칙 -->
+    <resultMap id="base" type="com.csstudy.backend.entity.LoungeMessage">
+        <id property="id" column="id"/>
+        <result property="clientId" column="client_id"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="ipHash" column="ip_hash"/>
+        <result property="nickname" column="nickname"/>
+        <result property="text" column="text"/>
+        <result property="visitorId" column="visitor_id"/>
+    </resultMap>
+
+    <sql id="columns">id, client_id, created_at, ip_hash, nickname, text, visitor_id</sql>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        insert into lounge_messages (client_id, created_at, ip_hash, nickname, text, visitor_id)
+        values (#{clientId}, #{createdAt}, #{ipHash}, #{nickname}, #{text}, #{visitorId})
+    </insert>
+
+    <update id="update">
+        update lounge_messages
+        set client_id = #{clientId},
+            ip_hash = #{ipHash},
+            nickname = #{nickname},
+            text = #{text},
+            visitor_id = #{visitorId}
+        where id = #{id}
+    </update>
+
+    <select id="findById" resultMap="base">
+        select <include refid="columns"/> from lounge_messages where id = #{id}
+    </select>
+
+    <select id="findAll" resultMap="base">
+        select <include refid="columns"/> from lounge_messages order by id
+    </select>
+
+    <select id="count" resultType="long">
+        select count(*) from lounge_messages
+    </select>
+
+    <select id="existsById" resultType="boolean">
+        select count(*) > 0 from lounge_messages where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from lounge_messages where id = #{id}
+    </delete>
+
+    <delete id="deleteAll">
+        delete from lounge_messages
+    </delete>
+
+    <!-- 여기부터는 이 매퍼에만 있는 질의 -->
+
+    <select id="findByOrderByIdDesc" resultMap="base">
+        select <include refid="columns"/> from lounge_messages order by id desc limit #{limit}
+    </select>
+
+    <select id="findByVisitorIdAndClientId" resultMap="base">
+        select <include refid="columns"/> from lounge_messages where visitor_id = #{visitorId} and client_id = #{clientId}
+    </select>
+
+    <delete id="deleteByCreatedAtBefore">
+        delete from lounge_messages where created_at &lt; #{cutoff}
+    </delete>
+
+</mapper>

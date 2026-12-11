@@ -1,0 +1,29 @@
+# 의존성과 빌드 결과
+node_modules/
+dist/
+.gradle/
+build/
+
+# 환경 변수
+.env
+.env.*
+!.env.example
+*.log
+logs/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# 로컬 DB 파일과 백업
+backend/data/
+*.mv.db
+*.lock.db
+*.trace.db
+*.dump
+
+# OS
+.DS_Store
+Thumbs.db
+__pycache__/

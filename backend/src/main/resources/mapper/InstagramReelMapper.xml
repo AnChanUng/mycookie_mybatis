@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csstudy.backend.reels.InstagramReelMapper">
+
+    <!-- 표 instagram_reels 의 한 줄을 InstagramReel 객체로 옮기는 규칙 -->
+    <resultMap id="base" type="com.csstudy.backend.reels.InstagramReel">
+        <id property="id" column="id"/>
+        <result property="fetchedAt" column="fetched_at"/>
+        <result property="mediaId" column="media_id"/>
+        <result property="permalink" column="permalink"/>
+        <result property="publishedAt" column="published_at"/>
+        <result property="views" column="views"/>
+        <result property="viewsAt" column="views_at"/>
+    </resultMap>
+
+    <sql id="columns">id, fetched_at, media_id, permalink, published_at, views, views_at</sql>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        insert into instagram_reels (fetched_at, media_id, permalink, published_at, views, views_at)
+        values (#{fetchedAt}, #{mediaId}, #{permalink}, #{publishedAt}, #{views}, #{viewsAt})
+    </insert>
+
+    <update id="update">
+        update instagram_reels
+        set fetched_at = #{fetchedAt},
+            media_id = #{mediaId},
+            permalink = #{permalink},
+            published_at = #{publishedAt},
+            views = #{views},
+            views_at = #{viewsAt}
+        where id = #{id}
+    </update>
+
+    <select id="findById" resultMap="base">
+        select <include refid="columns"/> from instagram_reels where id = #{id}
+    </select>
+
+    <select id="findAll" resultMap="base">
+        select <include refid="columns"/> from instagram_reels order by id
+    </select>
+
+    <select id="count" resultType="long">
+        select count(*) from instagram_reels
+    </select>
+
+    <select id="existsById" resultType="boolean">
+        select count(*) > 0 from instagram_reels where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from instagram_reels where id = #{id}
+    </delete>
+
+    <delete id="deleteAll">
+        delete from instagram_reels
+    </delete>
+
+    <!-- 여기부터는 이 매퍼에만 있는 질의 -->
+
+    <select id="findByMediaId" resultMap="base">
+        select <include refid="columns"/> from instagram_reels where media_id = #{mediaId}
+    </select>
+
+    <select id="findAllByOrderByPublishedAtDesc" resultMap="base">
+        select <include refid="columns"/> from instagram_reels
+        order by published_at desc
+        limit #{limit}
+    </select>
+
+</mapper>

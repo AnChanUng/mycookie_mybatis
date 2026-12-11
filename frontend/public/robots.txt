@@ -1,0 +1,7 @@
+# 모든 공개 화면을 검색에 연다. 1회용 메일 링크만 막는다
+User-agent: *
+Allow: /
+Disallow: /auth/
+Disallow: /newsletter/
+
+Sitemap: https://mycookie.dev/sitemap.xml

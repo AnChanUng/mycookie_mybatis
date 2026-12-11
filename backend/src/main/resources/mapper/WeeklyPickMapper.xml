@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csstudy.backend.news.WeeklyPickMapper">
+
+    <!-- 표 news_weekly_picks 의 한 줄을 WeeklyPick 객체로 옮기는 규칙 -->
+    <resultMap id="base" type="com.csstudy.backend.news.WeeklyPick">
+        <id property="id" column="id"/>
+        <result property="articleId" column="article_id"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="rank" column="pick_rank"/>
+        <result property="reason" column="reason"/>
+        <result property="topics" column="topics"/>
+        <result property="weekStart" column="week_start"/>
+    </resultMap>
+
+    <sql id="columns">id, article_id, created_at, pick_rank, reason, topics, week_start</sql>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        insert into news_weekly_picks (article_id, created_at, pick_rank, reason, topics, week_start)
+        values (#{articleId}, #{createdAt}, #{rank}, #{reason}, #{topics}, #{weekStart})
+    </insert>
+
+    <update id="update">
+        update news_weekly_picks
+        set article_id = #{articleId},
+            pick_rank = #{rank},
+            reason = #{reason},
+            topics = #{topics},
+            week_start = #{weekStart}
+        where id = #{id}
+    </update>
+
+    <select id="findById" resultMap="base">
+        select <include refid="columns"/> from news_weekly_picks where id = #{id}
+    </select>
+
+    <select id="findAll" resultMap="base">
+        select <include refid="columns"/> from news_weekly_picks order by id
+    </select>
+
+    <select id="count" resultType="long">
+        select count(*) from news_weekly_picks
+    </select>
+
+    <select id="existsById" resultType="boolean">
+        select count(*) > 0 from news_weekly_picks where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from news_weekly_picks where id = #{id}
+    </delete>
+
+    <delete id="deleteAll">
+        delete from news_weekly_picks
+    </delete>
+
+    <!-- 여기부터는 이 매퍼에만 있는 질의 -->
+
+    <select id="findByWeekStartOrderByRankAsc" resultMap="base">
+        select <include refid="columns"/> from news_weekly_picks
+        where week_start = #{weekStart}
+        order by pick_rank asc
+    </select>
+
+    <select id="existsByWeekStart" resultType="boolean">
+        select count(*) > 0 from news_weekly_picks where week_start = #{weekStart}
+    </select>
+
+    <delete id="deleteWeek">
+        delete from news_weekly_picks where week_start = #{weekStart}
+    </delete>
+
+</mapper>

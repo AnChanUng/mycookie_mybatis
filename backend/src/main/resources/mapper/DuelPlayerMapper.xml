@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csstudy.backend.mapper.DuelPlayerMapper">
+
+    <!-- 표 duel_players 의 한 줄을 DuelPlayer 객체로 옮기는 규칙 -->
+    <resultMap id="base" type="com.csstudy.backend.entity.DuelPlayer">
+        <id property="id" column="id"/>
+        <result property="answered" column="answered"/>
+        <result property="done" column="done"/>
+        <result property="duelCode" column="duel_code"/>
+        <result property="firstReportAt" column="first_report_at"/>
+        <result property="marks" column="marks"/>
+        <result property="nickname" column="nickname"/>
+        <result property="picks" column="picks"/>
+        <result property="score" column="score"/>
+        <result property="seconds" column="seconds"/>
+        <result property="started" column="started"/>
+        <result property="updatedAt" column="updated_at"/>
+        <result property="visitorId" column="visitor_id"/>
+    </resultMap>
+
+    <sql id="columns">id, answered, done, duel_code, first_report_at, marks, nickname, picks, score, seconds, started, updated_at, visitor_id</sql>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        insert into duel_players (answered, done, duel_code, first_report_at, marks, nickname, picks, score, seconds, started, updated_at, visitor_id)
+        values (#{answered}, #{done}, #{duelCode}, #{firstReportAt}, #{marks}, #{nickname}, #{picks}, #{score}, #{seconds}, #{started}, #{updatedAt}, #{visitorId})
+    </insert>
+
+    <update id="update">
+        update duel_players
+        set answered = #{answered},
+            done = #{done},
+            duel_code = #{duelCode},
+            first_report_at = #{firstReportAt},
+            marks = #{marks},
+            nickname = #{nickname},
+            picks = #{picks},
+            score = #{score},
+            seconds = #{seconds},
+            started = #{started},
+            updated_at = #{updatedAt},
+            visitor_id = #{visitorId}
+        where id = #{id}
+    </update>
+
+    <select id="findById" resultMap="base">
+        select <include refid="columns"/> from duel_players where id = #{id}
+    </select>
+
+    <select id="findAll" resultMap="base">
+        select <include refid="columns"/> from duel_players order by id
+    </select>
+
+    <select id="count" resultType="long">
+        select count(*) from duel_players
+    </select>
+
+    <select id="existsById" resultType="boolean">
+        select count(*) > 0 from duel_players where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from duel_players where id = #{id}
+    </delete>
+
+    <delete id="deleteAll">
+        delete from duel_players
+    </delete>
+
+    <!-- 여기부터는 이 매퍼에만 있는 질의 -->
+
+    <select id="findByDuelCode" resultMap="base">
+        select <include refid="columns"/> from duel_players where duel_code = #{duelCode} order by id
+    </select>
+
+    <select id="findByVisitorIdOrderByUpdatedAtDesc" resultMap="base">
+        select <include refid="columns"/> from duel_players where visitor_id = #{visitorId} order by updated_at desc
+    </select>
+
+    <select id="findByDuelCodeAndVisitorId" resultMap="base">
+        select <include refid="columns"/> from duel_players where duel_code = #{duelCode} and visitor_id = #{visitorId}
+    </select>
+
+    <select id="countByDuelCode" resultType="long">
+        select count(*) from duel_players where duel_code = #{duelCode}
+    </select>
+
+</mapper>

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csstudy.backend.mapper.NewsletterSubscriberMapper">
+
+    <!-- 표 newsletter_subscribers 의 한 줄을 NewsletterSubscriber 객체로 옮기는 규칙 -->
+    <resultMap id="base" type="com.csstudy.backend.entity.NewsletterSubscriber">
+        <id property="id" column="id"/>
+        <result property="confirmAttempts" column="confirm_attempts"/>
+        <result property="confirmHash" column="confirm_hash"/>
+        <result property="confirmSentAt" column="confirm_sent_at"/>
+        <result property="confirmedAt" column="confirmed_at"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="deliveryFailures" column="delivery_failures"/>
+        <result property="email" column="email"/>
+        <result property="lastBlogArticleId" column="last_blog_article_id"/>
+        <result property="lastSentOn" column="last_sent_on"/>
+        <result property="nextIndex" column="next_index"/>
+        <result property="setsSent" column="sets_sent"/>
+        <result property="status" column="status"/>
+        <result property="unsubscribeKey" column="unsubscribe_key"/>
+    </resultMap>
+
+    <sql id="columns">id, confirm_attempts, confirm_hash, confirm_sent_at, confirmed_at, created_at, delivery_failures, email, last_blog_article_id, last_sent_on, next_index, sets_sent, status, unsubscribe_key</sql>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        insert into newsletter_subscribers (confirm_attempts, confirm_hash, confirm_sent_at, confirmed_at, created_at, delivery_failures, email, last_blog_article_id, last_sent_on, next_index, sets_sent, status, unsubscribe_key)
+        values (#{confirmAttempts}, #{confirmHash}, #{confirmSentAt}, #{confirmedAt}, #{createdAt}, #{deliveryFailures}, #{email}, #{lastBlogArticleId}, #{lastSentOn}, #{nextIndex}, #{setsSent}, #{status}, #{unsubscribeKey})
+    </insert>
+
+    <update id="update">
+        update newsletter_subscribers
+        set confirm_attempts = #{confirmAttempts},
+            confirm_hash = #{confirmHash},
+            confirm_sent_at = #{confirmSentAt},
+            confirmed_at = #{confirmedAt},
+            delivery_failures = #{deliveryFailures},
+            email = #{email},
+            last_blog_article_id = #{lastBlogArticleId},
+            last_sent_on = #{lastSentOn},
+            next_index = #{nextIndex},
+            sets_sent = #{setsSent},
+            status = #{status},
+            unsubscribe_key = #{unsubscribeKey}
+        where id = #{id}
+    </update>
+
+    <select id="findById" resultMap="base">
+        select <include refid="columns"/> from newsletter_subscribers where id = #{id}
+    </select>
+
+    <select id="findAll" resultMap="base">
+        select <include refid="columns"/> from newsletter_subscribers order by id
+    </select>
+
+    <select id="count" resultType="long">
+        select count(*) from newsletter_subscribers
+    </select>
+
+    <select id="existsById" resultType="boolean">
+        select count(*) > 0 from newsletter_subscribers where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from newsletter_subscribers where id = #{id}
+    </delete>
+
+    <delete id="deleteAll">
+        delete from newsletter_subscribers
+    </delete>
+
+    <!-- 여기부터는 이 매퍼에만 있는 질의 -->
+
+    <select id="findByEmailForUpdate" resultMap="base">
+        select <include refid="columns"/> from newsletter_subscribers where email = #{email} for update
+    </select>
+
+    <select id="findByConfirmHashForUpdate" resultMap="base">
+        select <include refid="columns"/> from newsletter_subscribers where confirm_hash = #{hash} for update
+    </select>
+
+    <select id="findByUnsubscribeKey" resultMap="base">
+        select <include refid="columns"/> from newsletter_subscribers where unsubscribe_key = #{key}
+    </select>
+
+    <select id="countByStatus" resultType="long">
+        select count(*) from newsletter_subscribers where status = #{status}
+    </select>
+
+    <select id="countTaken" resultType="long">
+        select count(*) from newsletter_subscribers
+        where status = 'ACTIVE'
+           or (status = 'PENDING' and confirm_sent_at &gt;= #{since})
+    </select>
+
+    <delete id="deleteUnconfirmedBefore">
+        delete from newsletter_subscribers
+        where (status = 'PENDING' and (confirm_sent_at is null or confirm_sent_at &lt; #{before}))
+           or status = 'UNSUBSCRIBED'
+    </delete>
+
+    <select id="dueOn" resultMap="base">
+        select <include refid="columns"/> from newsletter_subscribers
+        where status = 'ACTIVE'
+          and (last_sent_on is null or last_sent_on &lt; #{today})
+        order by last_sent_on asc nulls first, id asc
+        limit #{limit}
+    </select>
+
+</mapper>

@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csstudy.backend.news.NewsArticleMapper">
+
+    <!-- 표 news_articles 의 한 줄을 NewsArticle 객체로 옮기는 규칙 -->
+    <resultMap id="base" type="com.csstudy.backend.news.NewsArticle">
+        <id property="id" column="id"/>
+        <result property="company" column="company"/>
+        <result property="fetchedAt" column="fetched_at"/>
+        <result property="imageChecked" column="image_checked"/>
+        <result property="imageUrl" column="image_url"/>
+        <result property="publishedAt" column="published_at"/>
+        <result property="sourceKey" column="source_key"/>
+        <result property="sourceName" column="source_name"/>
+        <result property="summary" column="summary"/>
+        <result property="title" column="title"/>
+        <result property="url" column="url"/>
+        <result property="urlHash" column="url_hash"/>
+    </resultMap>
+
+    <sql id="columns">id, company, fetched_at, image_checked, image_url, published_at, source_key, source_name, summary, title, url, url_hash</sql>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        insert into news_articles (company, fetched_at, image_checked, image_url, published_at, source_key, source_name, summary, title, url, url_hash)
+        values (#{company}, #{fetchedAt}, #{imageChecked}, #{imageUrl}, #{publishedAt}, #{sourceKey}, #{sourceName}, #{summary}, #{title}, #{url}, #{urlHash})
+    </insert>
+
+    <update id="update">
+        update news_articles
+        set company = #{company},
+            fetched_at = #{fetchedAt},
+            image_checked = #{imageChecked},
+            image_url = #{imageUrl},
+            published_at = #{publishedAt},
+            source_key = #{sourceKey},
+            source_name = #{sourceName},
+            summary = #{summary},
+            title = #{title},
+            url = #{url},
+            url_hash = #{urlHash}
+        where id = #{id}
+    </update>
+
+    <select id="findById" resultMap="base">
+        select <include refid="columns"/> from news_articles where id = #{id}
+    </select>
+
+    <select id="findAll" resultMap="base">
+        select <include refid="columns"/> from news_articles order by id
+    </select>
+
+    <select id="count" resultType="long">
+        select count(*) from news_articles
+    </select>
+
+    <select id="existsById" resultType="boolean">
+        select count(*) > 0 from news_articles where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from news_articles where id = #{id}
+    </delete>
+
+    <delete id="deleteAll">
+        delete from news_articles
+    </delete>
+
+    <!-- 여기부터는 이 매퍼에만 있는 질의 -->
+
+    <!-- search, countSearch가 함께 쓰는 조건. 값이 없는 조건은 걸지 않는다 -->
+    <sql id="searchWhere">
+        <where>
+            <if test="hiddenNames != null and !hiddenNames.isEmpty()">
+                and source_key not in
+                <foreach collection="hiddenNames" item="name" open="(" separator="," close=")">#{name}</foreach>
+                and company not in
+                <foreach collection="hiddenNames" item="name" open="(" separator="," close=")">#{name}</foreach>
+            </if>
+            <if test="hiddenUrls != null and !hiddenUrls.isEmpty()">
+                and url not in
+                <foreach collection="hiddenUrls" item="hiddenUrl" open="(" separator="," close=")">#{hiddenUrl}</foreach>
+            </if>
+            <if test="sourceKeys != null">
+                <choose>
+                    <when test="sourceKeys.isEmpty()">and 1 = 0</when>
+                    <otherwise>
+                        and source_key in
+                        <foreach collection="sourceKeys" item="key" open="(" separator="," close=")">#{key}</foreach>
+                    </otherwise>
+                </choose>
+            </if>
+            <if test="company != null">and company = #{company}</if>
+            <if test="titlePattern != null">and lower(title) like #{titlePattern} escape '\'</if>
+            <if test="since != null">and published_at &gt;= #{since}</if>
+        </where>
+    </sql>
+
+    <select id="search" resultMap="base">
+        select <include refid="columns"/> from news_articles
+        <include refid="searchWhere"/>
+        order by published_at desc, id desc
+        limit #{limit} offset #{offset}
+    </select>
+
+    <select id="countSearch" resultType="long">
+        select count(*) from news_articles
+        <include refid="searchWhere"/>
+    </select>
+
+    <select id="existsByUrlHash" resultType="boolean">
+        select count(*) > 0 from news_articles where url_hash = #{urlHash}
+    </select>
+
+    <select id="findByUrlHash" resultMap="base">
+        select <include refid="columns"/> from news_articles where url_hash = #{urlHash}
+    </select>
+
+    <select id="existsByImageCheckedIsNull" resultType="boolean">
+        select count(*) > 0 from news_articles where image_checked is null
+    </select>
+
+    <select id="findTop30ByImageCheckedIsNullOrderByPublishedAtDesc" resultMap="base">
+        select <include refid="columns"/> from news_articles
+        where image_checked is null
+        order by published_at desc, id desc
+        limit 30
+    </select>
+
+    <select id="existsBySourceKey" resultType="boolean">
+        select count(*) > 0 from news_articles where source_key = #{sourceKey}
+    </select>
+
+    <select id="findByCompany" resultMap="base">
+        select <include refid="columns"/> from news_articles
+        where company = #{company}
+        order by published_at desc, id desc
+        limit #{limit} offset #{offset}
+    </select>
+
+    <select id="countByCompany" resultType="long">
+        select count(*) from news_articles where company = #{company}
+    </select>
+
+    <select id="findFirstByIdGreaterThanAndPublishedAtAfterOrderByIdAsc" resultMap="base">
+        select <include refid="columns"/> from news_articles
+        where id &gt; #{id} and published_at &gt; #{since}
+        order by id asc
+        limit 1
+    </select>
+
+</mapper>

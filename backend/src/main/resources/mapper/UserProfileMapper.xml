@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csstudy.backend.mapper.UserProfileMapper">
+
+    <!-- 표 user_profiles 의 한 줄을 UserProfile 객체로 옮기는 규칙 -->
+    <resultMap id="base" type="com.csstudy.backend.entity.UserProfile">
+        <id property="id" column="id"/>
+        <result property="avatar" column="avatar"/>
+        <result property="bio" column="bio"/>
+        <result property="frame" column="frame"/>
+        <result property="goal" column="goal"/>
+        <result property="interests" column="interests"/>
+        <result property="theme" column="theme"/>
+        <result property="updatedAt" column="updated_at"/>
+        <result property="userId" column="user_id"/>
+    </resultMap>
+
+    <sql id="columns">id, avatar, bio, frame, goal, interests, theme, updated_at, user_id</sql>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        insert into user_profiles (avatar, bio, frame, goal, interests, theme, updated_at, user_id)
+        values (#{avatar}, #{bio}, #{frame}, #{goal}, #{interests}, #{theme}, #{updatedAt}, #{userId})
+    </insert>
+
+    <update id="update">
+        update user_profiles
+        set avatar = #{avatar},
+            bio = #{bio},
+            frame = #{frame},
+            goal = #{goal},
+            interests = #{interests},
+            theme = #{theme},
+            updated_at = #{updatedAt},
+            user_id = #{userId}
+        where id = #{id}
+    </update>
+
+    <select id="findById" resultMap="base">
+        select <include refid="columns"/> from user_profiles where id = #{id}
+    </select>
+
+    <select id="findAll" resultMap="base">
+        select <include refid="columns"/> from user_profiles order by id
+    </select>
+
+    <select id="count" resultType="long">
+        select count(*) from user_profiles
+    </select>
+
+    <select id="existsById" resultType="boolean">
+        select count(*) > 0 from user_profiles where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from user_profiles where id = #{id}
+    </delete>
+
+    <delete id="deleteAll">
+        delete from user_profiles
+    </delete>
+
+    <!-- 여기부터는 이 매퍼에만 있는 질의 -->
+
+    <select id="findByUserId" resultMap="base">
+        select <include refid="columns"/> from user_profiles where user_id = #{userId}
+    </select>
+
+    <select id="findByUserIdIn" resultMap="base">
+        select <include refid="columns"/> from user_profiles
+        where
+        <choose>
+            <when test="userIds != null and !userIds.isEmpty()">
+                user_id in
+                <foreach collection="userIds" item="u" open="(" separator="," close=")">#{u}</foreach>
+            </when>
+            <otherwise>1 = 0</otherwise>
+        </choose>
+    </select>
+
+</mapper>

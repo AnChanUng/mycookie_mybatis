@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csstudy.backend.mapper.ArcadeScoreMapper">
+
+    <!-- 표 arcade_scores 의 한 줄을 ArcadeScore 객체로 옮기는 규칙 -->
+    <resultMap id="base" type="com.csstudy.backend.entity.ArcadeScore">
+        <id property="id" column="id"/>
+        <result property="game" column="game"/>
+        <result property="ipHash" column="ip_hash"/>
+        <result property="nickname" column="nickname"/>
+        <result property="score" column="score"/>
+        <result property="updatedAt" column="updated_at"/>
+        <result property="visitorId" column="visitor_id"/>
+    </resultMap>
+
+    <sql id="columns">id, game, ip_hash, nickname, score, updated_at, visitor_id</sql>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        insert into arcade_scores (game, ip_hash, nickname, score, updated_at, visitor_id)
+        values (#{game}, #{ipHash}, #{nickname}, #{score}, #{updatedAt}, #{visitorId})
+    </insert>
+
+    <update id="update">
+        update arcade_scores
+        set game = #{game},
+            ip_hash = #{ipHash},
+            nickname = #{nickname},
+            score = #{score},
+            updated_at = #{updatedAt},
+            visitor_id = #{visitorId}
+        where id = #{id}
+    </update>
+
+    <select id="findById" resultMap="base">
+        select <include refid="columns"/> from arcade_scores where id = #{id}
+    </select>
+
+    <select id="findAll" resultMap="base">
+        select <include refid="columns"/> from arcade_scores order by id
+    </select>
+
+    <select id="count" resultType="long">
+        select count(*) from arcade_scores
+    </select>
+
+    <select id="existsById" resultType="boolean">
+        select count(*) > 0 from arcade_scores where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from arcade_scores where id = #{id}
+    </delete>
+
+    <delete id="deleteAll">
+        delete from arcade_scores
+    </delete>
+
+    <!-- 여기부터는 이 매퍼에만 있는 질의 -->
+
+    <select id="findTop3ByGameOrderByScoreDescUpdatedAtAsc" resultMap="base">
+        select <include refid="columns"/> from arcade_scores
+        where game = #{game}
+        order by score desc, updated_at asc
+        limit 3
+    </select>
+
+    <select id="findTop3ByGameOrderByScoreAscUpdatedAtAsc" resultMap="base">
+        select <include refid="columns"/> from arcade_scores
+        where game = #{game}
+        order by score asc, updated_at asc
+        limit 3
+    </select>
+
+    <select id="findByGameAndVisitorId" resultMap="base">
+        select <include refid="columns"/> from arcade_scores where game = #{game} and visitor_id = #{visitorId}
+    </select>
+
+    <select id="countByGameAndIpHash" resultType="long">
+        select count(*) from arcade_scores where game = #{game} and ip_hash = #{ipHash}
+    </select>
+
+    <select id="findByOrderByGameAscUpdatedAtDesc" resultMap="base">
+        select <include refid="columns"/> from arcade_scores order by game asc, updated_at desc
+    </select>
+
+</mapper>

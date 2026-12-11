@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csstudy.backend.mapper.CategoryMapper">
+
+    <!-- 표 categories 의 한 줄을 Category 객체로 옮기는 규칙 -->
+    <resultMap id="base" type="com.csstudy.backend.entity.Category">
+        <id property="id" column="id"/>
+        <result property="description" column="description"/>
+        <result property="displayOrder" column="display_order"/>
+        <result property="iconEmoji" column="icon_emoji"/>
+        <result property="name" column="name"/>
+        <result property="slug" column="slug"/>
+    </resultMap>
+
+    <sql id="columns">id, description, display_order, icon_emoji, name, slug</sql>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        insert into categories (description, display_order, icon_emoji, name, slug)
+        values (#{description}, #{displayOrder}, #{iconEmoji}, #{name}, #{slug})
+    </insert>
+
+    <update id="update">
+        update categories
+        set description = #{description},
+            display_order = #{displayOrder},
+            icon_emoji = #{iconEmoji},
+            name = #{name},
+            slug = #{slug}
+        where id = #{id}
+    </update>
+
+    <select id="findById" resultMap="base">
+        select <include refid="columns"/> from categories where id = #{id}
+    </select>
+
+    <select id="findAll" resultMap="base">
+        select <include refid="columns"/> from categories order by id
+    </select>
+
+    <select id="count" resultType="long">
+        select count(*) from categories
+    </select>
+
+    <select id="existsById" resultType="boolean">
+        select count(*) > 0 from categories where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from categories where id = #{id}
+    </delete>
+
+    <delete id="deleteAll">
+        delete from categories
+    </delete>
+
+    <!-- 여기부터는 이 매퍼에만 있는 질의 -->
+
+    <select id="findBySlug" resultMap="base">
+        select <include refid="columns"/> from categories where slug = #{slug}
+    </select>
+
+    <select id="existsBySlug" resultType="boolean">
+        select count(*) > 0 from categories where slug = #{slug}
+    </select>
+
+</mapper>

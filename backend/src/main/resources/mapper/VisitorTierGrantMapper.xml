@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csstudy.backend.mapper.VisitorTierGrantMapper">
+
+    <!-- 표 visitor_tier_grants 의 한 줄을 VisitorTierGrant 객체로 옮기는 규칙 -->
+    <resultMap id="base" type="com.csstudy.backend.entity.VisitorTierGrant">
+        <id property="visitorId" column="visitor_id"/>
+        <result property="tier" column="tier"/>
+    </resultMap>
+
+    <sql id="columns">visitor_id, tier</sql>
+
+    <insert id="insert">
+        insert into visitor_tier_grants (visitor_id, tier)
+        values (#{visitorId}, #{tier})
+    </insert>
+
+    <update id="update">
+        update visitor_tier_grants
+        set tier = #{tier}
+        where visitor_id = #{visitorId}
+    </update>
+
+    <select id="findById" resultMap="base">
+        select <include refid="columns"/> from visitor_tier_grants where visitor_id = #{id}
+    </select>
+
+    <select id="findAll" resultMap="base">
+        select <include refid="columns"/> from visitor_tier_grants order by visitor_id
+    </select>
+
+    <select id="count" resultType="long">
+        select count(*) from visitor_tier_grants
+    </select>
+
+    <select id="existsById" resultType="boolean">
+        select count(*) > 0 from visitor_tier_grants where visitor_id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from visitor_tier_grants where visitor_id = #{id}
+    </delete>
+
+    <delete id="deleteAll">
+        delete from visitor_tier_grants
+    </delete>
+
+</mapper>

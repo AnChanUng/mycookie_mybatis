@@ -1,0 +1,162 @@
+/* 첫 화면 히어로 오른쪽: 실시간 순위 ↔ 휴대폰 알림 */
+.hsc { display: grid; gap: 10px; min-width: 0; }
+.hsc-stage { display: grid; align-items: center; min-width: 0; }
+.hsc-pane { grid-area: 1 / 1; min-width: 0; opacity: 0; transform: translateY(10px) scale(.985); transition: opacity .5s var(--ds-ease), transform .5s var(--ds-ease); pointer-events: none; }
+.hsc-pane.on { opacity: 1; transform: none; pointer-events: auto; }
+.hsc-pane--phone { display: grid; justify-items: center; }
+
+/* 아래 고르기 버튼: 지금 화면에는 10초 진행 막대 */
+.hsc-tabs { display: flex; justify-content: center; gap: 6px; }
+.hsc-tabs button { position: relative; overflow: hidden; height: 30px; padding: 0 14px; border: 0; border-radius: var(--ds-r-full); background: color-mix(in srgb, var(--ds-surface) 70%, transparent); color: var(--ds-text-3); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+.hsc-tabs button.on { background: var(--ds-surface); color: var(--ds-text); box-shadow: 0 2px 8px rgb(var(--ds-shadow-tint) / .08); }
+.hsc-bar { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--ds-accent); transform-origin: left; animation: hsc-fill 10s linear both; }
+.hsc.hold .hsc-bar { animation-play-state: paused; }
+@keyframes hsc-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* 휴대폰: 위에 스피커와 카메라, 아래에 동그란 홈 버튼. 몸체는 밝은 진주색, 화면은 첫 화면 히어로와 같은 연보라, 시계는 강조색.
+   어두운 테마에서도 휴대폰 자체는 밝게 둔다(그림이라서) */
+.hph { position: relative; width: 256px; height: 456px; padding: 46px 12px 58px; border-radius: 38px; background: linear-gradient(160deg, #ffffff, #eceaf6 70%);
+  box-shadow: inset 0 0 0 1.5px #dcd9ea, inset 0 0 0 7px #f7f6fc, 0 30px 60px rgb(var(--ds-shadow-tint) / .16); }
+.hph::before { content: ''; position: absolute; left: 50%; top: 21px; width: 48px; height: 5px; border-radius: 3px; background: #d6d3e6; transform: translateX(-50%); box-shadow: -26px 0 0 -1px #cbc7de; }
+.hph::after { content: ''; position: absolute; left: 50%; bottom: 12px; width: 36px; height: 36px; border-radius: 50%; box-shadow: inset 0 0 0 2px #d6d3e6; transform: translateX(-50%); }
+.hph-screen { position: relative; height: 100%; overflow: hidden; border-radius: 8px; padding: 6px 10px 0; color: #1d1d2b; box-shadow: inset 0 0 0 1px rgb(90 70 180 / .08);
+  background: radial-gradient(120% 90% at 100% 0%, #dcd5fb 0%, transparent 60%), radial-gradient(110% 80% at 0% 100%, #d9e8fb 0%, transparent 60%), #f3f1fd; }
+.hph-status { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 20px; padding: 0 4px; font-size: 11px; color: #3a3a4a; }
+.hph-status b { grid-column: 2; }
+.hph-status .hph-sys { grid-column: 3; justify-self: end; }
+.hph-island { display: none; }
+.hph-sys { display: flex; align-items: flex-end; gap: 2px; }
+.hph-sys i { width: 3px; border-radius: 1px; background: #3a3a4a; }
+.hph-sys i:nth-child(1) { height: 4px; } .hph-sys i:nth-child(2) { height: 6px; } .hph-sys i:nth-child(3) { height: 8px; } .hph-sys i:nth-child(4) { height: 10px; }
+.hph-sys em { width: 20px; height: 10px; margin-left: 5px; border-radius: 3px; background: #3a3a4a; }
+.hph-date { margin: 8px 0 0; text-align: center; font-size: 12px; font-weight: 600; color: #6b62c9; }
+.hph-clock { margin: 0; text-align: center; font-size: 44px; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: #4b3fb8; }
+.hph-notes { position: absolute; left: 8px; right: 8px; bottom: 8px; display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.hph-note { display: flex; gap: 8px; padding: 8px 10px; border-radius: 16px; background: #fff; color: #1d1d2b; box-shadow: 0 6px 16px rgb(var(--ds-shadow-tint) / .1);
+  animation: hph-in .55s var(--ds-ease) both; animation-delay: calc(var(--i) * .7s + .35s); }
+.hph-note img { flex: none; width: 30px; height: 30px; padding: 4px; border-radius: 9px; background: color-mix(in srgb, var(--tone, var(--ds-accent)) 12%, #fff); }
+.hph-note-body { display: grid; gap: 3px; min-width: 0; }
+.hph-note-head { display: flex; align-items: center; gap: 5px; font-size: 11px; }
+.hph-note-head b { font-weight: 700; }
+.hph-note-head em { padding: 1px 7px; border-radius: 999px; background: color-mix(in srgb, var(--tone, var(--ds-accent)) 12%, #fff); color: var(--tone, var(--ds-accent)); font-size: 10px; font-style: normal; font-weight: 700; }
+.hph-note-head small { margin-left: auto; font-size: 10px; color: #8a8a98; white-space: nowrap; }
+.hph-note-text { font-size: 12px; line-height: 1.4; color: #3a3a4a; word-break: keep-all; }
+@keyframes hph-in { from { opacity: 0; transform: translateY(16px) scale(.97); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 640px) {
+  .hph-note { padding: 8px 10px; }
+  .hph-note-text { font-size: 11.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hsc-pane { transition: none; transform: none; }
+  .hph-note { animation: none; }
+}
+
+/* 히어로 안의 실시간 순위: 옆 휴대폰과 비슷한 높이로 크게(시상대, 프로필, 숫자 모두 키운다) */
+.hsc .hr { min-height: 400px; justify-content: center; border-radius: var(--ds-r-panel); }
+.hsc .hr-head { padding: 20px 26px 0; }
+.hsc .hr-head h2 { font-size: 18px; letter-spacing: -0.02em; }
+.hsc .hr-total { font-size: 13px; }
+.hsc .hr-podium { gap: 16px; padding: 34px 24px 18px; }
+.hsc .hr-step { gap: 8px; padding: 30px 14px 20px; border-radius: 22px; }
+.hsc .hr-step.p1 { padding-top: 40px; padding-bottom: 24px; }
+.hsc .hr-face { min-height: 80px; }
+.hsc .hr-step.p1 .hr-face { min-height: 94px; }
+.hsc .hr-face > * { transform: scale(1.35); }
+.hsc .hr-pname { font-size: 15px; }
+.hsc .hr-pname .tier-badge { width: 22px; height: 22px; }
+.hsc .hr-pcount { font-size: 13px; }
+.hsc .hr-pcount b { font-size: 22px; }
+.hsc .hr-step.p1 .hr-pcount b { font-size: 26px; }
+.hsc .hr-hint, .hsc .hr-mine { padding: 10px 26px 14px; font-size: 13px; }
+@media (max-width: 640px) {
+  .hsc .hr { min-height: 0; border-radius: 22px; }
+  .hsc .hr-head { padding: 18px 18px 0; }
+  .hsc .hr-podium { gap: 8px; padding: 34px 12px 18px; }
+  .hsc .hr-step { padding: 28px 6px 16px; }
+  .hsc .hr-step.p1 { padding-top: 36px; padding-bottom: 20px; }
+  .hsc .hr-face { min-height: 60px; }
+  .hsc .hr-step.p1 .hr-face { min-height: 70px; }
+  .hsc .hr-face > * { transform: scale(1.1); }
+  .hsc .hr-pname { font-size: 13px; }
+  .hsc .hr-pcount b { font-size: 18px; }
+  .hsc .hr-step.p1 .hr-pcount b { font-size: 20px; }
+}
+
+/* 순위 카드 다듬기: 칸 테두리를 빼고 메달 색이 위에서 은은하게 내려오는 바탕으로.
+   1위는 금빛 그림자로 띄우고, 내 자리는 굵은 파란 테두리 대신 옅은 연보라 테두리로 표시한다 */
+.hsc .hr { border-color: transparent; box-shadow: 0 24px 60px rgb(var(--ds-shadow-tint) / .10); }
+.hsc .hr-step { border: 0; background: radial-gradient(120% 70% at 50% 0%, color-mix(in srgb, var(--hr-tone) 34%, var(--ds-surface)) 0%, color-mix(in srgb, var(--hr-tone) 9%, var(--ds-surface)) 52%, var(--ds-surface) 82%);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hr-tone) 26%, transparent); }
+.hsc .hr-step.p1 { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hr-tone) 45%, transparent), 0 18px 36px color-mix(in srgb, var(--hr-tone) 28%, transparent); }
+.hsc .hr-step.me { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ds-accent) 50%, transparent), 0 18px 36px color-mix(in srgb, var(--hr-tone) 24%, transparent); }
+.hsc .hr-step:hover { transform: translateY(-3px); }
+.hsc .hr-medal.rank-medal { top: -14px; }
+.hsc .hr-pname b { font-weight: 800; }
+.hsc .hr-actions .tier-guide-toggle { border: 0; background: color-mix(in srgb, var(--ds-accent) 9%, var(--ds-surface)); color: var(--ds-accent); }
+/* 4위 안내 줄은 선 없이 가볍게, 시상대 아래에는 옅은 바닥 그림자 */
+.hsc .hr-hint { border-top: 0; color: var(--ds-text-3); text-align: center; }
+.hsc .hr-podium { position: relative; }
+.hsc .hr-podium::after { content: ''; position: absolute; z-index: 0; left: 8%; right: 8%; bottom: 6px; height: 18px; border-radius: 50%; background: radial-gradient(closest-side, rgb(var(--ds-shadow-tint) / .10), transparent); pointer-events: none; }
+.hsc .hr-step { z-index: 1; }
+
+/* 자연스러운 첫 화면: 고르기 버튼은 카드 위 한 묶음 전환 버튼으로, 시상대는 칸(상자 안 상자) 없이 메달 색 받침대로.
+   1위 받침대가 가장 높고, 반짝임은 1위 아이콘 테두리에만 남긴다. 내 자리는 이름을 강조색으로 */
+.hsc { gap: 14px; }
+.hsc-tabs { justify-self: center; gap: 2px; padding: 4px; border-radius: var(--ds-r-full); background: color-mix(in srgb, var(--ds-text) 5%, var(--ds-surface)); }
+.hsc-tabs button { height: 30px; background: none; }
+.hsc-tabs button.on { background: var(--ds-surface); box-shadow: 0 2px 8px rgb(var(--ds-shadow-tint) / .1); }
+.hsc .hr { min-height: 0; }
+.hsc .hr-podium { padding: 30px 26px 22px; gap: 18px; }
+.hsc .hr-podium::after { display: none; }
+.hsc .hr-step, .hsc .hr-step.p1, .hsc .hr-step.me { padding: 22px 6px 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.hsc .hr-step:hover { transform: translateY(-3px); box-shadow: none; }
+.hsc .hr-step::after { content: ''; display: block; align-self: stretch; height: 16px; margin-top: 12px; border-radius: 14px 14px 6px 6px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--hr-tone) 42%, var(--ds-surface)), color-mix(in srgb, var(--hr-tone) 14%, var(--ds-surface))); }
+.hsc .hr-step.p1::after { height: 34px; }
+.hsc .hr-step.p3::after { height: 8px; }
+.hsc .hr-face > * { transform: scale(1.2); }
+.hsc .hr-step.me .hr-pname b { color: var(--ds-accent); }
+@media (max-width: 640px) {
+  .hsc .hr-podium { padding: 26px 12px 16px; gap: 8px; }
+  .hsc .hr-step, .hsc .hr-step.p1, .hsc .hr-step.me { padding: 20px 2px 0; }
+  .hsc .hr-face > * { transform: scale(1.05); }
+}
+/* 전환 버튼을 카드 윗변에 걸쳐 카드의 손잡이처럼 붙인다 */
+.hsc { gap: 0; }
+.hsc-tabs { position: relative; z-index: 2; margin-bottom: -20px; box-shadow: 0 6px 18px rgb(var(--ds-shadow-tint) / .1); background: color-mix(in srgb, var(--ds-text) 4%, var(--ds-surface)); }
+.hsc .hr-head { padding-top: 34px; }
+.hsc-pane--phone { padding-top: 26px; }
+.hsc-stage { align-items: start; }
+
+/* 받침대가 공중에서 잘린 듯 보이지 않게: 바닥(카드 아래 또는 안내 줄 위 선)에 붙이고, 아래로 갈수록 흐려지지 않는 단색에 가까운 색으로.
+   높이는 1위, 2위, 3위 차례로 낮아져 시상대처럼 읽힌다 */
+.hsc .hr-podium { padding-bottom: 0; border-bottom: 1px solid var(--ds-line); }
+.hsc .hr-podium:last-child { border-bottom: 0; }
+.hsc .hr-step::after { margin-top: 14px; border-radius: 14px 14px 0 0;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--hr-tone) 55%, var(--ds-surface)), color-mix(in srgb, var(--hr-tone) 32%, var(--ds-surface))); }
+.hsc .hr-step.p1::after { height: 58px; }
+.hsc .hr-step.p2::after { height: 38px; }
+.hsc .hr-step.p3::after { height: 24px; }
+@media (max-width: 640px) {
+  .hsc .hr-step.p1::after { height: 44px; }
+  .hsc .hr-step.p2::after { height: 28px; }
+  .hsc .hr-step.p3::after { height: 18px; }
+}
+
+/* 흰 카드(상자)를 빼고 첫 화면 바탕 위에 시상대를 바로 둔다. 옆 휴대폰처럼 물건이 바탕 위에 놓인 느낌.
+   받침대 바닥은 옅은 선 대신 부드러운 그림자로, 안내 줄은 선 없이 가운데 작은 글씨로 */
+.mn-hero .hsc .hr { border: 0; border-radius: 0; background: transparent; box-shadow: none; overflow: visible; }
+.mn-hero .hsc .hr-head { padding: 34px 8px 0; }
+.mn-hero .hsc .hr-podium { padding: 34px 8px 0; border-bottom: 0; }
+.mn-hero .hsc .hr-podium::after { display: block; content: ''; position: absolute; left: 4%; right: 4%; bottom: -10px; height: 22px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(var(--ds-shadow-tint) / .16), transparent); pointer-events: none; z-index: 0; }
+.mn-hero .hsc .hr-step::after { box-shadow: 0 10px 22px color-mix(in srgb, var(--hr-tone) 22%, transparent); }
+.mn-hero .hsc .hr-hint { padding: 22px 8px 0; }
+.mn-hero .hsc .hr-mine { margin-top: 18px; border-top: 0; border-radius: 16px; }
+
+/* 두 단 화면에서는 순위를 휴대폰 높이 안에서 세로 가운데에 둔다. 위에 붙어 있으면 아래가 비어 왼쪽 글과 무게가 안 맞는다.
+   한 단(휴대폰, 태블릿)은 탭 바로 아래에 붙여 둔다 */
+@media (min-width: 901px) {
+  .mn-hero .hsc-pane:not(.hsc-pane--phone) { align-self: center; }
+}

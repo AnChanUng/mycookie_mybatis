@@ -1,0 +1,61 @@
+/* 첫 화면 "실시간 순위" 카드: 시상대(1~3위) + 짧은 줄(4~5위) + 내 순위 고정 */
+.hr { display: flex; flex-direction: column; border: 1px solid var(--ds-line-strong); border-radius: var(--ds-r-xl); background: var(--ds-surface); overflow: hidden; }
+.hr-head { display: flex; align-items: center; gap: var(--ds-s2); padding: var(--ds-s4) var(--ds-s5) 0; }
+.hr-head h2 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: var(--ds-fs-body); font-weight: 700; }
+.hr-live { width: 8px; height: 8px; border-radius: 50%; background: var(--ds-green); box-shadow: 0 0 0 0 var(--ds-green-soft); animation: hr-pulse 2s ease-out infinite; }
+@keyframes hr-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ds-green) 45%, transparent); } 70%, 100% { box-shadow: 0 0 0 7px transparent; } }
+@media (prefers-reduced-motion: reduce) { .hr-live { animation: none; } }
+.hr-total { font-size: var(--ds-fs-caption); color: var(--ds-text-3); }
+.hr-actions { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; }
+.hr-actions .tier-guide-toggle { height: 28px; padding: 0 11px; font-size: 12px; }
+.hr-more { font-size: var(--ds-fs-caption); color: var(--ds-text-2); text-decoration: none; }
+.hr-more:hover { color: var(--ds-brand); }
+
+/* 시상대: 2위 · 1위 · 3위. 카드는 바닥을 맞추고 1위만 조금 더 높다.
+   각 카드는 순위 배지 → 큰 프로필 → 닉네임과 등급 → 푼 문제 수 순서 */
+.hr-podium { --hr-tone: #c7d0da; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: var(--ds-s3); margin: 0; padding: var(--ds-s6) var(--ds-s4) var(--ds-s4); list-style: none; }
+.hr-step { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; padding: 22px var(--ds-s3) var(--ds-s3); border: 1px solid color-mix(in srgb, var(--hr-tone) 45%, var(--ds-line)); border-radius: 16px; background: linear-gradient(180deg, color-mix(in srgb, var(--hr-tone) 26%, var(--ds-surface)) 0%, var(--ds-surface) 78%); text-align: center; transition: transform .18s var(--ds-ease, ease), box-shadow .18s var(--ds-ease, ease); }
+.hr-step:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgb(0 0 0 / .07); }
+.hr-step.p1 { --hr-tone: #ffcf4d; padding-top: 28px; padding-bottom: var(--ds-s4); box-shadow: 0 6px 18px color-mix(in srgb, #ffcf4d 28%, transparent); }
+.hr-step.p2 { --hr-tone: #b8c3cf; }
+.hr-step.p3 { --hr-tone: #e3a674; }
+.hr-step.me { border-color: var(--ds-brand); box-shadow: 0 0 0 1px var(--ds-brand) inset; }
+@media (prefers-reduced-motion: reduce) { .hr-step { transition: none; } .hr-step:hover { transform: none; } }
+/* 시상대 위 순위 배지: 1위 금, 2위 은, 3위 동 색 숫자(RankMedal) */
+.hr-medal.rank-medal { position: absolute; top: -12px; box-shadow: 0 0 0 3px var(--ds-surface), inset 0 -2px 0 rgb(0 0 0 / .18); }
+/* 큰 프로필: 고른 아이콘(테두리 포함) 또는 닉네임 첫 글자 */
+.hr-face { display: grid; place-items: center; min-height: 56px; }
+.hr-step.p1 .hr-face { min-height: 64px; }
+.hr-initial { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: color-mix(in srgb, var(--hr-tone) 40%, var(--ds-surface)); color: var(--ds-text); font-size: 20px; font-weight: 800; box-shadow: 0 0 0 3px var(--ds-surface), 0 0 0 4px color-mix(in srgb, var(--hr-tone) 70%, transparent); }
+.hr-step.p1 .hr-initial { width: 56px; height: 56px; font-size: 23px; }
+/* 닉네임 + 오른쪽 등급 */
+.hr-pname { display: flex; align-items: center; justify-content: center; gap: 4px; max-width: 100%; min-width: 0; font-size: var(--ds-fs-small); }
+.hr-pname b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
+.hr-pname .tier-badge { flex-shrink: 0; width: 18px; height: 18px; padding: 0; }
+.hr-pcount { font-size: var(--ds-fs-caption); color: var(--ds-text-3); font-variant-numeric: tabular-nums; }
+.hr-pcount b { margin-right: 2px; color: var(--ds-text); font-size: var(--ds-fs-body); font-weight: 800; }
+.hr-step.p1 .hr-pcount b { font-size: 1.15em; }
+
+/* 4위부터 짧은 줄 */
+.hr-list { margin: 0; padding: 0 0 var(--ds-s2); list-style: none; border-top: 1px solid var(--ds-line); }
+.hr-row { display: grid; grid-template-columns: 22px 24px minmax(0, 1fr) auto; align-items: center; gap: var(--ds-s3); padding: 9px var(--ds-s5); }
+.hr-row .tier-badge { width: 24px; height: 24px; }
+.hr-rank { font-size: var(--ds-fs-small); font-weight: 700; color: var(--ds-text-3); text-align: center; font-variant-numeric: tabular-nums; }
+.hr-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--ds-fs-small); font-weight: 600; }
+.hr-name em { margin-left: 6px; padding: 1px 6px; border-radius: var(--ds-r-sm); background: var(--ds-brand); color: #fff; font-style: normal; font-size: 11px; font-weight: 700; }
+.hr-count { font-size: var(--ds-fs-small); font-variant-numeric: tabular-nums; }
+.hr-row.me { background: var(--ds-brand-soft); }
+.hr-row.pinned { margin-top: 4px; border-top: 1px dashed var(--ds-line-strong); }
+.hr-hint { margin: 0; padding: var(--ds-s3) var(--ds-s5); border-top: 1px solid var(--ds-line); font-size: var(--ds-fs-caption); color: var(--ds-brand); }
+.hr-empty { margin: 0; padding: var(--ds-s10) var(--ds-s5); text-align: center; font-size: var(--ds-fs-small); color: var(--ds-text-3); }
+
+/* 시상대 밖일 때 내 순위 한 줄(4~5위 줄 대신) */
+.hr-mine { display: grid; grid-template-columns: auto 24px minmax(0, 1fr) auto; align-items: center; gap: var(--ds-s3); padding: 10px var(--ds-s5); border-top: 1px solid var(--ds-line); background: var(--ds-brand-soft); color: var(--ds-text); text-decoration: none; }
+.hr-mine:hover { background: color-mix(in srgb, var(--ds-brand) 16%, transparent); }
+.hr-mine .tier-badge { width: 24px; height: 24px; }
+.hr-mine-rank { font-size: var(--ds-fs-small); font-weight: 800; color: var(--ds-brand); font-variant-numeric: tabular-nums; }
+.hr-mine-gap { font-size: var(--ds-fs-caption); color: var(--ds-text-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 420px) { .hr-mine-gap { white-space: normal; text-align: right; } }
+
+/* 프로필 꾸미기에서 고른 아이콘(고른 사람만): 닉네임 앞에 붙인다 */
+.hr-name .pf-avatar { margin-right: 6px; vertical-align: middle; }

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csstudy.backend.mapper.NicknameClaimMapper">
+
+    <!-- 표 nickname_claims 의 한 줄을 NicknameClaim 객체로 옮기는 규칙 -->
+    <resultMap id="base" type="com.csstudy.backend.entity.NicknameClaim">
+        <id property="name" column="name"/>
+        <result property="owner" column="owner"/>
+    </resultMap>
+
+    <sql id="columns">name, owner</sql>
+
+    <insert id="insert">
+        insert into nickname_claims (name, owner)
+        values (#{name}, #{owner})
+    </insert>
+
+    <update id="update">
+        update nickname_claims
+        set owner = #{owner}
+        where name = #{name}
+    </update>
+
+    <select id="findById" resultMap="base">
+        select <include refid="columns"/> from nickname_claims where name = #{id}
+    </select>
+
+    <select id="findAll" resultMap="base">
+        select <include refid="columns"/> from nickname_claims order by name
+    </select>
+
+    <select id="count" resultType="long">
+        select count(*) from nickname_claims
+    </select>
+
+    <select id="existsById" resultType="boolean">
+        select count(*) > 0 from nickname_claims where name = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from nickname_claims where name = #{id}
+    </delete>
+
+    <delete id="deleteAll">
+        delete from nickname_claims
+    </delete>
+
+    <!-- 여기부터는 이 매퍼에만 있는 질의 -->
+
+    <!-- 이미 같은 이름이 있으면 기본 키가 겹쳐 실패한다(먼저 잡은 쪽이 주인) -->
+    <insert id="insertClaim">
+        insert into nickname_claims (name, owner) values (#{name}, #{owner})
+    </insert>
+
+</mapper>

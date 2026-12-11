@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csstudy.backend.mapper.ChatReactionMapper">
+
+    <!-- 표 chat_reactions 의 한 줄을 ChatReaction 객체로 옮기는 규칙 -->
+    <resultMap id="base" type="com.csstudy.backend.entity.ChatReaction">
+        <id property="id" column="id"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="emoji" column="emoji"/>
+        <result property="kind" column="kind"/>
+        <result property="messageId" column="message_id"/>
+        <result property="reactor" column="reactor"/>
+    </resultMap>
+
+    <sql id="columns">id, created_at, emoji, kind, message_id, reactor</sql>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        insert into chat_reactions (created_at, emoji, kind, message_id, reactor)
+        values (#{createdAt}, #{emoji}, #{kind}, #{messageId}, #{reactor})
+    </insert>
+
+    <update id="update">
+        update chat_reactions
+        set created_at = #{createdAt},
+            emoji = #{emoji},
+            kind = #{kind},
+            message_id = #{messageId},
+            reactor = #{reactor}
+        where id = #{id}
+    </update>
+
+    <select id="findById" resultMap="base">
+        select <include refid="columns"/> from chat_reactions where id = #{id}
+    </select>
+
+    <select id="findAll" resultMap="base">
+        select <include refid="columns"/> from chat_reactions order by id
+    </select>
+
+    <select id="count" resultType="long">
+        select count(*) from chat_reactions
+    </select>
+
+    <select id="existsById" resultType="boolean">
+        select count(*) > 0 from chat_reactions where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from chat_reactions where id = #{id}
+    </delete>
+
+    <delete id="deleteAll">
+        delete from chat_reactions
+    </delete>
+
+    <!-- 여기부터는 이 매퍼에만 있는 질의 -->
+
+    <select id="findByKindAndMessageIdInOrderByIdAsc" resultMap="base">
+        select <include refid="columns"/> from chat_reactions
+        where kind = #{kind}
+        <choose>
+            <when test="messageIds != null and messageIds.size() > 0">
+                and message_id in
+                <foreach collection="messageIds" item="messageId" open="(" separator="," close=")">#{messageId}</foreach>
+            </when>
+            <otherwise>and 1 = 0</otherwise>
+        </choose>
+        order by id asc
+    </select>
+
+    <select id="findByKindAndMessageIdAndReactorAndEmoji" resultMap="base">
+        select <include refid="columns"/> from chat_reactions
+        where kind = #{kind} and message_id = #{messageId} and reactor = #{reactor} and emoji = #{emoji}
+    </select>
+
+    <delete id="deleteByKindAndMessageId">
+        delete from chat_reactions where kind = #{kind} and message_id = #{messageId}
+    </delete>
+
+</mapper>

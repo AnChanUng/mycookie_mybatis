@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csstudy.backend.mapper.DonationMapper">
+
+    <!-- 표 donations 의 한 줄을 Donation 객체로 옮기는 규칙 -->
+    <resultMap id="base" type="com.csstudy.backend.entity.Donation">
+        <id property="id" column="id"/>
+        <result property="contentType" column="content_type"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="data" column="data"/>
+        <result property="day" column="donated_day"/>
+        <result property="filename" column="filename"/>
+        <result property="handled" column="handled"/>
+        <result property="kind" column="kind"/>
+        <result property="label" column="label"/>
+        <result property="note" column="note"/>
+        <result property="size" column="size"/>
+        <result property="visitorId" column="visitor_id"/>
+    </resultMap>
+
+    <sql id="columns">id, content_type, created_at, data, donated_day, filename, handled, kind, label, note, size, visitor_id</sql>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        insert into donations (content_type, created_at, data, donated_day, filename, handled, kind, label, note, size, visitor_id)
+        values (#{contentType}, #{createdAt}, #{data}, #{day}, #{filename}, #{handled}, #{kind}, #{label}, #{note}, #{size}, #{visitorId})
+    </insert>
+
+    <update id="update">
+        update donations
+        set content_type = #{contentType},
+            data = #{data},
+            donated_day = #{day},
+            filename = #{filename},
+            handled = #{handled},
+            kind = #{kind},
+            label = #{label},
+            note = #{note},
+            size = #{size},
+            visitor_id = #{visitorId}
+        where id = #{id}
+    </update>
+
+    <select id="findById" resultMap="base">
+        select <include refid="columns"/> from donations where id = #{id}
+    </select>
+
+    <select id="findAll" resultMap="base">
+        select <include refid="columns"/> from donations order by id
+    </select>
+
+    <select id="count" resultType="long">
+        select count(*) from donations
+    </select>
+
+    <select id="existsById" resultType="boolean">
+        select count(*) > 0 from donations where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from donations where id = #{id}
+    </delete>
+
+    <delete id="deleteAll">
+        delete from donations
+    </delete>
+
+    <!-- 여기부터는 이 매퍼에만 있는 질의 -->
+
+    <select id="summaries" resultType="com.csstudy.backend.mapper.DonationSummaryRow">
+        select id, created_at, kind, label, note, filename, size, handled
+        from donations
+        order by id desc
+    </select>
+
+    <select id="countByVisitorIdAndDay" resultType="long">
+        select count(*) from donations where visitor_id = #{visitorId} and donated_day = #{day}
+    </select>
+
+    <select id="countByHandledFalse" resultType="long">
+        select count(*) from donations where handled = false
+    </select>
+
+    <update id="markHandled">
+        update donations set handled = true where id = #{id}
+    </update>
+
+</mapper>

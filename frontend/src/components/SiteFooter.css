@@ -1,0 +1,35 @@
+/* 푸터: 화면 끝까지 이어지는 옅은 회색 띠(본문 바탕보다 한 단계 짙게) 위에 굵은 칸 제목과 회색 링크.
+   색은 테마 변수에 섞어 어두운 테마에서도 맞춘다 */
+.site-footer { margin-top: 96px; border-top: 1px solid var(--ds-line); background: color-mix(in srgb, var(--ds-surface-3) 65%, var(--ds-surface-2)); color: var(--ds-text); }
+.sf-inner { max-width: var(--page-max, 1280px); margin: 0 auto; padding: 56px 24px 36px; box-sizing: content-box; }
+.sf-top { display: flex; gap: 48px 120px; flex-wrap: wrap; }
+
+.sf-brand { display: grid; align-content: start; gap: 10px; min-width: 240px; }
+.sf-logo { display: inline-flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800; letter-spacing: -0.03em; color: var(--ds-text); text-decoration: none; }
+.sf-tagline { margin: 0; font-size: 14px; color: var(--ds-text-3); word-break: keep-all; }
+
+.sf-links { display: grid; grid-template-columns: repeat(3, minmax(120px, auto)); gap: 28px 72px; }
+.sf-links h2 { margin: 0 0 16px; font-size: 15px; font-weight: 700; color: var(--ds-text); }
+.sf-links ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.sf-links a, .sf-links button { padding: 0; border: 0; background: none; font: inherit; font-size: 15px; font-weight: 500; color: var(--ds-text-2); text-decoration: none; text-align: left; cursor: pointer; }
+.sf-links strong { font-weight: 700; }
+.sf-links a:hover, .sf-links a:focus-visible, .sf-links button:hover, .sf-links button:focus-visible { color: var(--ds-text); text-decoration: underline; text-underline-offset: 3px; }
+
+.sf-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--ds-line); }
+.sf-info { display: grid; gap: 6px; }
+.sf-info p { display: flex; flex-wrap: wrap; row-gap: 2px; margin: 0; font-size: 13px; line-height: 1.6; color: var(--ds-text-3); }
+.sf-info span + span::before { content: '|'; margin: 0 8px; color: var(--ds-line); }
+.sf-info a { color: var(--ds-text-2); text-decoration: none; }
+.sf-info a:hover, .sf-info a:focus-visible { color: var(--ds-text); text-decoration: underline; text-underline-offset: 3px; }
+.sf-info .sf-copy { display: block; }
+.sf-copy { margin: 0; font-size: 13px; color: var(--ds-text-3); }
+
+@media (max-width: 760px) {
+  .site-footer { margin-top: 64px; }
+  .sf-inner { padding: 40px 20px 28px; }
+  .sf-top { flex-direction: column; gap: 32px; }
+  .sf-links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+  .sf-bottom { margin-top: 36px; }
+  .sf-info p { flex-direction: column; }
+  .sf-info span + span::before { content: none; }
+}

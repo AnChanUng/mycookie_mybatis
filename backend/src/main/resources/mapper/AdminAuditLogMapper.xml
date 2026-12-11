@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csstudy.backend.mapper.AdminAuditLogMapper">
+
+    <!-- 표 admin_audit_logs 의 한 줄을 AdminAuditLog 객체로 옮기는 규칙 -->
+    <resultMap id="base" type="com.csstudy.backend.entity.AdminAuditLog">
+        <id property="id" column="id"/>
+        <result property="action" column="action"/>
+        <result property="actor" column="actor"/>
+        <result property="at" column="at"/>
+        <result property="target" column="target"/>
+    </resultMap>
+
+    <sql id="columns">id, action, actor, at, target</sql>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        insert into admin_audit_logs (action, actor, at, target)
+        values (#{action}, #{actor}, #{at}, #{target})
+    </insert>
+
+    <update id="update">
+        update admin_audit_logs
+        set action = #{action},
+            actor = #{actor},
+            at = #{at},
+            target = #{target}
+        where id = #{id}
+    </update>
+
+    <select id="findById" resultMap="base">
+        select <include refid="columns"/> from admin_audit_logs where id = #{id}
+    </select>
+
+    <select id="findAll" resultMap="base">
+        select <include refid="columns"/> from admin_audit_logs order by id
+    </select>
+
+    <select id="count" resultType="long">
+        select count(*) from admin_audit_logs
+    </select>
+
+    <select id="existsById" resultType="boolean">
+        select count(*) > 0 from admin_audit_logs where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from admin_audit_logs where id = #{id}
+    </delete>
+
+    <delete id="deleteAll">
+        delete from admin_audit_logs
+    </delete>
+
+</mapper>

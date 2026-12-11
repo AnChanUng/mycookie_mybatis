@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csstudy.backend.mapper.ExamProgressMapper">
+
+    <!-- 표 exam_progress 의 한 줄을 ExamProgress 객체로 옮기는 규칙 -->
+    <resultMap id="base" type="com.csstudy.backend.entity.ExamProgress">
+        <id property="id" column="id"/>
+        <result property="company" column="company"/>
+        <result property="data" column="data"/>
+        <result property="solvedCount" column="solved_count"/>
+        <result property="updatedAt" column="updated_at"/>
+        <association property="user" column="user_id" select="com.csstudy.backend.mapper.UserMapper.findById"/>
+    </resultMap>
+
+    <sql id="columns">id, company, data, solved_count, updated_at, user_id</sql>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        insert into exam_progress (company, data, solved_count, updated_at, user_id)
+        values (#{company}, #{data}, #{solvedCount}, #{updatedAt}, #{user.id})
+    </insert>
+
+    <update id="update">
+        update exam_progress
+        set company = #{company},
+            data = #{data},
+            solved_count = #{solvedCount},
+            updated_at = #{updatedAt},
+            user_id = #{user.id}
+        where id = #{id}
+    </update>
+
+    <select id="findById" resultMap="base">
+        select <include refid="columns"/> from exam_progress where id = #{id}
+    </select>
+
+    <select id="findAll" resultMap="base">
+        select <include refid="columns"/> from exam_progress order by id
+    </select>
+
+    <select id="count" resultType="long">
+        select count(*) from exam_progress
+    </select>
+
+    <select id="existsById" resultType="boolean">
+        select count(*) > 0 from exam_progress where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from exam_progress where id = #{id}
+    </delete>
+
+    <delete id="deleteAll">
+        delete from exam_progress
+    </delete>
+
+    <!-- 여기부터는 이 매퍼에만 있는 질의 -->
+
+    <select id="findByUserIdAndCompany" resultMap="base">
+        select <include refid="columns"/> from exam_progress
+        where user_id = #{userId} and company = #{company}
+    </select>
+
+    <select id="findByUserId" resultMap="base">
+        select <include refid="columns"/> from exam_progress
+        where user_id = #{userId}
+        order by id
+    </select>
+
+    <select id="sumSolvedCount" resultType="long">
+        select coalesce(sum(solved_count), 0) from exam_progress
+        where user_id = #{userId} and solved_count is not null
+    </select>
+
+    <select id="findByUserIdAndSolvedCountIsNull" resultMap="base">
+        select <include refid="columns"/> from exam_progress
+        where user_id = #{userId} and solved_count is null
+        order by id
+    </select>
+
+    <select id="dataByUser" resultType="com.csstudy.backend.mapper.ExamProgressDataRow">
+        select user_id, data from exam_progress
+    </select>
+
+</mapper>

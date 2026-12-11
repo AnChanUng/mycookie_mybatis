@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csstudy.backend.mapper.QuestionMapper">
+
+    <!-- 표 questions 의 한 줄을 Question 객체로 옮기는 규칙 -->
+    <resultMap id="base" type="com.csstudy.backend.entity.Question">
+        <id property="id" column="id"/>
+        <result property="answer" column="answer"/>
+        <result property="content" column="content"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="difficulty" column="difficulty"/>
+        <result property="isBookmarked" column="is_bookmarked"/>
+        <result property="lastStudiedAt" column="last_studied_at"/>
+        <result property="studyCount" column="study_count"/>
+        <result property="tags" column="tags"/>
+        <result property="title" column="title"/>
+        <result property="updatedAt" column="updated_at"/>
+        <association property="category" column="category_id" select="com.csstudy.backend.mapper.CategoryMapper.findById"/>
+    </resultMap>
+
+    <sql id="columns">id, answer, category_id, content, created_at, difficulty, is_bookmarked, last_studied_at, study_count, tags, title, updated_at</sql>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        insert into questions (answer, category_id, content, created_at, difficulty, is_bookmarked, last_studied_at, study_count, tags, title, updated_at)
+        values (#{answer}, #{category.id}, #{content}, #{createdAt}, #{difficulty}, #{isBookmarked}, #{lastStudiedAt}, #{studyCount}, #{tags}, #{title}, #{updatedAt})
+    </insert>
+
+    <update id="update">
+        update questions
+        set answer = #{answer},
+            category_id = #{category.id},
+            content = #{content},
+            difficulty = #{difficulty},
+            is_bookmarked = #{isBookmarked},
+            last_studied_at = #{lastStudiedAt},
+            study_count = #{studyCount},
+            tags = #{tags},
+            title = #{title},
+            updated_at = #{updatedAt}
+        where id = #{id}
+    </update>
+
+    <select id="findById" resultMap="base">
+        select <include refid="columns"/> from questions where id = #{id}
+    </select>
+
+    <select id="findAll" resultMap="base">
+        select <include refid="columns"/> from questions order by id
+    </select>
+
+    <select id="count" resultType="long">
+        select count(*) from questions
+    </select>
+
+    <select id="existsById" resultType="boolean">
+        select count(*) > 0 from questions where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from questions where id = #{id}
+    </delete>
+
+    <delete id="deleteAll">
+        delete from questions
+    </delete>
+
+    <!-- 여기부터는 이 매퍼에만 있는 질의 -->
+
+    <select id="findByCategorySlug" resultMap="base">
+        select q.id, q.answer, q.category_id, q.content, q.created_at, q.difficulty, q.is_bookmarked, q.last_studied_at, q.study_count, q.tags, q.title, q.updated_at
+        from questions q
+        join categories c on c.id = q.category_id
+        where c.slug = #{slug}
+        order by q.id
+    </select>
+
+    <select id="findByDifficulty" resultMap="base">
+        select <include refid="columns"/> from questions
+        where difficulty = #{difficulty}
+        order by id
+    </select>
+
+    <select id="searchByTitleOrContent" resultMap="base">
+        select <include refid="columns"/> from questions
+        where lower(title) like lower('%' || #{keyword} || '%')
+           or lower(content) like lower('%' || #{keyword} || '%')
+        order by id
+    </select>
+
+    <select id="countByStudyCountGreaterThan" resultType="long">
+        select count(*) from questions where study_count > #{count}
+    </select>
+
+    <select id="countByCategoryId" resultType="long">
+        select count(*) from questions where category_id = #{categoryId}
+    </select>
+
+    <select id="countByDifficulty" resultType="long">
+        select count(*) from questions where difficulty = #{difficulty}
+    </select>
+
+    <select id="findLeastStudied" resultMap="base">
+        select <include refid="columns"/> from questions
+        order by study_count asc, last_studied_at asc nulls first
+        limit #{limit}
+    </select>
+
+    <select id="findLeastStudiedByCategory" resultMap="base">
+        select q.id, q.answer, q.category_id, q.content, q.created_at, q.difficulty, q.is_bookmarked, q.last_studied_at, q.study_count, q.tags, q.title, q.updated_at
+        from questions q
+        join categories c on c.id = q.category_id
+        where c.slug = #{slug}
+        order by q.study_count asc, q.last_studied_at asc nulls first
+        limit #{limit}
+    </select>
+
+    <select id="countStudiedSince" resultType="long">
+        select count(*) from questions where last_studied_at >= #{since}
+    </select>
+
+    <select id="countStudiedByCategory" resultType="com.csstudy.backend.mapper.CategoryStudyCountRow">
+        select c.name, count(*) as studied_count
+        from questions q
+        join categories c on c.id = q.category_id
+        where q.study_count > 0
+        group by c.name
+        order by count(*) desc
+    </select>
+
+</mapper>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csstudy.backend.mapper.PointAccountMapper">
+
+    <!-- 표 point_accounts 의 한 줄을 PointAccount 객체로 옮기는 규칙 -->
+    <resultMap id="base" type="com.csstudy.backend.entity.PointAccount">
+        <id property="userId" column="user_id"/>
+        <result property="attendStreak" column="attend_streak"/>
+        <result property="balance" column="balance"/>
+        <result property="creditedBase" column="credited_base"/>
+        <result property="lastAttendDate" column="last_attend_date"/>
+        <result property="levelCredited" column="level_credited"/>
+        <result property="questBase" column="quest_base"/>
+        <result property="questClaimed" column="quest_claimed"/>
+        <result property="questDate" column="quest_date"/>
+        <result property="solvedCredited" column="solved_credited"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+
+    <sql id="columns">user_id, attend_streak, balance, credited_base, last_attend_date, level_credited, quest_base, quest_claimed, quest_date, solved_credited, updated_at</sql>
+
+    <insert id="insert">
+        insert into point_accounts (user_id, attend_streak, balance, credited_base, last_attend_date, level_credited, quest_base, quest_claimed, quest_date, solved_credited, updated_at)
+        values (#{userId}, #{attendStreak}, #{balance}, #{creditedBase}, #{lastAttendDate}, #{levelCredited}, #{questBase}, #{questClaimed}, #{questDate}, #{solvedCredited}, #{updatedAt})
+    </insert>
+
+    <update id="update">
+        update point_accounts
+        set attend_streak = #{attendStreak},
+            balance = #{balance},
+            credited_base = #{creditedBase},
+            last_attend_date = #{lastAttendDate},
+            level_credited = #{levelCredited},
+            quest_base = #{questBase},
+            quest_claimed = #{questClaimed},
+            quest_date = #{questDate},
+            solved_credited = #{solvedCredited},
+            updated_at = #{updatedAt}
+        where user_id = #{userId}
+    </update>
+
+    <select id="findById" resultMap="base">
+        select <include refid="columns"/> from point_accounts where user_id = #{id}
+    </select>
+
+    <select id="findAll" resultMap="base">
+        select <include refid="columns"/> from point_accounts order by user_id
+    </select>
+
+    <select id="count" resultType="long">
+        select count(*) from point_accounts
+    </select>
+
+    <select id="existsById" resultType="boolean">
+        select count(*) > 0 from point_accounts where user_id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from point_accounts where user_id = #{id}
+    </delete>
+
+    <delete id="deleteAll">
+        delete from point_accounts
+    </delete>
+
+    <!-- 여기부터는 이 매퍼에만 있는 질의 -->
+
+    <!-- 잠그는 읽기는 같은 트랜잭션에서 앞서 읽어 둔 결과(MyBatis 1차 캐시)를 쓰지 않고 항상 DB에서 읽는다 -->
+    <select id="findForUpdate" resultMap="base" flushCache="true">
+        select <include refid="columns"/> from point_accounts where user_id = #{userId} for update
+    </select>
+
+</mapper>

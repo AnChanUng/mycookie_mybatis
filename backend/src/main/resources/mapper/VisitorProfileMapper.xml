@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csstudy.backend.mapper.VisitorProfileMapper">
+
+    <!-- 표 visitor_profiles 의 한 줄을 VisitorProfile 객체로 옮기는 규칙 -->
+    <resultMap id="base" type="com.csstudy.backend.entity.VisitorProfile">
+        <id property="id" column="id"/>
+        <result property="nickname" column="nickname"/>
+        <result property="updatedAt" column="updated_at"/>
+        <result property="visitorId" column="visitor_id"/>
+    </resultMap>
+
+    <sql id="columns">id, nickname, updated_at, visitor_id</sql>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        insert into visitor_profiles (nickname, updated_at, visitor_id)
+        values (#{nickname}, #{updatedAt}, #{visitorId})
+    </insert>
+
+    <update id="update">
+        update visitor_profiles
+        set nickname = #{nickname},
+            updated_at = #{updatedAt},
+            visitor_id = #{visitorId}
+        where id = #{id}
+    </update>
+
+    <select id="findById" resultMap="base">
+        select <include refid="columns"/> from visitor_profiles where id = #{id}
+    </select>
+
+    <select id="findAll" resultMap="base">
+        select <include refid="columns"/> from visitor_profiles order by id
+    </select>
+
+    <select id="count" resultType="long">
+        select count(*) from visitor_profiles
+    </select>
+
+    <select id="existsById" resultType="boolean">
+        select count(*) > 0 from visitor_profiles where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from visitor_profiles where id = #{id}
+    </delete>
+
+    <delete id="deleteAll">
+        delete from visitor_profiles
+    </delete>
+
+    <!-- 여기부터는 이 매퍼에만 있는 질의 -->
+
+    <select id="findByVisitorId" resultMap="base">
+        select <include refid="columns"/> from visitor_profiles where visitor_id = #{visitorId}
+    </select>
+
+    <!-- 잠그는 읽기는 같은 트랜잭션에서 앞서 읽어 둔 결과(MyBatis 1차 캐시)를 쓰지 않고 항상 DB에서 읽는다 -->
+    <select id="findForNicknameUpdate" resultMap="base" flushCache="true">
+        select <include refid="columns"/> from visitor_profiles where visitor_id = #{id} for update
+    </select>
+
+    <select id="findByVisitorIdIn" resultMap="base">
+        select <include refid="columns"/> from visitor_profiles
+        <choose>
+            <when test="visitorIds != null and !visitorIds.isEmpty()">
+                where visitor_id in
+                <foreach collection="visitorIds" item="v" open="(" separator="," close=")">#{v}</foreach>
+            </when>
+            <otherwise>where 1 = 0</otherwise>
+        </choose>
+    </select>
+
+</mapper>

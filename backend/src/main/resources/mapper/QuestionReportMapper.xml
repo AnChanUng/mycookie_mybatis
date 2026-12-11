@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csstudy.backend.mapper.QuestionReportMapper">
+
+    <!-- 표 question_reports 의 한 줄을 QuestionReport 객체로 옮기는 규칙 -->
+    <resultMap id="base" type="com.csstudy.backend.entity.QuestionReport">
+        <id property="id" column="id"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="day" column="report_day"/>
+        <result property="handled" column="handled"/>
+        <result property="kind" column="kind"/>
+        <result property="message" column="message"/>
+        <result property="path" column="path"/>
+        <result property="questionId" column="question_id"/>
+        <result property="questionText" column="question_text"/>
+        <result property="visitorId" column="visitor_id"/>
+    </resultMap>
+
+    <sql id="columns">id, created_at, report_day, handled, kind, message, path, question_id, question_text, visitor_id</sql>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        insert into question_reports (created_at, report_day, handled, kind, message, path, question_id, question_text, visitor_id)
+        values (#{createdAt}, #{day}, #{handled}, #{kind}, #{message}, #{path}, #{questionId}, #{questionText}, #{visitorId})
+    </insert>
+
+    <update id="update">
+        update question_reports
+        set report_day = #{day},
+            handled = #{handled},
+            kind = #{kind},
+            message = #{message},
+            path = #{path},
+            question_id = #{questionId},
+            question_text = #{questionText},
+            visitor_id = #{visitorId}
+        where id = #{id}
+    </update>
+
+    <select id="findById" resultMap="base">
+        select <include refid="columns"/> from question_reports where id = #{id}
+    </select>
+
+    <select id="findAll" resultMap="base">
+        select <include refid="columns"/> from question_reports order by id
+    </select>
+
+    <select id="count" resultType="long">
+        select count(*) from question_reports
+    </select>
+
+    <select id="existsById" resultType="boolean">
+        select count(*) > 0 from question_reports where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from question_reports where id = #{id}
+    </delete>
+
+    <delete id="deleteAll">
+        delete from question_reports
+    </delete>
+
+    <!-- 여기부터는 이 매퍼에만 있는 질의 -->
+
+    <select id="findByOrderByHandledAscIdDesc" resultMap="base">
+        select <include refid="columns"/> from question_reports
+        order by handled asc, id desc
+        limit #{limit}
+    </select>
+
+    <select id="countByHandledFalse" resultType="long">
+        select count(*) from question_reports where handled = false
+    </select>
+
+    <select id="countByVisitorIdAndDay" resultType="long">
+        select count(*) from question_reports where visitor_id = #{visitorId} and report_day = #{day}
+    </select>
+
+    <select id="existsByQuestionIdAndPathAndHandledFalse" resultType="boolean">
+        select count(*) > 0 from question_reports
+        where question_id = #{questionId} and path = #{path} and handled = false
+    </select>
+
+    <select id="topReported" resultType="com.csstudy.backend.mapper.ReportedQuestionRow">
+        select question_id, path, count(*) as count
+        from question_reports
+        group by question_id, path
+        order by count(*) desc
+        limit #{limit}
+    </select>
+
+    <select id="countSince" resultType="long">
+        select count(*) from question_reports where report_day >= #{from}
+    </select>
+
+</mapper>

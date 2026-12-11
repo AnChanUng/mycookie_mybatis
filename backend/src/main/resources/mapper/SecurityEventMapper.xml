@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csstudy.backend.mapper.SecurityEventMapper">
+
+    <!-- 표 security_events 의 한 줄을 SecurityEvent 객체로 옮기는 규칙 -->
+    <resultMap id="base" type="com.csstudy.backend.entity.SecurityEvent">
+        <id property="id" column="id"/>
+        <result property="ip" column="ip"/>
+        <result property="method" column="method"/>
+        <result property="occurredAt" column="occurred_at"/>
+        <result property="path" column="path"/>
+        <result property="reason" column="reason"/>
+        <result property="requestsInWindow" column="requests_in_window"/>
+        <result property="status" column="status"/>
+        <result property="userAgent" column="user_agent"/>
+    </resultMap>
+
+    <sql id="columns">id, ip, method, occurred_at, path, reason, requests_in_window, status, user_agent</sql>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        insert into security_events (ip, method, occurred_at, path, reason, requests_in_window, status, user_agent)
+        values (#{ip}, #{method}, #{occurredAt}, #{path}, #{reason}, #{requestsInWindow}, #{status}, #{userAgent})
+    </insert>
+
+    <update id="update">
+        update security_events
+        set ip = #{ip},
+            method = #{method},
+            occurred_at = #{occurredAt},
+            path = #{path},
+            reason = #{reason},
+            requests_in_window = #{requestsInWindow},
+            status = #{status},
+            user_agent = #{userAgent}
+        where id = #{id}
+    </update>
+
+    <select id="findById" resultMap="base">
+        select <include refid="columns"/> from security_events where id = #{id}
+    </select>
+
+    <select id="findAll" resultMap="base">
+        select <include refid="columns"/> from security_events order by id
+    </select>
+
+    <select id="count" resultType="long">
+        select count(*) from security_events
+    </select>
+
+    <select id="existsById" resultType="boolean">
+        select count(*) > 0 from security_events where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from security_events where id = #{id}
+    </delete>
+
+    <delete id="deleteAll">
+        delete from security_events
+    </delete>
+
+    <!-- 여기부터는 이 매퍼에만 있는 질의 -->
+
+    <delete id="deleteByOccurredAtBefore">
+        delete from security_events where occurred_at &lt; #{cutoff}
+    </delete>
+
+    <select id="newestIds" resultType="long">
+        select id from security_events order by id desc limit #{limit} offset #{offset}
+    </select>
+
+    <delete id="deleteByIdLessThanEqual">
+        delete from security_events where id &lt;= #{id}
+    </delete>
+
+</mapper>

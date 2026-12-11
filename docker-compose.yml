@@ -1,0 +1,13 @@
+# 로컬 개발용 PostgreSQL. 백엔드 기본 설정(localhost:5432, cs_study, postgres)과 맞춰 두었다
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: cs_study
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+volumes:
+  dbdata:

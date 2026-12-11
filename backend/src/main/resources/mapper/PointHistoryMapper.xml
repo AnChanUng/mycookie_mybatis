@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csstudy.backend.mapper.PointHistoryMapper">
+
+    <!-- 표 point_history 의 한 줄을 PointHistory 객체로 옮기는 규칙 -->
+    <resultMap id="base" type="com.csstudy.backend.entity.PointHistory">
+        <id property="id" column="id"/>
+        <result property="amount" column="amount"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="memo" column="memo"/>
+        <result property="reason" column="reason"/>
+        <result property="userId" column="user_id"/>
+    </resultMap>
+
+    <sql id="columns">id, amount, created_at, memo, reason, user_id</sql>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        insert into point_history (amount, created_at, memo, reason, user_id)
+        values (#{amount}, #{createdAt}, #{memo}, #{reason}, #{userId})
+    </insert>
+
+    <update id="update">
+        update point_history
+        set amount = #{amount},
+            created_at = #{createdAt},
+            memo = #{memo},
+            reason = #{reason},
+            user_id = #{userId}
+        where id = #{id}
+    </update>
+
+    <select id="findById" resultMap="base">
+        select <include refid="columns"/> from point_history where id = #{id}
+    </select>
+
+    <select id="findAll" resultMap="base">
+        select <include refid="columns"/> from point_history order by id
+    </select>
+
+    <select id="count" resultType="long">
+        select count(*) from point_history
+    </select>
+
+    <select id="existsById" resultType="boolean">
+        select count(*) > 0 from point_history where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from point_history where id = #{id}
+    </delete>
+
+    <delete id="deleteAll">
+        delete from point_history
+    </delete>
+
+    <!-- 여기부터는 이 매퍼에만 있는 질의 -->
+
+    <select id="findTop30ByUserIdOrderByIdDesc" resultMap="base">
+        select <include refid="columns"/> from point_history
+        where user_id = #{userId}
+        order by id desc
+        limit 30
+    </select>
+
+</mapper>

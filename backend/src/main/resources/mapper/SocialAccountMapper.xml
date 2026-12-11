@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csstudy.backend.mapper.SocialAccountMapper">
+
+    <!-- 표 social_accounts 의 한 줄을 SocialAccount 객체로 옮기는 규칙 -->
+    <resultMap id="base" type="com.csstudy.backend.entity.SocialAccount">
+        <id property="id" column="id"/>
+        <result property="ageRange" column="age_range"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="email" column="email"/>
+        <result property="provider" column="provider"/>
+        <result property="providerUserId" column="provider_user_id"/>
+        <association property="user" column="user_id" select="com.csstudy.backend.mapper.UserMapper.findById"/>
+    </resultMap>
+
+    <sql id="columns">id, age_range, created_at, email, provider, provider_user_id, user_id</sql>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        insert into social_accounts (age_range, created_at, email, provider, provider_user_id, user_id)
+        values (#{ageRange}, #{createdAt}, #{email}, #{provider}, #{providerUserId}, #{user.id})
+    </insert>
+
+    <update id="update">
+        update social_accounts
+        set age_range = #{ageRange},
+            email = #{email},
+            provider = #{provider},
+            provider_user_id = #{providerUserId},
+            user_id = #{user.id}
+        where id = #{id}
+    </update>
+
+    <select id="findById" resultMap="base">
+        select <include refid="columns"/> from social_accounts where id = #{id}
+    </select>
+
+    <select id="findAll" resultMap="base">
+        select <include refid="columns"/> from social_accounts order by id
+    </select>
+
+    <select id="count" resultType="long">
+        select count(*) from social_accounts
+    </select>
+
+    <select id="existsById" resultType="boolean">
+        select count(*) > 0 from social_accounts where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from social_accounts where id = #{id}
+    </delete>
+
+    <delete id="deleteAll">
+        delete from social_accounts
+    </delete>
+
+    <!-- 여기부터는 이 매퍼에만 있는 질의 -->
+
+    <select id="findByProviderAndProviderUserId" resultMap="base">
+        select <include refid="columns"/> from social_accounts
+        where provider = #{provider} and provider_user_id = #{providerUserId}
+    </select>
+
+    <select id="existsByUserIdAndProvider" resultType="boolean">
+        select count(*) > 0 from social_accounts where user_id = #{userId} and provider = #{provider}
+    </select>
+
+    <select id="findByUserId" resultMap="base">
+        select <include refid="columns"/> from social_accounts where user_id = #{userId} order by id
+    </select>
+
+</mapper>

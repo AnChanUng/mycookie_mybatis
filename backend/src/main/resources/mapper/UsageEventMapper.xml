@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csstudy.backend.mapper.UsageEventMapper">
+
+    <!-- 표 usage_events 의 한 줄을 UsageEvent 객체로 옮기는 규칙 -->
+    <resultMap id="base" type="com.csstudy.backend.entity.UsageEvent">
+        <id property="id" column="id"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="day" column="event_day"/>
+        <result property="detail" column="detail"/>
+        <result property="device" column="device"/>
+        <result property="path" column="path"/>
+        <result property="referrer" column="referrer"/>
+        <result property="score" column="score"/>
+        <result property="seconds" column="seconds"/>
+        <result property="total" column="total"/>
+        <result property="type" column="event_type"/>
+        <result property="visitorId" column="visitor_id"/>
+    </resultMap>
+
+    <sql id="columns">id, created_at, event_day, detail, device, path, referrer, score, seconds, total, event_type, visitor_id</sql>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        insert into usage_events (created_at, event_day, detail, device, path, referrer, score, seconds, total, event_type, visitor_id)
+        values (#{createdAt}, #{day}, #{detail}, #{device}, #{path}, #{referrer}, #{score}, #{seconds}, #{total}, #{type}, #{visitorId})
+    </insert>
+
+    <update id="update">
+        update usage_events
+        set event_day = #{day},
+            detail = #{detail},
+            device = #{device},
+            path = #{path},
+            referrer = #{referrer},
+            score = #{score},
+            seconds = #{seconds},
+            total = #{total},
+            event_type = #{type},
+            visitor_id = #{visitorId}
+        where id = #{id}
+    </update>
+
+    <select id="findById" resultMap="base">
+        select <include refid="columns"/> from usage_events where id = #{id}
+    </select>
+
+    <select id="findAll" resultMap="base">
+        select <include refid="columns"/> from usage_events order by id
+    </select>
+
+    <select id="count" resultType="long">
+        select count(*) from usage_events
+    </select>
+
+    <select id="existsById" resultType="boolean">
+        select count(*) > 0 from usage_events where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from usage_events where id = #{id}
+    </delete>
+
+    <delete id="deleteAll">
+        delete from usage_events
+    </delete>
+
+    <!-- 여기부터는 이 매퍼에만 있는 질의 -->
+
+    <select id="publicDailyVisitors" resultType="com.csstudy.backend.mapper.UsageDayRow">
+        select event_day as "day", count(distinct visitor_id) as visitors
+        from usage_events
+        where event_type = 'view' and event_day between #{from} and #{through} and path not like '/admin%'
+        group by event_day
+        order by event_day
+    </select>
+
+    <select id="publicVisitors" resultType="long">
+        select count(distinct visitor_id) from usage_events
+        where event_type = 'view' and event_day between #{from} and #{through} and path not like '/admin%'
+    </select>
+
+    <select id="publicPageViews" resultType="long">
+        select count(*) from usage_events
+        where event_type = 'view' and event_day between #{from} and #{through} and path not like '/admin%'
+    </select>
+
+    <select id="publicExamCompletions" resultType="long">
+        select count(*) from usage_events
+        where event_type = 'exam' and event_day &lt;= #{through} and path not like '/admin%'
+    </select>
+
+    <select id="solvedCounts" resultType="com.csstudy.backend.mapper.UsageSolvedRow">
+        select visitor_id, path,
+               max(case when detail = 'cospro' then 1 else coalesce(total, 0) end) as count
+        from usage_events
+        where event_type = 'exam' and visitor_id is not null
+        group by visitor_id, path
+    </select>
+
+</mapper>

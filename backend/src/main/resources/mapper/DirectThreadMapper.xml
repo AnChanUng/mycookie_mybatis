@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csstudy.backend.mapper.DirectThreadMapper">
+
+    <!-- 표 direct_threads 의 한 줄을 DirectThread 객체로 옮기는 규칙 -->
+    <resultMap id="base" type="com.csstudy.backend.entity.DirectThread">
+        <id property="id" column="id"/>
+        <result property="friends" column="friends"/>
+        <result property="highUser" column="high_user"/>
+        <result property="lowUser" column="low_user"/>
+        <result property="requestedBy" column="requested_by"/>
+    </resultMap>
+
+    <sql id="columns">id, friends, high_user, low_user, requested_by</sql>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        insert into direct_threads (friends, high_user, low_user, requested_by)
+        values (#{friends}, #{highUser}, #{lowUser}, #{requestedBy})
+    </insert>
+
+    <update id="update">
+        update direct_threads
+        set friends = #{friends},
+            high_user = #{highUser},
+            low_user = #{lowUser},
+            requested_by = #{requestedBy}
+        where id = #{id}
+    </update>
+
+    <select id="findById" resultMap="base">
+        select <include refid="columns"/> from direct_threads where id = #{id}
+    </select>
+
+    <select id="findAll" resultMap="base">
+        select <include refid="columns"/> from direct_threads order by id
+    </select>
+
+    <select id="count" resultType="long">
+        select count(*) from direct_threads
+    </select>
+
+    <select id="existsById" resultType="boolean">
+        select count(*) > 0 from direct_threads where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from direct_threads where id = #{id}
+    </delete>
+
+    <delete id="deleteAll">
+        delete from direct_threads
+    </delete>
+
+    <!-- 여기부터는 이 매퍼에만 있는 질의 -->
+
+    <select id="findByLowUserAndHighUser" resultMap="base">
+        select <include refid="columns"/> from direct_threads where low_user = #{low} and high_user = #{high}
+    </select>
+
+    <select id="findByLowUserOrHighUserOrderByIdDesc" resultMap="base">
+        select <include refid="columns"/> from direct_threads where low_user = #{low} or high_user = #{high} order by id desc
+    </select>
+
+    <select id="reload" resultMap="base" flushCache="true" useCache="false">
+        select <include refid="columns"/> from direct_threads where id = #{id}
+    </select>
+
+</mapper>

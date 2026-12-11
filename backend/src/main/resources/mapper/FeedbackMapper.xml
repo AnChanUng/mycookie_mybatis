@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csstudy.backend.mapper.FeedbackMapper">
+
+    <!-- 표 feedbacks 의 한 줄을 Feedback 객체로 옮기는 규칙 -->
+    <resultMap id="base" type="com.csstudy.backend.entity.Feedback">
+        <id property="id" column="id"/>
+        <result property="content" column="content"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="day" column="feedback_day"/>
+        <result property="issueNumber" column="issue_number"/>
+        <result property="issueSeq" column="issue_seq"/>
+        <result property="issueUrl" column="issue_url"/>
+        <result property="kind" column="kind"/>
+        <result property="nickname" column="nickname"/>
+        <result property="notifiedAt" column="notified_at"/>
+        <result property="path" column="path"/>
+        <result property="title" column="title"/>
+        <result property="userAgent" column="user_agent"/>
+        <result property="visitorId" column="visitor_id"/>
+    </resultMap>
+
+    <sql id="columns">id, content, created_at, feedback_day, issue_number, issue_seq, issue_url, kind, nickname, notified_at, path, title, user_agent, visitor_id</sql>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        insert into feedbacks (content, created_at, feedback_day, issue_number, issue_seq, issue_url, kind, nickname, notified_at, path, title, user_agent, visitor_id)
+        values (#{content}, #{createdAt}, #{day}, #{issueNumber}, #{issueSeq}, #{issueUrl}, #{kind}, #{nickname}, #{notifiedAt}, #{path}, #{title}, #{userAgent}, #{visitorId})
+    </insert>
+
+    <update id="update">
+        update feedbacks
+        set content = #{content},
+            feedback_day = #{day},
+            issue_number = #{issueNumber},
+            issue_seq = #{issueSeq},
+            issue_url = #{issueUrl},
+            kind = #{kind},
+            nickname = #{nickname},
+            notified_at = #{notifiedAt},
+            path = #{path},
+            title = #{title},
+            user_agent = #{userAgent},
+            visitor_id = #{visitorId}
+        where id = #{id}
+    </update>
+
+    <select id="findById" resultMap="base">
+        select <include refid="columns"/> from feedbacks where id = #{id}
+    </select>
+
+    <select id="findAll" resultMap="base">
+        select <include refid="columns"/> from feedbacks order by id
+    </select>
+
+    <select id="count" resultType="long">
+        select count(*) from feedbacks
+    </select>
+
+    <select id="existsById" resultType="boolean">
+        select count(*) > 0 from feedbacks where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from feedbacks where id = #{id}
+    </delete>
+
+    <delete id="deleteAll">
+        delete from feedbacks
+    </delete>
+
+    <!-- 여기부터는 이 매퍼에만 있는 질의 -->
+
+    <select id="countByVisitorIdAndDay" resultType="long">
+        select count(*) from feedbacks where visitor_id = #{visitorId} and feedback_day = #{day}
+    </select>
+
+    <select id="countByDay" resultType="long">
+        select count(*) from feedbacks where feedback_day = #{day}
+    </select>
+
+    <!-- 켜진 단계(issues, notices) 가운데 하나라도 끝나지 않은 제보. 둘 다 꺼져 있으면 아무것도 고르지 않는다 -->
+    <select id="findUnfinished" resultMap="base">
+        select <include refid="columns"/> from feedbacks
+        where created_at between #{from} and #{to}
+        <choose>
+            <when test="issues and notices">and (issue_number is null or notified_at is null)</when>
+            <when test="issues">and issue_number is null</when>
+            <when test="notices">and notified_at is null</when>
+            <otherwise>and 1 = 0</otherwise>
+        </choose>
+        order by id
+        limit #{limit}
+    </select>
+
+</mapper>

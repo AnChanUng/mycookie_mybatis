@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csstudy.backend.mapper.CohortMembershipMapper">
+
+    <!-- 표 cohort_memberships 의 한 줄을 CohortMembership 객체로 옮기는 규칙 -->
+    <resultMap id="base" type="com.csstudy.backend.entity.CohortMembership">
+        <id property="subjectKey" column="subject_key"/>
+        <result property="campus" column="campus"/>
+        <result property="capturedAt" column="captured_at"/>
+        <result property="classNumber" column="class_number"/>
+        <result property="generation" column="generation"/>
+        <result property="program" column="program"/>
+        <result property="userId" column="user_id"/>
+        <result property="visitorId" column="visitor_id"/>
+    </resultMap>
+
+    <sql id="columns">subject_key, campus, captured_at, class_number, generation, program, user_id, visitor_id</sql>
+
+    <insert id="insert">
+        insert into cohort_memberships (subject_key, campus, captured_at, class_number, generation, program, user_id, visitor_id)
+        values (#{subjectKey}, #{campus}, #{capturedAt}, #{classNumber}, #{generation}, #{program}, #{userId}, #{visitorId})
+    </insert>
+
+    <update id="update">
+        update cohort_memberships
+        set campus = #{campus},
+            captured_at = #{capturedAt},
+            class_number = #{classNumber},
+            generation = #{generation},
+            program = #{program},
+            user_id = #{userId},
+            visitor_id = #{visitorId}
+        where subject_key = #{subjectKey}
+    </update>
+
+    <select id="findById" resultMap="base">
+        select <include refid="columns"/> from cohort_memberships where subject_key = #{id}
+    </select>
+
+    <select id="findAll" resultMap="base">
+        select <include refid="columns"/> from cohort_memberships order by subject_key
+    </select>
+
+    <select id="count" resultType="long">
+        select count(*) from cohort_memberships
+    </select>
+
+    <select id="existsById" resultType="boolean">
+        select count(*) > 0 from cohort_memberships where subject_key = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from cohort_memberships where subject_key = #{id}
+    </delete>
+
+    <delete id="deleteAll">
+        delete from cohort_memberships
+    </delete>
+
+    <!-- 여기부터는 이 매퍼에만 있는 질의 -->
+
+    <select id="findByUserId" resultMap="base">
+        select <include refid="columns"/> from cohort_memberships where user_id = #{userId} order by subject_key
+    </select>
+
+</mapper>

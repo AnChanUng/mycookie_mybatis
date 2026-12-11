@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csstudy.backend.mapper.NewsletterConceptMapper">
+
+    <!-- 표 newsletter_concepts 의 한 줄을 NewsletterConcept 객체로 옮기는 규칙 -->
+    <resultMap id="base" type="com.csstudy.backend.entity.NewsletterConcept">
+        <id property="id" column="id"/>
+        <result property="content" column="content"/>
+        <result property="slug" column="slug"/>
+        <result property="summary" column="summary"/>
+        <result property="term" column="term"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+
+    <sql id="columns">id, content, slug, summary, term, updated_at</sql>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        insert into newsletter_concepts (content, slug, summary, term, updated_at)
+        values (#{content}, #{slug}, #{summary}, #{term}, #{updatedAt})
+    </insert>
+
+    <update id="update">
+        update newsletter_concepts
+        set content = #{content},
+            slug = #{slug},
+            summary = #{summary},
+            term = #{term},
+            updated_at = #{updatedAt}
+        where id = #{id}
+    </update>
+
+    <select id="findById" resultMap="base">
+        select <include refid="columns"/> from newsletter_concepts where id = #{id}
+    </select>
+
+    <select id="findAll" resultMap="base">
+        select <include refid="columns"/> from newsletter_concepts order by id
+    </select>
+
+    <select id="count" resultType="long">
+        select count(*) from newsletter_concepts
+    </select>
+
+    <select id="existsById" resultType="boolean">
+        select count(*) > 0 from newsletter_concepts where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from newsletter_concepts where id = #{id}
+    </delete>
+
+    <delete id="deleteAll">
+        delete from newsletter_concepts
+    </delete>
+
+    <!-- 여기부터는 이 매퍼에만 있는 질의 -->
+
+    <select id="findBySlug" resultMap="base">
+        select <include refid="columns"/> from newsletter_concepts where slug = #{slug}
+    </select>
+
+    <select id="findBySlugIn" resultMap="base">
+        select <include refid="columns"/> from newsletter_concepts
+        <choose>
+            <when test="slugs == null or slugs.isEmpty()">where 1 = 0</when>
+            <otherwise>
+                where slug in
+                <foreach collection="slugs" item="slug" open="(" separator="," close=")">#{slug}</foreach>
+            </otherwise>
+        </choose>
+    </select>
+
+</mapper>

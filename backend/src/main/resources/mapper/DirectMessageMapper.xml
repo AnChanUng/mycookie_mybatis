@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csstudy.backend.mapper.DirectMessageMapper">
+
+    <!-- 표 direct_messages 의 한 줄을 DirectMessage 객체로 옮기는 규칙 -->
+    <resultMap id="base" type="com.csstudy.backend.entity.DirectMessage">
+        <id property="id" column="id"/>
+        <result property="clientId" column="client_id"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="readAt" column="read_at"/>
+        <result property="senderId" column="sender_id"/>
+        <result property="text" column="text"/>
+        <result property="threadId" column="thread_id"/>
+    </resultMap>
+
+    <sql id="columns">id, client_id, created_at, read_at, sender_id, text, thread_id</sql>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        insert into direct_messages (client_id, created_at, read_at, sender_id, text, thread_id)
+        values (#{clientId}, #{createdAt}, #{readAt}, #{senderId}, #{text}, #{threadId})
+    </insert>
+
+    <update id="update">
+        update direct_messages
+        set client_id = #{clientId},
+            created_at = #{createdAt},
+            read_at = #{readAt},
+            sender_id = #{senderId},
+            text = #{text},
+            thread_id = #{threadId}
+        where id = #{id}
+    </update>
+
+    <select id="findById" resultMap="base">
+        select <include refid="columns"/> from direct_messages where id = #{id}
+    </select>
+
+    <select id="findAll" resultMap="base">
+        select <include refid="columns"/> from direct_messages order by id
+    </select>
+
+    <select id="count" resultType="long">
+        select count(*) from direct_messages
+    </select>
+
+    <select id="existsById" resultType="boolean">
+        select count(*) > 0 from direct_messages where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from direct_messages where id = #{id}
+    </delete>
+
+    <delete id="deleteAll">
+        delete from direct_messages
+    </delete>
+
+    <!-- 여기부터는 이 매퍼에만 있는 질의 -->
+
+    <select id="findTop100ByThreadIdOrderByIdDesc" resultMap="base">
+        select <include refid="columns"/> from direct_messages where thread_id = #{id} order by id desc limit 100
+    </select>
+
+    <select id="findBySenderIdAndClientId" resultMap="base">
+        select <include refid="columns"/> from direct_messages where sender_id = #{sender} and client_id = #{client}
+    </select>
+
+    <select id="findTopBySenderIdOrderByIdDesc" resultMap="base">
+        select <include refid="columns"/> from direct_messages where sender_id = #{sender} order by id desc limit 1
+    </select>
+
+    <select id="findTopByThreadIdOrderByIdDesc" resultMap="base">
+        select <include refid="columns"/> from direct_messages where thread_id = #{thread} order by id desc limit 1
+    </select>
+
+    <select id="countByThreadIdAndSenderIdNotAndReadAtIsNull" resultType="long">
+        select count(*) from direct_messages
+        where thread_id = #{thread} and sender_id &lt;&gt; #{sender} and read_at is null
+    </select>
+
+    <update id="markRead">
+        update direct_messages
+        set read_at = #{at}
+        where thread_id = #{thread} and sender_id &lt;&gt; #{me} and read_at is null and id &lt;= #{last}
+    </update>
+
+</mapper>

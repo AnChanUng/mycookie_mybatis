@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csstudy.backend.mapper.TierAwardMapper">
+
+    <!-- 표 tier_awards 의 한 줄을 TierAward 객체로 옮기는 규칙 -->
+    <resultMap id="base" type="com.csstudy.backend.entity.TierAward">
+        <id property="subjectKey" column="subject_key"/>
+        <result property="tierLevel" column="tier_level"/>
+    </resultMap>
+
+    <sql id="columns">subject_key, tier_level</sql>
+
+    <insert id="insert">
+        insert into tier_awards (subject_key, tier_level)
+        values (#{subjectKey}, #{tierLevel})
+    </insert>
+
+    <update id="update">
+        update tier_awards
+        set tier_level = #{tierLevel}
+        where subject_key = #{subjectKey}
+    </update>
+
+    <select id="findById" resultMap="base">
+        select <include refid="columns"/> from tier_awards where subject_key = #{id}
+    </select>
+
+    <select id="findAll" resultMap="base">
+        select <include refid="columns"/> from tier_awards order by subject_key
+    </select>
+
+    <select id="count" resultType="long">
+        select count(*) from tier_awards
+    </select>
+
+    <select id="existsById" resultType="boolean">
+        select count(*) > 0 from tier_awards where subject_key = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from tier_awards where subject_key = #{id}
+    </delete>
+
+    <delete id="deleteAll">
+        delete from tier_awards
+    </delete>
+
+    <!-- 여기부터는 이 매퍼에만 있는 질의 -->
+
+    <!-- 잠그는 읽기는 같은 트랜잭션에서 앞서 읽어 둔 결과(MyBatis 1차 캐시)를 쓰지 않고 항상 DB에서 읽는다 -->
+    <select id="findForUpdate" resultMap="base" flushCache="true">
+        select <include refid="columns"/> from tier_awards where subject_key = #{key} for update
+    </select>
+
+</mapper>

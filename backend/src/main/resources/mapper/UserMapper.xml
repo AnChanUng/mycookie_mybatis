@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csstudy.backend.mapper.UserMapper">
+
+    <!-- 표 users 의 한 줄을 User 객체로 옮기는 규칙 -->
+    <resultMap id="base" type="com.csstudy.backend.entity.User">
+        <id property="id" column="id"/>
+        <result property="baseTier" column="base_tier"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="email" column="email"/>
+        <result property="nickname" column="nickname"/>
+        <result property="password" column="password"/>
+        <result property="passwordSet" column="password_set"/>
+    </resultMap>
+
+    <sql id="columns">id, base_tier, created_at, email, nickname, password, password_set</sql>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        insert into users (base_tier, created_at, email, nickname, password, password_set)
+        values (#{baseTier}, #{createdAt}, #{email}, #{nickname}, #{password}, #{passwordSet})
+    </insert>
+
+    <update id="update">
+        update users
+        set base_tier = #{baseTier},
+            email = #{email},
+            nickname = #{nickname},
+            password = #{password},
+            password_set = #{passwordSet}
+        where id = #{id}
+    </update>
+
+    <select id="findById" resultMap="base">
+        select <include refid="columns"/> from users where id = #{id}
+    </select>
+
+    <select id="findAll" resultMap="base">
+        select <include refid="columns"/> from users order by id
+    </select>
+
+    <select id="count" resultType="long">
+        select count(*) from users
+    </select>
+
+    <select id="existsById" resultType="boolean">
+        select count(*) > 0 from users where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from users where id = #{id}
+    </delete>
+
+    <delete id="deleteAll">
+        delete from users
+    </delete>
+
+    <!-- 여기부터는 이 매퍼에만 있는 질의 -->
+
+    <select id="findByNickname" resultMap="base">
+        select <include refid="columns"/> from users where nickname = #{nickname}
+    </select>
+
+    <!-- 로그인, 비밀번호 변경처럼 같은 계정을 동시에 고치면 안 될 때 줄을 잠근다 -->
+    <select id="findByNicknameForUpdate" resultMap="base">
+        select <include refid="columns"/> from users where nickname = #{nickname} for update
+    </select>
+
+    <select id="findForUpdate" resultMap="base">
+        select <include refid="columns"/> from users where id = #{id} for update
+    </select>
+
+    <select id="existsByNickname" resultType="boolean">
+        select count(*) > 0 from users where nickname = #{nickname}
+    </select>
+
+    <!-- pattern 은 매퍼 인터페이스에서 %, _ 를 글자 그대로 찾도록 바꾼 뒤 앞뒤에 % 를 붙여 넘긴다 -->
+    <select id="searchByNicknamePattern" resultMap="base">
+        select <include refid="columns"/> from users
+        where lower(nickname) like lower(#{pattern}) escape '!'
+        order by nickname asc
+        limit #{limit}
+    </select>
+
+    <select id="findByNicknameIn" resultMap="base">
+        select <include refid="columns"/> from users
+        where
+        <choose>
+            <when test="nicknames != null and !nicknames.isEmpty()">
+                nickname in
+                <foreach collection="nicknames" item="n" open="(" separator="," close=")">#{n}</foreach>
+            </when>
+            <otherwise>1 = 0</otherwise>
+        </choose>
+    </select>
+
+    <select id="findByEmail" resultMap="base">
+        select <include refid="columns"/> from users where email = #{email}
+    </select>
+
+    <select id="existsByEmail" resultType="boolean">
+        select count(*) > 0 from users where email = #{email}
+    </select>
+
+</mapper>

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csstudy.backend.mapper.MailFailureMapper">
+
+    <!-- 표 mail_failures 의 한 줄을 MailFailure 객체로 옮기는 규칙 -->
+    <resultMap id="base" type="com.csstudy.backend.entity.MailFailure">
+        <id property="id" column="id"/>
+        <result property="at" column="at"/>
+        <result property="kind" column="kind"/>
+        <result property="reason" column="reason"/>
+        <result property="recipient" column="recipient"/>
+        <result property="subject" column="subject"/>
+    </resultMap>
+
+    <sql id="columns">id, at, kind, reason, recipient, subject</sql>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        insert into mail_failures (at, kind, reason, recipient, subject)
+        values (#{at}, #{kind}, #{reason}, #{recipient}, #{subject})
+    </insert>
+
+    <update id="update">
+        update mail_failures
+        set at = #{at},
+            kind = #{kind},
+            reason = #{reason},
+            recipient = #{recipient},
+            subject = #{subject}
+        where id = #{id}
+    </update>
+
+    <select id="findById" resultMap="base">
+        select <include refid="columns"/> from mail_failures where id = #{id}
+    </select>
+
+    <select id="findAll" resultMap="base">
+        select <include refid="columns"/> from mail_failures order by id
+    </select>
+
+    <select id="count" resultType="long">
+        select count(*) from mail_failures
+    </select>
+
+    <select id="existsById" resultType="boolean">
+        select count(*) > 0 from mail_failures where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from mail_failures where id = #{id}
+    </delete>
+
+    <delete id="deleteAll">
+        delete from mail_failures
+    </delete>
+
+    <!-- 여기부터는 이 매퍼에만 있는 질의 -->
+
+    <select id="countByAtAfter" resultType="long">
+        select count(*) from mail_failures where at > #{since}
+    </select>
+
+    <select id="countByKindSince" resultType="com.csstudy.backend.mapper.MailFailureCountRow">
+        select kind as name, count(*) as count
+        from mail_failures
+        where at > #{since}
+        group by kind
+    </select>
+
+    <select id="topReasonsSince" resultType="com.csstudy.backend.mapper.MailFailureCountRow">
+        select reason as name, count(*) as count
+        from mail_failures
+        where at > #{since}
+        group by reason
+        order by count(*) desc
+        limit #{limit}
+    </select>
+
+    <delete id="deleteOlderThan">
+        delete from mail_failures where at &lt; #{before}
+    </delete>
+
+</mapper>

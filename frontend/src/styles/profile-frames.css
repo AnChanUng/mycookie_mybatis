@@ -1,0 +1,102 @@
+/* 프로필 아이콘 테두리(등급 보상). 프로필 카드 · 채팅 · 순위 · 헤더가 함께 쓴다.
+   게임 프로필처럼 금속 결(은 · 금)과 도는 빛(다이아 · 루비)으로 그린다.
+   아이콘 바깥에 고리를 하나 덧그린다: --pf-ring(아이콘과 고리 사이 + 고리 두께), --pf-w(고리 두께) */
+.frame-silver, .frame-gold, .frame-diamond, .frame-ruby, .frame-flame, .frame-rainbow, .frame-pastel, .frame-ribbon, .frame-heart, .frame-aurora, .frame-galaxy { --pf-ring: 5px; --pf-w: 3px; position: relative; isolation: isolate; }
+.pf-small.frame-silver, .pf-small.frame-gold, .pf-small.frame-diamond, .pf-small.frame-ruby, .pf-small.frame-flame, .pf-small.frame-rainbow, .pf-small.frame-pastel, .pf-small.frame-ribbon, .pf-small.frame-heart, .pf-small.frame-aurora, .pf-small.frame-galaxy { --pf-ring: 3px; --pf-w: 2px; }
+
+.frame-silver::after, .frame-gold::after, .frame-diamond::after, .frame-ruby::after, .frame-flame::after, .frame-rainbow::after, .frame-pastel::after, .frame-ribbon::after, .frame-heart::after, .frame-aurora::after, .frame-galaxy::after {
+  content: ''; position: absolute; inset: calc(var(--pf-ring) * -1); z-index: 1;
+  border-radius: 50%; pointer-events: none;
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--pf-w)), #000 calc(100% - var(--pf-w) + .5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - var(--pf-w)), #000 calc(100% - var(--pf-w) + .5px));
+}
+/* 은: 차가운 금속 결 */
+.frame-silver::after { background: conic-gradient(from 210deg, #f4f7fa, #9aa8b6, #ffffff, #7d8c9c, #dfe6ec, #f4f7fa); }
+/* 금: 따뜻한 금속 결 + 은은한 빛 */
+.frame-gold::after { background: conic-gradient(from 200deg, #fff5cc, #e3a72c, #fff0a8, #b47410, #ffd66b, #fff5cc); }
+.frame-gold { box-shadow: 0 0 10px rgba(227, 167, 44, .35); }
+/* 다이아: 빛이 돌아가는 고리 */
+.frame-diamond::after { background: conic-gradient(#e9fcff, #38c6f2, #ffffff, #1e8fd2, #b9f1ff, #e9fcff); animation: pf-spin 4s linear infinite; }
+.frame-diamond { box-shadow: 0 0 14px rgba(56, 198, 242, .45); }
+/* 루비: 빠르게 도는 붉은 빛 + 맥박처럼 번지는 빛 */
+.frame-ruby::after { background: conic-gradient(#ffe0e8, #e8436e, #ff9cb6, #a3123d, #ff5c86, #ffe0e8); animation: pf-spin 2.6s linear infinite; }
+.frame-ruby { animation: pf-glow 2.2s ease-in-out infinite; }
+
+/* 상점: 불꽃(주황 · 노랑이 일렁이는 고리) */
+.frame-flame::after { background: conic-gradient(#fff3b0, #ff9f1c, #ff4d00, #ffd166, #ff6b2c, #fff3b0); animation: pf-spin 3s linear infinite; }
+.frame-flame { box-shadow: 0 0 12px rgba(255, 107, 44, .45); }
+/* 상점: 무지개(여러 색이 천천히 도는 고리) */
+.frame-rainbow::after { background: conic-gradient(#ff5f6d, #ffc371, #f9f871, #4ade80, #38bdf8, #818cf8, #e879f9, #ff5f6d); animation: pf-spin 5s linear infinite; }
+.frame-rainbow { box-shadow: 0 0 12px rgba(129, 140, 248, .4); }
+/* 상점: 파스텔(분홍 · 라일락 · 민트 · 복숭아가 천천히 도는 고리) */
+.frame-pastel::after { background: conic-gradient(#ffc8dd, #cdb4ff, #b8f2e6, #ffd6a5, #ffafcc, #ffc8dd); animation: pf-spin 7s linear infinite; }
+.frame-pastel { box-shadow: 0 0 12px rgba(205, 180, 255, .45); }
+/* 상점: 리본(분홍 · 흰 줄무늬가 감긴 고리) */
+.frame-ribbon::after { background: repeating-conic-gradient(#ff8fb8 0 18deg, #fff 18deg 30deg); animation: pf-spin 9s linear infinite; }
+.frame-ribbon { box-shadow: 0 0 10px rgba(255, 143, 184, .45); }
+/* 상점: 하트 반짝(분홍 고리 + 두근거리듯 번지는 빛) */
+.frame-heart::after { background: conic-gradient(#ffe3ee, #ff5d8f, #ffb3c9, #ff2e6e, #ffc2d6, #ffe3ee); animation: pf-spin 3.6s linear infinite; }
+.frame-heart { animation: pf-heart 1.6s ease-in-out infinite; }
+@keyframes pf-heart {
+  0%, 100% { box-shadow: 0 0 8px rgba(255, 93, 143, .35); }
+  15% { box-shadow: 0 0 18px 3px rgba(255, 93, 143, .6); }
+  30% { box-shadow: 0 0 10px rgba(255, 93, 143, .4); }
+  45% { box-shadow: 0 0 20px 4px rgba(255, 93, 143, .65); }
+}
+
+/* 레어 · 전설 테두리는 고리를 더 굵게 */
+.frame-aurora, .frame-galaxy { --pf-ring: 7px; --pf-w: 5px; }
+.pf-small.frame-aurora, .pf-small.frame-galaxy { --pf-ring: 4px; --pf-w: 3px; }
+/* 레어(5,000P): 오로라. 민트 · 보라 · 분홍 빛이 색을 바꾸며 돌고, 부드럽게 번진다 */
+.frame-aurora::after { background: conic-gradient(#7bf1d6, #6ea8ff, #b98cff, #ff8fd8, #ffd38a, #7bf1d6); animation: pf-spin 4s linear infinite, pf-hue 6s linear infinite; }
+.frame-aurora { animation: pf-aurora 3s ease-in-out infinite; }
+@keyframes pf-hue { to { filter: hue-rotate(360deg); } }
+@keyframes pf-aurora {
+  0%, 100% { box-shadow: 0 0 12px 2px rgba(123, 241, 214, .45), 0 0 24px 4px rgba(185, 140, 255, .25); }
+  50% { box-shadow: 0 0 18px 4px rgba(255, 143, 216, .5), 0 0 32px 8px rgba(110, 168, 255, .3); }
+}
+/* 전설(10,000P): 은하수. 밤하늘 고리에 별이 박혀 돌고, 금빛 별 하나가 아이콘 둘레를 돈다 */
+.frame-galaxy::after {
+  background:
+    radial-gradient(circle at 20% 30%, #fff 0 1.2px, transparent 2px),
+    radial-gradient(circle at 75% 20%, #fff 0 1px, transparent 1.8px),
+    radial-gradient(circle at 85% 70%, #ffe9a8 0 1.4px, transparent 2.2px),
+    radial-gradient(circle at 30% 85%, #fff 0 1px, transparent 1.8px),
+    radial-gradient(circle at 55% 50%, #cfe1ff 0 .9px, transparent 1.6px),
+    conic-gradient(#1b1440, #4b2a9a, #1f5fbf, #b44be1, #ff6fb5, #3a1d7a, #1b1440);
+  animation: pf-spin 6s linear infinite;
+}
+.frame-galaxy { animation: pf-galaxy 2.8s ease-in-out infinite; }
+.frame-galaxy::before {
+  content: '✦'; position: absolute; z-index: 2; inset: calc(var(--pf-ring) * -1 - 4px); pointer-events: none;
+  display: flex; justify-content: center; align-items: flex-start; line-height: 1;
+  color: #ffe08a; font-size: calc(var(--pf-ring) * 2.4 + 4px); text-shadow: 0 0 6px #ffd24d, 0 0 12px rgba(255, 210, 77, .8);
+  animation: pf-spin 5s linear infinite;
+}
+@keyframes pf-galaxy {
+  0%, 100% { box-shadow: 0 0 14px 3px rgba(122, 76, 255, .5), 0 0 28px 6px rgba(255, 111, 181, .25); }
+  50% { box-shadow: 0 0 22px 6px rgba(255, 210, 77, .45), 0 0 40px 10px rgba(122, 76, 255, .35); }
+}
+
+@keyframes pf-spin { to { transform: rotate(360deg); } }
+@keyframes pf-glow {
+  0%, 100% { box-shadow: 0 0 10px rgba(232, 67, 110, .4); }
+  50% { box-shadow: 0 0 22px 4px rgba(232, 67, 110, .6); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .frame-diamond::after, .frame-ruby::after, .frame-ruby, .frame-flame::after, .frame-rainbow::after, .frame-pastel::after, .frame-ribbon::after, .frame-heart::after { animation: none; }
+}
+
+/* 고른 대표 아이콘(이모지) 동그라미 */
+.pf-avatar {
+  --pf-size: 28px;
+  position: relative; display: inline-grid; place-items: center; flex: none;
+  width: var(--pf-size); height: var(--pf-size); border-radius: 50%;
+  background: var(--ds-surface-2); font-size: calc(var(--pf-size) * .62); line-height: 1;
+}
+
+/* 레어 · 전설 대표 아이콘: 아이콘 뒤에서 빛이 퍼진다. 전설은 금빛이 천천히 숨쉰다 */
+.avatar-rare { box-shadow: 0 0 0 2px rgba(167, 139, 250, .55), 0 0 18px 2px rgba(45, 212, 191, .45); }
+.avatar-legend { box-shadow: 0 0 0 2px rgba(245, 158, 11, .7), 0 0 22px 4px rgba(236, 72, 153, .45); animation: avatar-legend 2.6s ease-in-out infinite; }
+@keyframes avatar-legend { 50% { box-shadow: 0 0 0 2px rgba(245, 158, 11, .9), 0 0 30px 8px rgba(124, 58, 237, .5); } }
+@media (prefers-reduced-motion: reduce) { .avatar-legend { animation: none; } }

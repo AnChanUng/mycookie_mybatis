@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csstudy.backend.mapper.UserQuestionProgressMapper">
+
+    <!-- 표 user_question_progress 의 한 줄을 UserQuestionProgress 객체로 옮기는 규칙 -->
+    <resultMap id="base" type="com.csstudy.backend.entity.UserQuestionProgress">
+        <id property="id" column="id"/>
+        <result property="bookmarked" column="bookmarked"/>
+        <result property="lastStudiedAt" column="last_studied_at"/>
+        <result property="studyCount" column="study_count"/>
+        <association property="question" column="question_id" select="com.csstudy.backend.mapper.QuestionMapper.findById"/>
+        <association property="user" column="user_id" select="com.csstudy.backend.mapper.UserMapper.findById"/>
+    </resultMap>
+
+    <sql id="columns">id, bookmarked, last_studied_at, question_id, study_count, user_id</sql>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        insert into user_question_progress (bookmarked, last_studied_at, question_id, study_count, user_id)
+        values (#{bookmarked}, #{lastStudiedAt}, #{question.id}, #{studyCount}, #{user.id})
+    </insert>
+
+    <update id="update">
+        update user_question_progress
+        set bookmarked = #{bookmarked},
+            last_studied_at = #{lastStudiedAt},
+            question_id = #{question.id},
+            study_count = #{studyCount},
+            user_id = #{user.id}
+        where id = #{id}
+    </update>
+
+    <select id="findById" resultMap="base">
+        select <include refid="columns"/> from user_question_progress where id = #{id}
+    </select>
+
+    <select id="findAll" resultMap="base">
+        select <include refid="columns"/> from user_question_progress order by id
+    </select>
+
+    <select id="count" resultType="long">
+        select count(*) from user_question_progress
+    </select>
+
+    <select id="existsById" resultType="boolean">
+        select count(*) > 0 from user_question_progress where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from user_question_progress where id = #{id}
+    </delete>
+
+    <delete id="deleteAll">
+        delete from user_question_progress
+    </delete>
+
+    <!-- 여기부터는 이 매퍼에만 있는 질의 -->
+
+    <select id="findByUserIdAndQuestionId" resultMap="base">
+        select <include refid="columns"/> from user_question_progress
+        where user_id = #{userId} and question_id = #{questionId}
+    </select>
+
+    <select id="findByUserId" resultMap="base">
+        select <include refid="columns"/> from user_question_progress
+        where user_id = #{userId}
+        order by id
+    </select>
+
+    <select id="findByUserIdAndBookmarkedTrue" resultMap="base">
+        select <include refid="columns"/> from user_question_progress
+        where user_id = #{userId} and bookmarked = true
+        order by id
+    </select>
+
+    <select id="countByUserIdAndStudyCountGreaterThan" resultType="long">
+        select count(*) from user_question_progress
+        where user_id = #{userId} and study_count > #{count}
+    </select>
+
+    <select id="countStudiedSince" resultType="long">
+        select count(*) from user_question_progress
+        where user_id = #{userId} and last_studied_at >= #{since}
+    </select>
+
+    <select id="countStudiedByCategory" resultType="com.csstudy.backend.mapper.CategoryStudyCountRow">
+        select c.name, count(*) as studied_count
+        from user_question_progress p
+        join questions q on q.id = p.question_id
+        join categories c on c.id = q.category_id
+        where p.user_id = #{userId} and p.study_count > 0
+        group by c.name
+        order by count(*) desc
+    </select>
+
+</mapper>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csstudy.backend.mapper.VisitorSolvedMapper">
+
+    <!-- 표 visitor_solved 의 한 줄을 VisitorSolved 객체로 옮기는 규칙 -->
+    <resultMap id="base" type="com.csstudy.backend.entity.VisitorSolved">
+        <id property="id" column="id"/>
+        <result property="count" column="count"/>
+        <result property="updatedAt" column="updated_at"/>
+        <result property="userId" column="user_id"/>
+        <result property="visitorId" column="visitor_id"/>
+    </resultMap>
+
+    <sql id="columns">id, count, updated_at, user_id, visitor_id</sql>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        insert into visitor_solved (count, updated_at, user_id, visitor_id)
+        values (#{count}, #{updatedAt}, #{userId}, #{visitorId})
+    </insert>
+
+    <update id="update">
+        update visitor_solved
+        set count = #{count},
+            updated_at = #{updatedAt},
+            user_id = #{userId},
+            visitor_id = #{visitorId}
+        where id = #{id}
+    </update>
+
+    <select id="findById" resultMap="base">
+        select <include refid="columns"/> from visitor_solved where id = #{id}
+    </select>
+
+    <select id="findAll" resultMap="base">
+        select <include refid="columns"/> from visitor_solved order by id
+    </select>
+
+    <select id="count" resultType="long">
+        select count(*) from visitor_solved
+    </select>
+
+    <select id="existsById" resultType="boolean">
+        select count(*) > 0 from visitor_solved where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from visitor_solved where id = #{id}
+    </delete>
+
+    <delete id="deleteAll">
+        delete from visitor_solved
+    </delete>
+
+    <!-- 여기부터는 이 매퍼에만 있는 질의 -->
+
+    <select id="findByVisitorId" resultMap="base">
+        select <include refid="columns"/> from visitor_solved where visitor_id = #{visitorId}
+    </select>
+
+    <select id="findByUserId" resultMap="base">
+        select <include refid="columns"/> from visitor_solved where user_id = #{userId} order by id
+    </select>
+
+</mapper>
