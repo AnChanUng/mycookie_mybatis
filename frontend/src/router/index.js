@@ -30,7 +30,8 @@ const siteRoutes = [
     component: () => import('../components/Layout.vue'),
     children: [
       { path: '', component: () => import('../pages/Main.vue') },
-      { path: 'study-coach', component: () => import('../pages/StudyCoachPage.vue') },
+      // AI 학습 코치는 내렸다. 예전 주소는 첫 화면으로 보낸다
+      { path: 'study-coach', redirect: '/' },
       { path: 'intro', component: () => import('../pages/Landing.vue') },
       { path: 'all', component: () => import('../pages/Home.vue') },
       { path: 'category/:slug', component: () => import('../pages/CategoryPage.vue') },

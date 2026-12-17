@@ -28,11 +28,12 @@ const startsWithAny = (p, list) => list.some(x => p === x || p.startsWith(x + '/
 // 서비스 소개, 패치노트, 건의는 푸터에 있다
 const NAV = [
   { to: '/', label: '홈', match: p => p === '/' },
-  { to: '/exam', label: '전공필기', match: p => startsWithAny(p, ['/exam', '/duel', '/topics', '/calc', '/major', '/major-exam', '/ssafy', '/promotion-exam', '/notes', '/cs']) },
-  { to: '/web', label: '웹 개발', match: p => startsWithAny(p, ['/web', '/web-essentials']) },
+  { to: '/exam', label: '전공필기', match: p => startsWithAny(p, ['/exam', '/duel', '/topics', '/calc', '/major', '/major-exam', '/ssafy', '/promotion-exam', '/cs']) },
+  { to: '/web', label: '웹 개발', match: p => startsWithAny(p, ['/web']) },
   { to: '/ai', label: 'AI', match: p => startsWithAny(p, ['/ai']) },
+  { to: '/interview', label: '면접', menu: 'interview', match: p => startsWithAny(p, ['/interview', '/web-essentials', '/notes']) },
   { to: '/tech-blogs', label: '기술블로그', match: p => startsWithAny(p, ['/tech-blogs', '/news']) },
-  { to: '/aptitude', label: '취업 준비', menu: 'career', match: p => startsWithAny(p, ['/aptitude', '/ncs', '/certifications', '/algo', '/bug-hunt', '/interview', '/study-coach']) },
+  { to: '/aptitude', label: '취업 준비', menu: 'career', match: p => startsWithAny(p, ['/aptitude', '/ncs', '/certifications', '/algo', '/bug-hunt']) },
 ];
 
 // "취업 준비"를 누르면 펼쳐지는 마이쿠키 안 화면. 성격별로 세 묶음으로 나누고, 칸마다 분야 색과 선 아이콘을 둔다
@@ -41,12 +42,17 @@ const CAREER_GROUPS = [
     { to: '/aptitude', name: 'NCS와 인적성', desc: '언어, 수리, 추리', icon: 'puzzle', tone: 'var(--tone-aptitude, #c9961a)' },
     { to: '/certifications', name: '추천 자격증', desc: '시험 달력과 준비 순서', icon: 'medal', tone: 'var(--tone-cert, #2f9a63)' },
   ] },
-  { title: '면접과 코칭', items: [
-    { to: '/interview', name: '면접 공통질문 연습', desc: '카메라로 실전처럼', icon: 'video', tone: 'var(--tone-interview, #e0662f)' },
-    { to: '/study-coach', name: 'AI 학습 코치', desc: '베타, 공부 계획 세우기', icon: 'bolt', tone: 'var(--tone-ai, #d0458a)' },
-  ] },
   { title: '실무 감각', items: [
     { to: '/bug-hunt', name: '버그 찾기', desc: '코드 읽고 원인 찾기', icon: 'bug', tone: 'var(--tone-web, #4f7cf0)' },
+  ] },
+];
+
+// "면접"을 누르면 펼쳐지는 면접 공부 화면
+const INTERVIEW_GROUPS = [
+  { title: '면접 준비', items: [
+    { to: '/web-essentials', name: '웹노트', desc: 'HTTP, 쿠키, 세션, Spring 단골 질문', icon: 'globe', tone: 'var(--tone-web, #4f7cf0)' },
+    { to: '/notes', name: 'CS노트', desc: '운영체제, 네트워크, DB, 자료구조', icon: 'book', tone: 'var(--tone-exam, #7a6cf0)' },
+    { to: '/interview', name: '면접 공통질문 연습', desc: '자기소개부터 마지막 한마디까지', icon: 'video', tone: 'var(--tone-interview, #e0662f)' },
   ] },
 ];
 
@@ -98,7 +104,7 @@ provide('cookieAssistant', cookieAssistant);
 const route = useRoute();
 const loginOnly = computed(() => !signedIn.value && route.path === '/account');
 const showFooter = computed(() => FOOTER_PATHS.some(re => re.test(route.path)));
-// 펼친 메뉴: null | 'career'(취업 준비). 한 번에 하나만 연다
+// 펼친 메뉴: null | 'career'(취업 준비) | 'interview'(면접). 한 번에 하나만 연다
 const openMenu = ref(null);
 const menuRef = useTemplateRef('menuRef');
 // 다른 곳을 누르거나 Esc를 누르면 펼친 메뉴를 닫는다
@@ -142,10 +148,10 @@ watch(() => route.path, path => { track('view', path); }, { immediate: true });
         <HeaderSubscribe />
       </div>
     </div>
-    <div v-if="openMenu === 'career'" id="ct-panel" ref="menuRef" class="ct-panel hd2-panel">
+    <div v-if="openMenu === 'career' || openMenu === 'interview'" id="ct-panel" ref="menuRef" class="ct-panel hd2-panel">
       <div class="container cm">
-        <nav class="cm-groups" aria-label="마이쿠키에서 준비하기">
-          <div v-for="group in CAREER_GROUPS" :key="group.title" class="cm-group">
+        <nav class="cm-groups" :aria-label="openMenu === 'interview' ? '면접 준비하기' : '마이쿠키에서 준비하기'">
+          <div v-for="group in (openMenu === 'interview' ? INTERVIEW_GROUPS : CAREER_GROUPS)" :key="group.title" class="cm-group">
             <p class="cm-title">{{ group.title }}</p>
             <RouterLink v-for="item in group.items" :key="item.to" :to="item.to" class="cm-item" :style="{ '--tone': item.tone }" @click="openMenu = null">
               <span class="cm-icon"><LineIcon :name="item.icon" :size="18" /></span>
@@ -153,7 +159,7 @@ watch(() => route.path, path => { track('view', path); }, { immediate: true });
             </RouterLink>
           </div>
         </nav>
-        <aside class="cm-out" aria-label="추천 연습 사이트">
+        <aside v-if="openMenu === 'career'" class="cm-out" aria-label="추천 연습 사이트">
           <p class="cm-title">추천 연습 사이트 <small>새 탭에서 열려요</small></p>
           <div v-for="part in OUT_PARTS" :key="part.title" class="cm-out-part">
             <span class="cm-out-label">{{ part.title }}</span>
