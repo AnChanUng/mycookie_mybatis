@@ -15,7 +15,7 @@ const time = computed(() => `${now.value.getHours()}:${String(now.value.getMinut
 </script>
 
 <template>
-  <div class="hph" aria-label="마이쿠키 알림이 쌓인 휴대폰 화면" role="img">
+  <div class="hph" :aria-label="`마이쿠키 기능 소개: ${notes.map(n => `${n.app}, ${n.text}`).join(' ')}`" role="img">
     <div class="hph-screen">
       <div class="hph-status"><b>{{ time }}</b><span class="hph-island" /><span class="hph-sys"><i /><i /><i /><i /><em /></span></div>
       <p class="hph-date">{{ now.getMonth() + 1 }}월 {{ now.getDate() }}일 {{ WEEKDAYS[now.getDay()] }}요일</p>

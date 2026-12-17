@@ -34,7 +34,7 @@ const open = post => addToShelf('read', post);
   <section v-if="list" class="mn-section rd" aria-labelledby="rd-title">
     <div class="mn-section-head">
       <h2 id="rd-title">이번 주 읽을거리</h2>
-      <span class="mn-note">{{ picks ? '취업 준비에 도움 될 기술블로그 글을 골랐어요' : '기업 기술블로그 새 글' }}</span>
+      <span class="mn-note">{{ picks ? '읽어 볼 만한 기술블로그 글을 골랐어요' : '기업 기술블로그 새 글' }}</span>
       <RouterLink to="/tech-blogs" class="mn-section-more">전체 보기 <LineIcon name="chevron" :size="14" /></RouterLink>
     </div>
     <div class="rd-grid">

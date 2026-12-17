@@ -3,7 +3,7 @@
    - 화면 제목은 첫 화면 히어로처럼 연보라 둥근 카드
    - 카드는 더 둥글게, 테두리 대신 연한 색 바탕, 올리면 살짝 떠오른다
    - 주요 버튼은 알약 모양, 구역 제목은 크게
-   화면별 CSS를 고치지 않고 inner.css 뒤에서 덮어쓴다(App.vue). 색은 테마 변수에 섞어 어두운 테마에서도 맞춘다
+   화면별 CSS를 고치지 않고 inner.css 뒤에서 덮어쓴다(App.tsx). 색은 테마 변수에 섞어 어두운 테마에서도 맞춘다
    ============================================================ */
 
 :root {
@@ -55,7 +55,7 @@ body .section-title { font-size: clamp(20px, 2vw, 26px); font-weight: 800; lette
 body .hub-section + .hub-section,
 body .hub-feature + .hub-section { margin-top: 56px; }
 
-/* ---------- 메뉴 첫 화면 칸(components/HubHeader.vue): 연한 색을 돌아가며 ---------- */
+/* ---------- 메뉴 첫 화면 칸(components/Hub.jsx): 연한 색을 돌아가며 ---------- */
 .hub-grid > :nth-child(6n + 1) { --tone: var(--tone-exam); }
 .hub-grid > :nth-child(6n + 2) { --tone: var(--tone-web); }
 .hub-grid > :nth-child(6n + 3) { --tone: var(--tone-interview); }
@@ -154,7 +154,7 @@ body .tb-search { min-height: 48px; border-radius: 16px; }
 body .tb-group-title { margin-top: 36px; font-size: 22px; }
 
 /* ---------- 연습 · 학습 코치: 문제는 중립적인 면에, 상태색은 유지 ---------- */
-body .daily-page { max-width: 760px; padding-inline: 0; }
+body .daily-page { max-width: var(--ds-w-read); padding-inline: 0; }
 body .daily-card { gap: 20px; padding: 28px; border: 1px solid var(--ds-line); border-radius: 24px; background: var(--ds-surface); }
 body .daily-option { min-height: 48px; border-radius: 14px; }
 body .daily-explain { padding: 20px; border-radius: 16px; }
@@ -172,7 +172,7 @@ body .tb-tabs button:focus-visible { outline: 3px solid var(--ds-brand); outline
 body .tb-search:focus-within { box-shadow: 0 0 0 3px var(--ds-brand-soft); }
 
 /* ---------- 계정 · 인증: 메인과 같은 면, 입력 영역은 중립색 ---------- */
-body .account-page { max-width: 960px; }
+body .account-page { max-width: var(--ds-w-wide); }
 body .account-auth { padding: 32px; border-radius: 28px; box-shadow: none; }
 body .account-auth:has(> .auth-card) { padding: 24px 0 40px; background: none; }
 body .account-auth > .auth-card { max-width: 520px; padding: 40px; border: 0; border-radius: 32px; background: var(--ds-surface); box-shadow: none; }

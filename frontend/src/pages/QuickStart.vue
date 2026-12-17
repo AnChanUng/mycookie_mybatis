@@ -31,7 +31,7 @@ const scrollToFields = event => {
 };
 
 const wrong = computed(() => props.learning?.wrongOpen || 0);
-const greet = computed(() => (props.user?.nickname ? `${props.dateLabel}, ${props.user.nickname}님` : '개발자 취업 준비, 마이쿠키'));
+const greet = computed(() => (props.user?.nickname ? `${props.dateLabel}, ${props.user.nickname}님` : '개발자 올인원 학습 플랫폼, 마이쿠키'));
 const title = computed(() => (props.resume ? '하던 공부부터 이어서 해요' : wrong.value > 0 ? '틀린 문제부터 다시 풀어요' : '오늘 한 문제, 바로 풀어 봐요'));
 const allAnswered = computed(() => !!props.resume?.total && props.resume.done >= props.resume.total);
 const resumeNote = computed(() => {

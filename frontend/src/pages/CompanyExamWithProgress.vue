@@ -14,7 +14,7 @@ import Quiz from './exam/Quiz.vue';
 import ReviewList from './exam/ReviewList.vue';
 import StatTile from './exam/StatTile.vue';
 import WrongBook from './exam/WrongBook.vue';
-import { fmtDate, isRight, modeLabel, shuffle } from './exam/examUtil';
+import { isRight, modeLabel, shuffle } from './exam/examUtil';
 
 // 문제집 한 권의 풀이 화면(첫 화면, 풀이, 채점 결과, 틀린문제, 북마크).
 // progress 는 useExamProgress 가 돌려주는 { data, save }. data 는 ref 여도, 이미 풀린 값이어도 된다.
@@ -90,7 +90,12 @@ const linked = () => {
   const sec = params.get('sec');
   const secIds = sec && SECTIONS.value[sec] ? Q.value.filter(q => q.sec === sec).map(q => q.id) : [];
   if (secIds.length) return { name: 'quiz', mode: 'practice', sec, ids: secIds };
-  if (params.get('start') === 'exam' && !(props.company.sets?.length)) {
+  if (params.get('start') === 'exam') {
+    // 회차가 있는 은행은 첫 회차를 바로 연다
+    if (SETS.value.length) {
+      const setIds = Q.value.filter(q => q.set === SETS.value[0].key).map(q => q.id);
+      return setIds.length ? { name: 'quiz', mode: 'set', sec: SETS.value[0].key, ids: setIds } : null;
+    }
     const ids = examIds();
     return ids.length ? { name: 'quiz', mode: 'exam', ids } : null;
   }
@@ -141,14 +146,6 @@ const wrongIds = computed(() => ALL.value.filter(q => data.value.stats[q.id]?.la
 const everWrongIds = computed(() => ALL.value.filter(q => (data.value.stats[q.id]?.w || 0) > 0).map(q => q.id));
 const markedIds = computed(() => ALL.value.filter(q => isMarked(data.value, q.id)).map(q => q.id));
 const onMark = (qid) => save(prev => ({ ...prev, marks: toggleMark(prev.marks, qid) }));
-
-// 문제가 많은 은행(practiceSize)은 영역별 연습을 조금씩 끊어서 낸다. 안 푼 문제 → 틀린 문제 → 맞힌 문제 순
-const practiceIds = (qs) => {
-  const ids = shuffle(qs.map(q => q.id));
-  if (!props.company.practiceSize) return ids;
-  const rank = (id) => { const s = data.value.stats[id]; return !s ? 0 : s.last === 'w' ? 1 : 2; };
-  return ids.sort((x, y) => rank(x) - rank(y)).slice(0, props.company.practiceSize);
-};
 
 const start = (mode, ids, sec) => {
   if (!ids.length) return;
@@ -210,15 +207,12 @@ const tally = (qs) => {
   return { qs, done, right, pct: qs.length ? Math.round(right / qs.length * 100) : 0 };
 };
 const setCards = computed(() => examSets.value.map(s => ({ s, ...tally(hasSets.value ? Q.value.filter(q => q.set === s.key) : Q.value) })));
-const sectionCards = computed(() => Object.entries(SECTIONS.value).filter(([, s]) => !s.extra)
-  .map(([k, s]) => ({ k, s, ...tally(Q.value.filter(q => q.sec === k)) })));
 const unitCards = computed(() => (UNITS.value ? Object.entries(SECTIONS.value).filter(([, s]) => s.unit)
   .map(([k, s]) => ({ k, s, ...tally(UNITS.value.questions.filter(q => q.sec === k)) })) : []));
 const recallTally = computed(() => (RECALL.value ? tally(RECALL.value.questions) : null));
 const cppTally = computed(() => tally(CPP.value));
 const cppCards = computed(() => Object.entries(CPP_GROUPS).map(([k, g]) => ({ k, g, ...tally(CPP.value.filter(q => q.grp === k)) })));
 const sourceNote = computed(() => SOURCE_KINDS[props.company.source?.kind]?.short);
-const historyRows = computed(() => data.value.history.slice().reverse().slice(0, 15));
 
 const ids = (qs) => qs.map(q => q.id);
 const openSet = (card) => (hasSets.value ? start('set', ids(card.qs), card.s.key) : start('exam', examIds()));
@@ -399,16 +393,6 @@ const dropSaved = () => { if (window.confirm('풀던 기록을 지울까요? 모
       </div>
     </template>
 
-    <div class="section-title">영역별 연습<Kind :kind="mainKind" /></div>
-    <div class="exam-sections">
-      <button v-for="card in sectionCards" :key="card.k" class="exam-section" @click="start('practice', practiceIds(card.qs), card.k)">
-        <span class="t">{{ card.s.name }}</span>
-        <span class="d">{{ card.s.sub }}</span>
-        <span class="d">{{ card.qs.length }}문제{{ company.practiceSize ? ` 중 ${company.practiceSize}문제씩` : '' }}, 최근 {{ card.done }}문제 중 {{ card.right }}문제 정답</span>
-        <span class="bar"><i :style="{ width: `${card.pct}%` }" /></span>
-      </button>
-    </div>
-
     <template v-if="UNITS">
       <div class="section-title">{{ UNITS.title }}</div>
       <div class="exam-sections">
@@ -442,21 +426,5 @@ const dropSaved = () => { if (window.confirm('풀던 기록을 지울까요? 모
       </div>
     </template>
 
-    <template v-if="data.history.length > 0">
-      <div class="section-title">응시 기록</div>
-      <div class="exam-table-wrap">
-        <table class="exam-table">
-          <thead><tr><th>일시</th><th>유형</th><th>점수</th><th>{{ secKeys.map(k => SECTIONS[k].short).join(', ') }}</th></tr></thead>
-          <tbody>
-            <tr v-for="(h, i) in historyRows" :key="i">
-              <td>{{ fmtDate(h.at) }}</td>
-              <td>{{ label(h.mode, h.sec) }}</td>
-              <td class="num">{{ h.score }} / {{ h.total }}</td>
-              <td class="num">{{ h.sections ? secKeys.map(k => h.sections[k] ?? 0).join(' / ') : '–' }}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </template>
   </div>
 </template>

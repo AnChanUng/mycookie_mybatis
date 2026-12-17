@@ -3,10 +3,8 @@ import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { RouterLink } from 'vue-router';
 import { account } from '../sync';
 import { useAccountToken } from '../hooks/useAccountToken';
-import { useMembership } from '../membership';
 import LineIcon from '../components/LineIcon.vue';
 import HeroShowcase from '../components/HeroShowcase.vue';
-import { buildNotes } from '../heroNotes';
 import { continueTarget } from '../continueTarget';
 import HomeFieldArt from '../components/HomeFieldArt.vue';
 import HomeReads from '../components/HomeReads.vue';
@@ -27,7 +25,7 @@ import './Main.css';
 const FIELDS = [
   { to: '/web', art: 'web', tone: 'var(--tone-web)', name: '웹 개발', sub: '웹노트로 개념을 읽고, 개념 문제와 실무형 문제로 확인해요', tags: ['HTTP', 'Spring', 'JPA', '실무형 50문제'], wide: true },
   { to: '/exam', art: 'exam', tone: 'var(--tone-exam)', name: '전공필기', sub: '운영체제, 네트워크, DB 기업별 기출' },
-  { to: '/interview', art: 'interview', tone: 'var(--tone-interview)', name: '면접 연습', sub: '카메라를 켜고 실전처럼 답해요' },
+  { to: '/interview', art: 'interview', tone: 'var(--tone-interview)', name: '면접 연습', sub: '면접 질문과 모범답안으로 연습해요' },
   { to: '/ai', art: 'ai', tone: 'var(--tone-ai)', name: 'AI', sub: '딥러닝, 머신러닝, 빅데이터' },
   { to: '/aptitude', art: 'aptitude', tone: 'var(--tone-aptitude)', name: 'NCS와 인적성', sub: '언어, 수리, 추리' },
   { to: '/certifications', art: 'cert', tone: 'var(--tone-cert)', name: '자격증', sub: '추천 자격증과 시험 달력' },
@@ -38,12 +36,10 @@ const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
 // 로그인, 로그아웃을 따라 다시 그린다(토큰이 바뀌면 계정을 다시 읽는다)
 const token = useAccountToken();
 const user = computed(() => { void token.value; return account(); });
-const { membership } = useMembership();
 const learning = ref(null);
 const resume = continueTarget();
 const now = new Date();
 const dateLabel = `${now.getMonth() + 1}월 ${now.getDate()}일 ${WEEKDAYS[now.getDay()]}요일`;
-const notes = computed(() => buildNotes({ learning: learning.value, membership: membership.value }));
 
 let alive = true;
 onMounted(() => {
@@ -62,7 +58,7 @@ onUnmounted(() => { alive = false; });
     <section class="mn-hero ds-rise" aria-labelledby="mn-hero-title">
       <QuickStart :user="user" :date-label="dateLabel" :learning="learning" :resume="resume" />
       <!-- 실시간 순위와 휴대폰 알림 화면을 10초마다 번갈아 보여 준다 -->
-      <HeroShowcase :notes="notes" />
+      <HeroShowcase />
     </section>
 
     <!-- 흐르는 소식: 새 기술블로그 글과 최근 패치노트 -->

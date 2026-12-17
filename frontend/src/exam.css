@@ -112,7 +112,7 @@
   margin-bottom: 4px;
 }
 
-/* 제목 오른쪽 위의 작은 글씨 링크 모음 */
+/* 제목 오른쪽 위의 작은 글씨 링크 모음 (관리자 화면의 기간 · 새로고침 · 잠그기) */
 .exam-toplinks {
   position: absolute;
   top: 34px;
@@ -397,7 +397,7 @@
 }
 
 /* 작은 문제집 첫 화면(Spring 핵심 실전) */
-.sp-home { max-width: 860px; margin: 0 auto; padding-bottom: 56px; }
+.sp-home { max-width: var(--ds-w-page); margin: 0 auto; padding-bottom: 56px; }
 .sp-head { margin: 20px 0 24px; }
 .sp-eyebrow { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: var(--ds-brand); letter-spacing: .02em; }
 .sp-head h1 { margin: 0; font-size: var(--ds-fs-h2); font-weight: 800; letter-spacing: -0.02em; color: var(--ds-text); }
@@ -1625,15 +1625,6 @@ a.exam-search-bank:hover { color: var(--accent-blue); }
 .exam-section.coding.go { background: rgba(5, 150, 105, 0.07); }
 .exam-section.coding .bar i { background: #059669; }
 
-/* ===== 다크 모드에서 변수로 바꿀 수 없는 색 ===== */
-:root[data-mode='dark'] .exam-book.has.mark,
-:root[data-mode='dark'] .exam-mode.mark .exam-mode-icon,
-:root[data-mode='dark'] .exam-mark.on { background: rgba(224, 168, 0, 0.18); border-color: rgba(224, 168, 0, 0.5); color: #F2C94C; }
-:root[data-mode='dark'] .exam-book.has.mark .n,
-:root[data-mode='dark'] .exam-mode.mark .exam-mode-count b,
-:root[data-mode='dark'] .exam-mode.mark .exam-mode-go,
-:root[data-mode='dark'] .exam-mark:hover { color: #F2C94C; }
-
 /* ===== 코테 풀이 모아보기 (/algo) ===== */
 /* 코드를 나란히 보려면 폭이 필요해서 문제 풀이 화면처럼 본문 폭을 벗어나 넓게 쓴다 */
 @media (min-width: 900px) {
@@ -1874,7 +1865,7 @@ a.exam-search-bank:hover { color: var(--accent-blue); }
 .sim-disk .head { fill: var(--accent-blue); }
 .sim-disk text { font-size: 11px; fill: var(--text-secondary); font-variant-numeric: tabular-nums; }
 
-/* 코드 색 입히기 (components/CodeTokens.vue). 색은 화면 모드마다 index.css의 --code-* 변수가 정한다 */
+/* 코드 색 입히기 (components/Code.jsx). 색은 화면 모드마다 index.css의 --code-* 변수가 정한다 */
 .tk-kw { color: var(--code-kw); font-weight: 600; }
 .tk-str { color: var(--code-str); }
 .tk-num { color: var(--code-num); }
@@ -1968,7 +1959,7 @@ a.exam-search-bank:hover { color: var(--accent-blue); }
 }
 
 /* 모든 문제집 첫 화면: 모의고사 큰 카드 + 다시 풀기 두 칸. 웹 화면 폭을 꽉 채운다 */
-.exam-home { max-width: 860px; margin: 0 auto; }
+.exam-home { max-width: var(--ds-w-page); margin: 0 auto; }
 .exam-hero { margin: 4px 0 0; }
 .sp-facts { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
 .exam-hero .section-title { margin-top: 4px; }
