@@ -1,0 +1,18 @@
+# PostgreSQL 없이 개발 PC에서 바로 띄우는 설정. ./gradlew bootRun --args='--spring.profiles.active=local'
+# H2 메모리 DB를 PostgreSQL 호환 모드로 쓴다. 끄면 내용이 사라지고, 켤 때 문제와 카테고리를 다시 넣는다.
+# H2는 bootRun에서만 붙는다(실행 jar에는 들어가지 않는다).
+spring:
+  datasource:
+    url: jdbc:h2:mem:cs_study;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;INIT=CREATE DOMAIN IF NOT EXISTS BLOB AS BYTEA
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+app:
+  base-url: http://localhost:5173
+  cors:
+    allowed-origins: http://localhost:5173
+  auth:
+    password-signup-enabled: true
+  security:
+    rate-limit-enabled: false
+    min-admin-key-length: 0

@@ -58,6 +58,8 @@ dependencies {
     implementation("org.springframework.ai:spring-ai-rag")
 
     runtimeOnly("org.postgresql:postgresql")
+    // local 프로필(application-local.yml)에서 쓰는 메모리 DB. bootRun에만 붙는다
+    developmentOnly("com.h2database:h2")
 
     compileOnly("org.projectlombok:lombok")
     annotationProcessor("org.projectlombok:lombok")
