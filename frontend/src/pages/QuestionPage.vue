@@ -3,6 +3,7 @@ import { ref, watch } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
 import api from '../api';
 import { hardcodedQuestions } from '../hardcodedData';
+import Markdown from '../components/Markdown.vue';
 
 const difficultyLabel = {
   BASIC: '기초',
@@ -122,9 +123,7 @@ const handleGrade = async () => {
       <button class="toggle-btn" @click="showAnswer = !showAnswer">
         {{ showAnswer ? '모범답안 숨기기' : '모범답안 보기' }}
       </button>
-      <div v-if="showAnswer && question.answer" class="answer-box">
-        {{ question.answer }}
-      </div>
+      <Markdown v-if="showAnswer && question.answer" class="answer-box" :source="question.answer" />
     </div>
   </div>
 </template>
