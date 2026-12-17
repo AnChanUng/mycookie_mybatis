@@ -4,6 +4,8 @@ import com.csstudy.backend.dto.QuestionRequest;
 import com.csstudy.backend.entity.Category;
 import com.csstudy.backend.entity.Difficulty;
 import com.csstudy.backend.entity.Question;
+import com.csstudy.backend.exception.CookieErrorCode;
+import com.csstudy.backend.exception.CookieException;
 import com.csstudy.backend.mapper.QuestionMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -26,7 +28,7 @@ public class QuestionService {
 
     public Question findById(Long id) {
         return questionMapper.findById(id)
-                .orElseThrow(() -> new RuntimeException("Question not found: " + id));
+                .orElseThrow(() -> new CookieException(CookieErrorCode.QUESTION_NOT_FOUND));
     }
 
     public List<Question> findByCategorySlug(String slug) {

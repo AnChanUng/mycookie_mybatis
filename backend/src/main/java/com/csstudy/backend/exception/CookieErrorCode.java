@@ -24,6 +24,8 @@ public enum CookieErrorCode {
     UNAUTHORIZED(HttpStatus.UNAUTHORIZED, "로그인이 필요해요."),
     FORBIDDEN(HttpStatus.FORBIDDEN, "이 작업을 할 권한이 없어요."),
     NOT_FOUND(HttpStatus.NOT_FOUND, "찾는 정보가 없어요."),
+    QUESTION_NOT_FOUND(HttpStatus.NOT_FOUND, "찾는 문제가 없어요. 주소를 다시 확인해 주세요."),
+    CATEGORY_NOT_FOUND(HttpStatus.NOT_FOUND, "찾는 분류가 없어요. 주소를 다시 확인해 주세요."),
     METHOD_NOT_ALLOWED(HttpStatus.METHOD_NOT_ALLOWED, "지원하지 않는 요청 방식이에요."),
     CONFLICT(HttpStatus.CONFLICT, "이미 있는 정보와 겹쳐요. 새로고침한 뒤 다시 시도해 주세요."),
     PAYLOAD_TOO_LARGE(HttpStatus.PAYLOAD_TOO_LARGE, "보낸 내용이 너무 커요."),

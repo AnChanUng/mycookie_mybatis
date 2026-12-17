@@ -1,6 +1,8 @@
 package com.csstudy.backend.service;
 
 import com.csstudy.backend.entity.Category;
+import com.csstudy.backend.exception.CookieErrorCode;
+import com.csstudy.backend.exception.CookieException;
 import com.csstudy.backend.mapper.CategoryMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -21,12 +23,12 @@ public class CategoryService {
 
     public Category findBySlug(String slug) {
         return categoryMapper.findBySlug(slug)
-                .orElseThrow(() -> new RuntimeException("Category not found: " + slug));
+                .orElseThrow(() -> new CookieException(CookieErrorCode.CATEGORY_NOT_FOUND));
     }
 
     public Category findById(Long id) {
         return categoryMapper.findById(id)
-                .orElseThrow(() -> new RuntimeException("Category not found: " + id));
+                .orElseThrow(() -> new CookieException(CookieErrorCode.CATEGORY_NOT_FOUND));
     }
 
     @Transactional
