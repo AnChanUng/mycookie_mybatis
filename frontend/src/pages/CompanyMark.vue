@@ -8,5 +8,5 @@ const letter = computed(() => [...(props.company || '?')][0]);
 </script>
 
 <template>
-  <span :class="['tb-mark', { 'tb-mark--lg': size === 'lg' }]" :style="{ '--tb-brand': brandColor(company) }" aria-hidden="true">{{ letter }}</span>
+  <span :class="['tb-mark', size ? `tb-mark--${size}` : '']" :style="{ '--tb-brand': brandColor(company) }" aria-hidden="true">{{ letter }}</span>
 </template>

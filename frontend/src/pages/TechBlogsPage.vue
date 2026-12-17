@@ -2,24 +2,23 @@
 import { computed, reactive, ref, onMounted, onUnmounted, watch } from 'vue';
 import { RouterLink, useRoute, useRouter } from 'vue-router';
 import api from '../api';
-import HubHeader from '../components/HubHeader.vue';
 import { addToShelf, clearShelf, loadShelf, SHELF_KEYS, toggleShelf } from '../techBlogShelf';
 import { brandColor } from './techBlogBrand';
 import ArticleRow from './ArticleRow.vue';
-import FeaturedCard from './FeaturedCard.vue';
 import GroupedList from './GroupedList.vue';
+import LeadArticle from './LeadArticle.vue';
+import SideList from './SideList.vue';
 import './TechBlogs.css';
 
 // 기술 블로그(/tech-blogs). 국내 IT 기업 기술 블로그의 새 글을 서버가 매일 모아 두면(RSS) 최신순으로 읽기 좋게 보여 준다.
+// 잡지처럼 가장 새 글 하나를 대표 이미지와 함께 크게, 옆에는 이번 주 읽을거리(추천이 없으면 다음 새 글)를, 아래에는 최신 글을 줄 목록으로 보여 준다.
 // 제목 · 짧은 요약 · 날짜만 보여 주고 원문은 새 탭에서 연다. "나중에 읽기"와 "읽은 글"은 이 기기에 기억한다.
 // 위쪽에서 기술블로그와 뉴스룸(기업의 서비스, 실적, 채용 소식)을 고른다(?kind=newsroom). 예전 기업 소식(/news)은 이 화면의 뉴스룸으로 넘어온다.
 // 주소의 ?kind=, ?company=, ?q=, ?tab=으로 종류, 회사, 검색어, 탭을 바로 열 수 있다
 const PAGE_SIZE = 20;
 const KINDS = [
-  { key: 'tech', label: '기술블로그', title: '기업 기술블로그', eyebrow: '웹 기본기', example: 'Kafka, 테스트',
-    desc: '국내 IT 기업 기술블로그의 새 글을 매일 아침 모아 최신순으로 보여 드려요. 제목을 누르면 원문이 새 탭에서 열립니다.' },
-  { key: 'newsroom', label: '뉴스룸', title: '기업 뉴스룸', eyebrow: '기업 분석', example: '채용, AI',
-    desc: '기업 뉴스룸의 새 소식(서비스, 실적, 채용)을 매일 아침 모아요. 지원할 회사를 알아보거나 면접을 준비할 때 읽어 보세요.' },
+  { key: 'tech', label: '기술블로그', title: '기업 기술블로그', example: 'Kafka, 테스트' },
+  { key: 'newsroom', label: '뉴스룸', title: '기업 뉴스룸', example: '채용, AI' },
 ];
 const TABS = [
   { key: 'new', label: '새 글' },
@@ -96,6 +95,14 @@ watch([listKey, attempt], (_now, _before, onCleanup) => {
   onCleanup(() => { alive = false; });
 }, { immediate: true });
 
+// 이번 주 읽을거리(매주 골라 둔 추천). 셋보다 적거나 못 불러오면 쓰지 않는다
+const picks = ref(null);
+onMounted(() => {
+  api.get('/news/picks', { timeout: 15000 })
+    .then(({ data }) => { const list = (data?.items || []).filter(p => p?.url && p?.title).slice(0, 4); if (list.length >= 3) picks.value = list; })
+    .catch(() => {});
+});
+
 const loading = computed(() => state.value.key !== listKey.value);
 const items = computed(() => (loading.value ? [] : state.value.items));
 const hasMore = computed(() => state.value.hasMore);
@@ -117,10 +124,17 @@ const loadMore = async () => {
 };
 const retry = () => { state.value = { ...state.value, key: null, error: false }; attempt.value += 1; };
 
-// 처음 화면(회사 · 검색 없이 새 글)에서는 가장 새 글 셋을 크게 보여 준다
-const showFeatured = computed(() => tab.value === 'new' && !company.value && !q.value && items.value.length > 3);
-const featured = computed(() => (showFeatured.value ? items.value.slice(0, 3) : []));
-const rest = computed(() => (showFeatured.value ? items.value.slice(3) : items.value));
+// 처음 화면(회사 · 검색 없이 새 글)에서는 가장 새 글 하나를 크게, 옆에는 추천(기술블로그만) 또는 다음 새 글 넷을 둔다
+const showLead = computed(() => tab.value === 'new' && !company.value && !q.value && items.value.length > 5);
+const lead = computed(() => (showLead.value ? items.value[0] : null));
+const usePicks = computed(() => showLead.value && kind.value === 'tech' && !!picks.value);
+const side = computed(() => (!showLead.value ? [] : usePicks.value ? picks.value : items.value.slice(1, 5)));
+// 추천으로 이미 보여 준 글은 아래 목록에서 뺀다
+const rest = computed(() => {
+  if (!showLead.value) return items.value;
+  if (!usePicks.value) return items.value.slice(5);
+  return items.value.slice(1).filter(i => !picks.value.some(p => p.url === i.url));
+});
 const counts = computed(() => ({ new: null, saved: shelf.saved.length, read: shelf.read.length }));
 
 const pickKind = k => { update({ kind: k.key === 'tech' ? '' : k.key, company: '', q: '', tab: '' }); draft.value = ''; };
@@ -129,12 +143,16 @@ const showAll = () => { update({ company: '', q: '' }); draft.value = ''; };
 
 <template>
   <div class="tb fade-in">
-    <HubHeader art="news" tone="var(--tone-news)" :back="{ to: '/web', label: '웹 개발' }" :eyebrow="kindInfo.eyebrow" :title="kindInfo.title" :desc="kindInfo.desc" />
-
-    <div class="tb-kinds" role="group" aria-label="글 종류">
-      <button v-for="k in KINDS" :key="k.key" type="button" :aria-pressed="kind === k.key" :class="kind === k.key ? 'on' : ''"
-        @click="pickKind(k)">{{ k.label }}</button>
-    </div>
+    <header class="tb-head">
+      <div class="tb-head-text">
+        <RouterLink to="/web" class="back-link">← 웹 개발</RouterLink>
+        <h1>{{ kindInfo.title }}</h1>
+      </div>
+      <div class="tb-kinds" role="group" aria-label="글 종류">
+        <button v-for="k in KINDS" :key="k.key" type="button" :aria-pressed="kind === k.key" :class="kind === k.key ? 'on' : ''"
+          @click="pickKind(k)">{{ k.label }}</button>
+      </div>
+    </header>
 
     <div class="tb-toolbar">
       <div class="tb-tabs" role="group" aria-label="보기">
@@ -160,17 +178,16 @@ const showAll = () => { update({ company: '', q: '' }); draft.value = ''; };
         <button type="button" class="tb-link" @click="showAll">모두 보기</button>
       </p>
 
-      <section v-if="featured.length > 0" aria-label="가장 새 글">
-        <h2 class="tb-group-title">따끈한 새 글</h2>
-        <ul class="tb-features">
-          <FeaturedCard v-for="item in featured" :key="item.url" :item="item" :now="now" v-bind="rowProps(item)" @open="onOpen" @toggle-save="onToggleSave" />
-        </ul>
-      </section>
+      <div v-if="lead" class="tb-top">
+        <LeadArticle :item="lead" :now="now" v-bind="rowProps(lead)" @open="onOpen" @toggle-save="onToggleSave" />
+        <SideList :title="usePicks ? '이번 주 읽을거리' : '새로 올라온 글'" :items="side" :now="now" :row-props="rowProps" @open="onOpen" />
+      </div>
+      <h2 v-if="lead && rest.length > 0" class="tb-section">최신 글</h2>
 
       <GroupedList :items="rest" :now="now" :row-props="rowProps" @open="onOpen" @toggle-save="onToggleSave" />
 
       <ul v-if="loading" class="tb-list tb-skeleton" aria-hidden="true">
-        <li v-for="i in 4" :key="i" class="tb-row"><span class="tb-mark" /><div class="tb-row-body"><span /><span /><span /></div></li>
+        <li v-for="i in 4" :key="i" class="tb-row"><div class="tb-row-body"><span /><span /><span /></div><span class="tb-thumb tb-row-thumb" /></li>
       </ul>
       <p v-if="loading" class="sr-only" role="status">글을 불러오는 중…</p>
       <p v-if="!loading && error" class="tb-empty" role="alert">글을 불러오지 못했어요. <button type="button" class="tb-link" @click="retry">다시 시도</button></p>
