@@ -9,6 +9,7 @@ import { membershipHeaders } from '../membership';
 import DirectChat from './DirectChat.vue';
 import Avatar from './Avatar.vue';
 import DayDivider from './DayDivider.vue';
+import DeleteMessageButton from './DeleteMessageButton.vue';
 import EmojiButton from './EmojiButton.vue';
 import ReactionChips from './ReactionChips.vue';
 import ReactionPicker from './ReactionPicker.vue';
@@ -58,6 +59,18 @@ const text = ref('');
 const error = ref('');
 const sending = ref(false);
 const pending = shallowRef([]);
+// 관리 권한(ADMIN) 계정에만 글마다 삭제 단추를 보여 준다. 실제 권한은 서버가 다시 확인한다
+const canModerate = ref(false);
+const removing = ref(0);
+watch([() => props.open, identity], ([isOpen], _old, onCleanup) => {
+  const token = account()?.token;
+  if (!isOpen || !token) { canModerate.value = false; return; }
+  let alive = true;
+  api.get('/auth/me', { headers: { Authorization: `Bearer ${token}` }, timeout: 15000 })
+    .then(({ data }) => { if (alive) canModerate.value = Array.isArray(data?.roles) && data.roles.includes('ADMIN'); })
+    .catch(() => { if (alive) canModerate.value = false; });
+  onCleanup(() => { alive = false; });
+}, { immediate: true });
 const streaming = ref(false);
 const nickname = ref(savedNickname());
 // 자동 이름이 겹쳐 새로 지은 횟수(한 화면에서 끝없이 바꾸지 않게 세 번까지)
@@ -252,6 +265,19 @@ async function react(message, emoji) {
     error.value = err.response?.data?.error || '반응을 남기지 못했습니다.';
   }
 }
+// 관리자가 글을 가린다. 확인을 한 번 받고, 실패하면 알려 준다. 다른 사람 화면은 서버가 보내는 새 목록으로 바뀐다
+async function removeMessage(message) {
+  const token = account()?.token;
+  if (!token || removing.value) return;
+  if (!window.confirm(`${message.nickname}님의 메시지를 지울까요? 모든 사람의 화면에서 내용이 가려지고 되돌릴 수 없어요.`)) return;
+  removing.value = message.id; error.value = '';
+  try {
+    const { data } = await api.delete(`/lounge/messages/${message.id}`, { headers: { Authorization: `Bearer ${token}` }, timeout: 20000 });
+    messages.value = messages.value.map(m => (m.id === data.id ? { ...m, ...data } : m));
+  } catch (err) {
+    error.value = err.response?.data?.error || '메시지를 지우지 못했어요. 잠시 후 다시 시도해 주세요.';
+  } finally { removing.value = 0; }
+}
 function addEmoji(e) {
   text.value = (text.value + e).slice(0, TEXT_MAX);
   inputRef.value?.focus();
@@ -390,11 +416,13 @@ const rows = computed(() => layout(messages.value, m => `${m.visitor}:${m.nickna
               <div class="lounge-msg-body">
                 <span v-if="m.visitor !== me && first" class="lounge-meta"><ProfileName :nickname="m.nickname" /></span>
                 <div class="lounge-line">
-                  <span class="lounge-bubble"><ChatText :text="m.text" /></span>
+                  <span v-if="m.deleted" class="lounge-bubble deleted">관리자가 지운 메시지예요</span>
+                  <span v-else class="lounge-bubble"><ChatText :text="m.text" /></span>
                   <time v-if="last" class="lounge-time" :datetime="m.at">{{ clock(m.at) }}</time>
-                  <ReactionPicker @pick="emoji => react(m, emoji)" />
+                  <DeleteMessageButton v-if="!m.deleted && canModerate" :nickname="m.nickname" :busy="removing === m.id" @delete="removeMessage(m)" />
+                  <ReactionPicker v-if="!m.deleted" @pick="emoji => react(m, emoji)" />
                 </div>
-                <ReactionChips :items="reactionList(m, me)" @toggle="emoji => react(m, emoji)" />
+                <ReactionChips v-if="!m.deleted" :items="reactionList(m, me)" @toggle="emoji => react(m, emoji)" />
               </div>
             </div>
           </div>

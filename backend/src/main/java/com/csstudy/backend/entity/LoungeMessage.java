@@ -28,4 +28,7 @@ public class LoungeMessage {
     private String ipHash;
 
     private Instant createdAt;
+
+    // 관리 권한 계정이 가린 시각. 가릴 때 text도 함께 비워서 내용이 DB와 응답 어디에도 남지 않는다
+    private Instant deletedAt;
 }

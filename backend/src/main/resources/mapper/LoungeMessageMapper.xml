@@ -11,9 +11,10 @@
         <result property="nickname" column="nickname"/>
         <result property="text" column="text"/>
         <result property="visitorId" column="visitor_id"/>
+        <result property="deletedAt" column="deleted_at"/>
     </resultMap>
 
-    <sql id="columns">id, client_id, created_at, ip_hash, nickname, text, visitor_id</sql>
+    <sql id="columns">id, client_id, created_at, ip_hash, nickname, text, visitor_id, deleted_at</sql>
 
     <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
         insert into lounge_messages (client_id, created_at, ip_hash, nickname, text, visitor_id)
@@ -26,7 +27,8 @@
             ip_hash = #{ipHash},
             nickname = #{nickname},
             text = #{text},
-            visitor_id = #{visitorId}
+            visitor_id = #{visitorId},
+            deleted_at = #{deletedAt}
         where id = #{id}
     </update>
 
