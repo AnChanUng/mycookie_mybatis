@@ -57,6 +57,12 @@ const create = async (open) => {
 const enter = () => { if (join.value.trim()) router.push(`/duel/${join.value.trim().toUpperCase()}`); };
 
 const lobbyName = computed(() => subjectName(subject.value));
+// 받침이 없거나 ㄹ 받침이면 "로", 그 밖의 받침이면 "으로"
+const lobbyNameRo = computed(() => {
+  const code = lobbyName.value.charCodeAt(lobbyName.value.length - 1) - 0xac00;
+  const final = code >= 0 && code < 11172 ? code % 28 : 0;
+  return lobbyName.value + (final === 0 || final === 8 ? '로' : '으로');
+});
 const rate = computed(() => (record.value?.total ? Math.round(record.value.wins / record.value.total * 100) : 0));
 </script>
 
@@ -90,7 +96,7 @@ const rate = computed(() => (record.value?.total ? Math.round(record.value.wins 
           <span class="dl-mode-icon" aria-hidden="true">🤝</span>
           <b>1:1 친구 대결</b>
           <small>방을 만들고 링크를 보내면 친구가 바로 들어와요</small>
-          <span class="dl-mode-go">{{ busy ? '방 만드는 중…' : `${lobbyName}로 방 만들기 →` }}</span>
+          <span class="dl-mode-go">{{ busy ? '방 만드는 중…' : `${lobbyNameRo} 방 만들기 →` }}</span>
         </button>
         <button type="button" class="dl-mode solo" :disabled="busy" @click="router.push(`/duel/solo?s=${subject}`)">
           <span class="dl-mode-icon" aria-hidden="true">🎯</span>
