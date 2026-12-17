@@ -84,6 +84,33 @@ export function onAccountChange(listener) {
 // 무료 서버가 잠들어 있으면 깨어나는 데 1분쯤 걸려서 넉넉히 기다린다
 const auth = () => ({ headers: { Authorization: `Bearer ${account()?.token}` }, timeout: 90000 });
 
+// 서버가 더는 받지 않는 토큰(다른 기기에서 비밀번호를 바꿨거나 기간이 지난 것)이 남아 있으면
+// 로그인한 것처럼 보이면서 요청만 실패한다. 지금 토큰을 실어 보낸 요청이 401로 돌아오면 이 기기에서 로그아웃한다.
+// 관리자 확인(ADMIN_REQUIRED)은 계정 토큰과 상관없는 401이라 그대로 둔다
+export function isRejectedToken(error, token) {
+  if (!token || error?.response?.status !== 401) return false;
+  if (error.response.data?.code === 'ADMIN_REQUIRED') return false;
+  const headers = error.config?.headers;
+  const sent = headers?.get?.('Authorization') ?? headers?.Authorization;
+  return sent === `Bearer ${token}`;
+}
+api.interceptors.response.use(undefined, error => {
+  if (isRejectedToken(error, account()?.token)) setAccount(null);
+  return Promise.reject(error);
+});
+
+// 사이트를 열 때 저장된 토큰을 한 번 확인한다. 받지 않는 토큰이면 위에서 로그아웃하고,
+// 다른 기기에서 닉네임을 바꿨으면 새 닉네임으로 맞춘다. 서버에 닿지 않으면 그대로 둔다
+export async function verifyAccount() {
+  const user = account();
+  if (!user) return;
+  try {
+    const { data } = await api.get('/auth/me', auth());
+    const now = account();
+    if (now?.token === user.token && data?.nickname && data.nickname !== now.nickname) await setAccount({ ...now, nickname: data.nickname });
+  } catch { /* 401은 위의 처리기가 맡는다 */ }
+}
+
 // mode: 'login' | 'register'. 로그인은 닉네임 또는 인증한 이메일(identifier). 예전 서버도 받게 nickname 칸에도 같은 값을 넣는다
 // 새 가입은 간편 로그인으로만 받으므로 화면에서는 'login'만 쓴다(서버도 기본으로 닉네임 · 비밀번호 가입을 닫아 둔다)
 export async function signIn(mode, identifier, password) {
