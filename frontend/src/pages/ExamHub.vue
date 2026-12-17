@@ -4,7 +4,6 @@ import { useRouter } from 'vue-router';
 import { COMPANIES, EXAM_CATEGORIES, companyPath } from '../data/examQuestions';
 import HubHead from '../components/HubHead.vue';
 import HubLinks from '../components/HubLinks.vue';
-import HubNote from '../components/HubNote.vue';
 import HubSection from '../components/HubSection.vue';
 import { readProgress, recentScore } from '../bankRecords';
 
@@ -97,6 +96,5 @@ const stats = [
     <HubSection title="기업 모의고사" :note="`${single.length}곳, 한 번에 실전처럼 풀어요`" :rows="singleRows" grid />
     <HubLinks title="과목으로 연습하기" note="기업 구분 없이 풀어요" :links="PRACTICE" />
 
-    <HubNote>풀이 기록과 오답은 이 브라우저에 저장됩니다. 다른 기기로 옮기거나 브라우저 데이터를 지우기 전에는 문제집 화면에서 JSON으로 내려받아 두세요.</HubNote>
   </div>
 </template>

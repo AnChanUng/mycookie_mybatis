@@ -103,7 +103,7 @@ const linked = () => {
   return secs.length === 1 ? { name: 'quiz', mode: 'practice', sec: secs[0], ids } : { name: 'quiz', mode: 'pick', sec: secs.join(','), ids };
 };
 const view = shallowRef(props.initialIds?.length
-  ? { name: 'quiz', mode: 'practice', ids: props.initialIds }
+  ? { name: 'quiz', mode: 'wrong', ids: props.initialIds }
   : linked() || (saved.value && search().has('resume')
     ? { name: 'quiz', mode: saved.value.mode, sec: saved.value.sec, ids: saved.value.ids, resume: saved.value }
     : { name: 'home' }));

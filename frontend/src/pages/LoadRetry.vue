@@ -23,7 +23,7 @@ const reload = () => { result.value = null; revision.value += 1; };
 
 <template>
   <div v-if="!result || result.failed.length" class="account-page">
-    <RouterLink to="/account">← 내 계정</RouterLink><h1>전체 오답 다시 풀기</h1>
+    <RouterLink to="/weak">← 오답노트</RouterLink><h1>전체 오답 다시 풀기</h1>
     <p v-if="!result" role="status">모든 문제집의 오답을 불러오는 중…</p>
     <template v-else>
       <p role="alert">일부 기록을 불러오지 못했습니다. 전체 오답을 불러온 뒤 시작할 수 있습니다.</p>

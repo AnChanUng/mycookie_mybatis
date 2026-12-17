@@ -11,7 +11,9 @@ const props = defineProps({
 });
 
 // 처음 받은 기록으로 한 번만 만든다
-const retry = buildAccountRetry(props.records);
+// 오답노트에서 넘긴 거르기 조건(?area=, ?open, ?n=)을 따른다
+const query = new URLSearchParams(window.location.search);
+const retry = buildAccountRetry(props.records, { area: query.get('area') || '', open: query.has('open'), limit: Number(query.get('n')) || 0 });
 // useExamProgress 가 돌려주는 것과 같은 모양({ data: shallowRef, save })으로 풀이 화면에 넘긴다
 const data = shallowRef(retry.data);
 let sourceRecords = props.records;
@@ -27,12 +29,12 @@ const save = updater => {
 };
 const progress = { data, save };
 const initialIds = retry.company.questions.map(q => q.id);
-const back = { to: '/account', label: '← 내 계정' };
+const back = { to: '/weak', label: '← 오답노트' };
 </script>
 
 <template>
   <div v-if="!retry.company.questions.length" class="account-page">
-    <RouterLink to="/account">← 내 계정</RouterLink><h1>전체 오답 다시 풀기</h1><p>다시 풀 오답이 없습니다.</p>
+    <RouterLink to="/weak">← 오답노트</RouterLink><h1>전체 오답 다시 풀기</h1><p>다시 풀 오답이 없습니다.</p>
   </div>
   <CompanyExamWithProgress v-else :company="retry.company" :progress="progress" :initial-ids="initialIds" :back="back" />
 </template>

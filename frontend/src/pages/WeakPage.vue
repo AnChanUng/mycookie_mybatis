@@ -1,16 +1,18 @@
 <script setup>
 import { RouterLink } from 'vue-router';
-import { BANKS, allQuestions, companyPath } from '../data/examQuestions';
+import { allQuestions } from '../data/examQuestions';
+import { ACCOUNT_BANKS, bankPath } from '../accountRecords';
 import { dailyWrongRows } from '../dailyPracticeRecords';
 import DailyWrongSection from './DailyWrongSection.vue';
 import PracticalLink from './PracticalLink.vue';
+import BarRow from './BarRow.vue';
 import Tile from './Tile.vue';
-import WrongHero from './WrongHero.vue';
+import WrongNote from './WrongNote.vue';
 import './DailyPracticePage.css';
 import './WeakPage.css';
 
 // 문제은행마다 따로 쌓이는 풀이 기록을 한자리에 모아, 어느 영역이 약한지 보여 준다.
-// 기록은 이 브라우저의 로컬 저장소에만 있으므로 서버를 부르지 않는다
+// 이 브라우저의 기록을 읽는다. 계정에 저장되는 문제집(ACCOUNT_BANKS: 공개 문제은행, 주제별 통합, 버그 찾기)만 돈다
 function readStats(key) {
   try {
     const raw = localStorage.getItem(`exam-progress:${key}`);
@@ -27,9 +29,10 @@ function collect() {
   const areas = new Map();
   const topics = new Map();
   const banks = [];
+  const wrongs = []; // 한 번이라도 틀린 문제를 문제집 구분 없이 한 목록으로
   let seen = 0, correct = 0, wrong = 0, total = 0, marks = 0, lastAt = 0;
 
-  for (const bank of BANKS) {
+  for (const bank of ACCOUNT_BANKS) {
     const saved = readStats(bank.key);
     const stats = saved.stats || {};
     const questions = allQuestions(bank);
@@ -46,7 +49,7 @@ function collect() {
       bankC += s.c;
       bankW += s.w;
       if (s.last === 'w') bankOpen++;
-      if (s.w > 0) bankEver++;
+      if (s.w > 0) { bankEver++; wrongs.push({ key: `${bank.key}:${q.id}`, bank, q, s }); }
       if ((s.at || 0) > lastAt) lastAt = s.at || 0;
 
       const areaName = bank.sections?.[q.sec]?.name || q.sec || '기타';
@@ -71,7 +74,7 @@ function collect() {
       banks.push({
         key: bank.key, name: bank.name, seen: bankSeen, total: questions.length,
         percent: rate(bankC, bankW), open: bankOpen, ever: bankEver,
-        to: bank.key === 'ncs' ? '/ncs' : companyPath(bank),
+        to: bankPath(bank),
       });
     }
   }
@@ -85,6 +88,7 @@ function collect() {
     topics: [...topics.values()].filter(t => t.c + t.w >= 2).sort(byWeakest).slice(0, 15),
     banks: banks.sort((a, b) => b.open - a.open || b.seen - a.seen),
     everWrong: banks.reduce((n, b) => n + b.ever, 0),
+    wrongs,
   };
 }
 
@@ -99,9 +103,7 @@ const s = collect();
 const daily = dailyWrongRows();
 const worst = s.areas[0];
 const hasExam = s.seen > 0;
-const wrongBanks = s.banks.filter(b => b.ever > 0);
 const openTotal = s.banks.reduce((n, b) => n + b.open, 0);
-const startedBanks = s.banks.filter(b => b.seen).length;
 </script>
 
 <template>
@@ -109,16 +111,13 @@ const startedBanks = s.banks.filter(b => b.seen).length;
     <div class="page-header">
       <RouterLink to="/" class="back-link">← 홈으로</RouterLink>
       <h1>오답노트</h1>
-      <p>틀린 문제를 모아서 다시 풀 수 있어요.</p>
     </div>
-    <div class="empty">
-      <div class="empty-icon">📊</div>
-      아직 풀이 기록이 없습니다. 문제은행에서 몇 문제만 풀고 오면 약한 영역이 바로 보입니다.
-    </div>
-    <div class="exam-filters">
-      <RouterLink class="exam-btn primary" to="/exam">기업별 기출문제</RouterLink>
-      <RouterLink class="exam-btn" to="/ncs">NCS</RouterLink>
-    </div>
+    <section class="weak-hero">
+      <p class="weak-hero-k">다시 풀 문제</p>
+      <p class="weak-hero-n"><b>0</b>문제</p>
+      <RouterLink class="weak-hero-cta" to="/exam">문제 풀러 가기<span aria-hidden="true">→</span></RouterLink>
+      <p class="weak-hero-empty">아직 풀이 기록이 없습니다. 틀린 문제는 여기에 자동으로 모여요.</p>
+    </section>
     <PracticalLink />
   </div>
 
@@ -126,10 +125,9 @@ const startedBanks = s.banks.filter(b => b.seen).length;
     <div class="page-header">
       <RouterLink to="/" class="back-link">← 홈으로</RouterLink>
       <h1>오답노트</h1>
-      <p>지금까지 틀린 문제를 모아서 다시 풀어요.</p>
     </div>
 
-    <WrongHero :total="s.everWrong" :banks="wrongBanks" />
+    <WrongNote :rows="s.wrongs" />
 
     <DailyWrongSection v-if="daily.length > 0" :rows="daily" />
 
@@ -142,64 +140,30 @@ const startedBanks = s.banks.filter(b => b.seen).length;
         <Tile k="북마크" :v="s.marks" unit=" 문제" sub="별표로 표시해 둔 문제" />
       </div>
 
-      <p v-if="worst && worst.c + worst.w >= 3" class="exam-lede">
-        지금 가장 약한 영역은 <b>{{ worst.name }}</b>입니다. {{ worst.c + worst.w }}번 풀어서 정답률 {{ rate(worst.c, worst.w) }}%,
-        아직 {{ worst.open }}문제가 틀린 상태입니다.
-      </p>
+      <p v-if="worst && worst.c + worst.w >= 3" class="weak-worst">가장 약한 영역은 <b>{{ worst.name }}</b>, 정답률 {{ rate(worst.c, worst.w) }}%</p>
 
-      <div class="section-title">영역별 정답률 (낮은 순)</div>
-      <div class="exam-table-wrap">
-        <table class="exam-table admin-table">
-          <thead><tr><th>영역</th><th>정답률</th><th>푼 횟수</th><th>틀린 상태</th><th>문제은행</th><th class="admin-barcol">정답률</th></tr></thead>
-          <tbody>
-            <tr v-for="a in s.areas" :key="a.name">
-              <td>{{ a.name }}</td>
-              <td class="num">{{ rate(a.c, a.w) }}%</td>
-              <td class="num">{{ a.c + a.w }}</td>
-              <td class="num">{{ a.open }}</td>
-              <td class="num">{{ a.banks.size }}</td>
-              <td class="admin-barcol"><span class="admin-bar"><i :style="{ width: `${rate(a.c, a.w)}%` }" /></span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="exam-note">푼 횟수가 적은 영역은 정답률이 크게 흔들립니다. 5회 이상 푼 영역부터 믿을 만합니다.</p>
+      <div class="section-title">영역별 정답률</div>
+      <ul class="weak-bars">
+        <BarRow v-for="a in s.areas" :key="a.name" :name="a.name" :pct="rate(a.c, a.w)" :meta="`${a.c + a.w}회 풀이${a.open ? `, 틀린 상태 ${a.open}` : ''}`" />
+      </ul>
 
       <template v-if="s.topics.length > 0">
         <div class="section-title">약한 세부 주제</div>
-        <div class="exam-table-wrap">
-          <table class="exam-table admin-table">
-            <thead><tr><th>주제</th><th>영역</th><th>정답률</th><th>푼 횟수</th></tr></thead>
-            <tbody>
-              <tr v-for="t in s.topics" :key="t.name">
-                <td>{{ t.name }}</td>
-                <td>{{ t.area }}</td>
-                <td class="num">{{ rate(t.c, t.w) }}%</td>
-                <td class="num">{{ t.c + t.w }}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="exam-note">두 번 이상 푼 주제만 모았습니다. 정답률이 낮은 순서입니다.</p>
+        <ul class="weak-bars">
+          <BarRow v-for="t in s.topics" :key="t.name" :name="t.name" :pct="rate(t.c, t.w)" :meta="`${t.area}, ${t.c + t.w}회 풀이`" />
+        </ul>
       </template>
 
       <div class="section-title">문제은행별 진도</div>
-      <p class="exam-lede">전체 {{ s.banks.length }}개 문제은행 중 {{ startedBanks }}개를 풀기 시작했습니다. 아직 시작하지 않은 문제은행도 함께 보여 줍니다.</p>
-      <div class="exam-table-wrap">
-        <table class="exam-table admin-table">
-          <thead><tr><th>문제은행</th><th>푼 문제</th><th class="admin-barcol">진도</th><th>정답률</th><th>틀린 상태</th><th>바로 가기</th></tr></thead>
-          <tbody>
-            <tr v-for="b in s.banks" :key="b.key">
-              <td>{{ b.name }}</td>
-              <td class="num">{{ b.seen }} / {{ b.total }}</td>
-              <td class="admin-barcol"><span class="admin-bar"><i :style="{ width: `${Math.round(b.seen / b.total * 100)}%` }" /></span></td>
-              <td class="num">{{ b.seen ? `${b.percent}%` : '–' }}</td>
-              <td class="num">{{ b.seen ? b.open : '–' }}</td>
-              <td><RouterLink class="exam-btn sm" :to="b.to">{{ !b.seen ? '시작하기' : b.open ? '오답 다시 풀기' : '이어서 풀기' }}</RouterLink></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <ul class="weak-banks">
+        <li v-for="b in s.banks" :key="b.key">
+          <RouterLink :to="b.to">
+            <span class="weak-bank-name">{{ b.name }}<small>{{ b.seen }} / {{ b.total }}문제{{ b.seen ? `, 정답률 ${b.percent}%` : '' }}</small></span>
+            <span class="weak-bar" aria-hidden="true"><i :style="{ width: `${Math.round(b.seen / b.total * 100)}%` }" /></span>
+            <span class="weak-bank-go">{{ !b.seen ? '시작하기' : b.open ? `오답 ${b.open}` : '이어서 풀기' }}</span>
+          </RouterLink>
+        </li>
+      </ul>
     </details>
     <PracticalLink />
   </div>
