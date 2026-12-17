@@ -93,7 +93,7 @@ onUnmounted(() => { controller.abort(); io?.disconnect(); });
     <div class="hr rk-card">
       <p v-if="state.loading" :class="state.data ? 'rk-loading' : 'hr-empty'" role="status">{{ state.data ? '전체 순위를 불러오는 중… 지금은 상위 순위만 보여요.' : '순위를 불러오는 중… 서버가 깨어나는 데 시간이 걸릴 수 있어요.' }}</p>
       <p v-if="state.error" class="hr-empty" role="alert">순위를 불러오지 못했어요. 새로고침해 주세요.</p>
-      <p v-if="state.data && !state.loading && !shown.length" class="hr-empty">찾는 닉네임이 없어요.</p>
+      <p v-if="state.data && !state.loading && !shown.length" class="hr-empty">{{ query.trim() ? '찾는 닉네임이 없어요.' : '아직 순위에 오른 사람이 없어요. 문제를 풀면 여기에 올라가요.' }}</p>
       <ol class="hr-list rk-list">
         <li v-for="r in shown.slice(0, limit)" :key="`${r.rank}-${r.nickname}`" :class="['hr-row', 'rk-row', { me: r.me }, r.rank <= 3 ? `t${r.rank}` : '']" :value="r.rank">
           <span class="hr-rank"><RankMedal :rank="r.rank" /></span>
