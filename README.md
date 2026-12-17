@@ -2,95 +2,38 @@
 
 개발자 취업 준비를 돕는 학습 사이트입니다. 컴퓨터공학 전공 문제와 면접 질문을 풀고, 답을 쓰면 핵심 키워드로 채점해 줍니다.
 
-## 기술 스택
+## 🛠️ 기술 스택
 
-| 구분 | 사용 기술 |
+| | |
 | --- | --- |
-| 🎨 화면 | ![Vue](https://img.shields.io/badge/Vue_3.5-4FC08D?logo=vuedotjs&logoColor=white) ![Vue Router](https://img.shields.io/badge/Vue_Router_4-4FC08D?logo=vuedotjs&logoColor=white) ![Vite](https://img.shields.io/badge/Vite_8-646CFF?logo=vite&logoColor=white) ![axios](https://img.shields.io/badge/axios-5A29E4?logo=axios&logoColor=white) ![markdown-it](https://img.shields.io/badge/markdown--it-000000?logo=markdown&logoColor=white) |
-| ☕ 서버 | ![Java](https://img.shields.io/badge/Java_17-007396?logo=openjdk&logoColor=white) ![Spring Boot](https://img.shields.io/badge/Spring_Boot_3.5-6DB33F?logo=springboot&logoColor=white) ![MyBatis](https://img.shields.io/badge/MyBatis_3-DC382D) ![Swagger](https://img.shields.io/badge/springdoc_OpenAPI-85EA2D?logo=swagger&logoColor=black) ![Gradle](https://img.shields.io/badge/Gradle-02303A?logo=gradle&logoColor=white) |
-| 🗄️ 데이터 | ![PostgreSQL](https://img.shields.io/badge/PostgreSQL_16-4169E1?logo=postgresql&logoColor=white) ![H2](https://img.shields.io/badge/H2_(개발,_테스트)-1E3A8A) ![Redis](https://img.shields.io/badge/Redis_(선택)-FF4438?logo=redis&logoColor=white) ![Kafka](https://img.shields.io/badge/Kafka_(선택)-231F20?logo=apachekafka&logoColor=white) |
-| 🧪 테스트 | ![JUnit](https://img.shields.io/badge/JUnit_5-25A162?logo=junit5&logoColor=white) ![Testcontainers](https://img.shields.io/badge/Testcontainers-291A3F?logo=testcontainers&logoColor=white) ![ESLint](https://img.shields.io/badge/ESLint_9-4B32C3?logo=eslint&logoColor=white) |
-| 🏠 실행 환경 | ![Docker](https://img.shields.io/badge/Docker_Compose-2496ED?logo=docker&logoColor=white) |
+| 🎨 프론트엔드 | ![React](https://img.shields.io/badge/React_19-20232A?logo=react&logoColor=61DAFB) ![TypeScript](https://img.shields.io/badge/TypeScript_6-3178C6?logo=typescript&logoColor=white) ![React Router](https://img.shields.io/badge/React_Router_7-CA4245?logo=reactrouter&logoColor=white) ![Vite](https://img.shields.io/badge/Vite_8-646CFF?logo=vite&logoColor=white) |
+| ☕ 백엔드 | ![Java](https://img.shields.io/badge/Java_17-007396?logo=openjdk&logoColor=white) ![Spring Boot](https://img.shields.io/badge/Spring_Boot_3.5-6DB33F?logo=springboot&logoColor=white) ![JPA](https://img.shields.io/badge/Spring_Data_JPA-6DB33F?logo=spring&logoColor=white) ![Swagger](https://img.shields.io/badge/springdoc_OpenAPI-85EA2D?logo=swagger&logoColor=black) ![Gradle](https://img.shields.io/badge/Gradle-02303A?logo=gradle&logoColor=white) |
+| 🗄️ 데이터 | ![PostgreSQL](https://img.shields.io/badge/PostgreSQL_18-4169E1?logo=postgresql&logoColor=white) ![pgvector](https://img.shields.io/badge/pgvector-4169E1?logo=postgresql&logoColor=white) ![Redis](https://img.shields.io/badge/Redis_7.4-FF4438?logo=redis&logoColor=white) ![Kafka](https://img.shields.io/badge/Kafka_3.9-231F20?logo=apachekafka&logoColor=white) |
+| 🤖 AI와 검색 | ![Spring AI](https://img.shields.io/badge/Spring_AI_1.1-6DB33F?logo=spring&logoColor=white) ![Gemini](https://img.shields.io/badge/Gemini_API-8E75B2?logo=googlegemini&logoColor=white) ![pg_trgm](https://img.shields.io/badge/pg__trgm-336791) ![BM25](https://img.shields.io/badge/BM25-555555) ![RRF](https://img.shields.io/badge/RRF-555555) |
+| 🏠 인프라 | ![Docker](https://img.shields.io/badge/Docker_Compose-2496ED?logo=docker&logoColor=white) ![nginx](https://img.shields.io/badge/nginx-009639?logo=nginx&logoColor=white) ![Ubuntu](https://img.shields.io/badge/WSL2_Ubuntu-E95420?logo=ubuntu&logoColor=white) ![Cloudflare](https://img.shields.io/badge/Cloudflare_Tunnel-F38020?logo=cloudflare&logoColor=white) ![Tailscale](https://img.shields.io/badge/Tailscale-242424?logo=tailscale&logoColor=white) |
+| 📈 운영 | ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?logo=githubactions&logoColor=white) ![Semgrep](https://img.shields.io/badge/Semgrep-2E7D32?logo=semgrep&logoColor=white) ![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?logo=prometheus&logoColor=white) ![Grafana](https://img.shields.io/badge/Grafana-F46800?logo=grafana&logoColor=white) ![Loki](https://img.shields.io/badge/Loki-F46800?logo=grafana&logoColor=white) ![Alloy](https://img.shields.io/badge/Alloy-F46800?logo=grafana&logoColor=white) |
+| 🧪 테스트 | ![JUnit](https://img.shields.io/badge/JUnit_5-25A162?logo=junit5&logoColor=white) ![Testcontainers](https://img.shields.io/badge/Testcontainers-291A3F?logo=testcontainers&logoColor=white) ![k6](https://img.shields.io/badge/k6-7D64FF?logo=k6&logoColor=white) |
+| 🧑‍💻 AI 개발 도구 | ![Claude Code](https://img.shields.io/badge/Claude_Code-D97757?logo=claude&logoColor=white) ![Codex](https://img.shields.io/badge/OpenAI_Codex-000000?logo=openai&logoColor=white) |
 
-Redis와 Kafka는 선택입니다. 꺼 두면 짧게 사는 상태는 서버 메모리에, 느린 후속 작업은 바로 처리로 대신합니다.
+## 🏗️ 아키텍처
 
-## 아키텍처
+[![마이쿠키 전체 아키텍처](docs/architecture/architecture.png)](docs/architecture/architecture.png)
 
-```mermaid
-flowchart LR
-    user([브라우저])
+<details>
+<summary>핵심 ERD</summary>
 
-    subgraph front[화면: Vue 3]
-        router[vue-router<br/>주소별 페이지]
-        pages[pages, components<br/>composable]
-        store[sync.js<br/>로그인 상태, 기기 기록 동기화]
-    end
-
-    subgraph back[서버: Spring Boot]
-        ctrl[Controller<br/>/api/v1]
-        svc[Service<br/>채점, 학습 기록, 인증]
-        mapper[Mapper 인터페이스<br/>CrudMapper]
-        xml[(mapper/*.xml<br/>SQL)]
-        err[CookieExceptionHandler<br/>code, error 응답]
-        jobs[Scheduler<br/>기술블로그 수집, 학습 메일]
-    end
-
-    pg[(PostgreSQL)]
-    redis[(Redis, 선택)]
-    kafka[[Kafka, 선택]]
-    ext[외부<br/>OAuth, SMTP, RSS]
-
-    user --> router --> pages
-    pages <--> store
-    pages -- axios /api/v1 --> ctrl
-    ctrl --> svc --> mapper --> xml --> pg
-    ctrl -. 오류 .-> err
-    svc -. 요청 제한, 접속자 수 .-> redis
-    svc -. 후속 작업 이벤트 .-> kafka
-    jobs --> svc
-    svc --> ext
-```
-
-- 화면은 Vite로 빌드한 정적 파일이고, 개발 중에는 Vite 개발 서버가 `/api` 요청을 서버로 넘깁니다.
-- 서버는 Controller, Service, Mapper 세 층으로 나눕니다. SQL은 모두 `resources/mapper/*.xml`에 두고, 표 정의는 `db/schema.sql` 한 곳에서 관리합니다.
-- 오류는 `CookieErrorCode`로 정의하고 `CookieExceptionHandler`가 `{code, error}` 한 모양으로 응답합니다.
-
-## WBS
-
-| 단계 | 작업 | 내용 | 상태 |
-| --- | --- | --- | --- |
-| 1. 기반과 문제 풀이 | 1.1 서버 기반 | Spring Boot, MyBatis 설정, 표 정의(schema.sql), 공통 오류 응답 | 완료 |
-| | 1.2 분류와 문제 API | 분류 목록, 분류별 문제, 문제 상세, 없는 문제와 분류는 404 | 완료 |
-| | 1.3 채점 | 답안 키워드 채점(포함, 놓친 키워드, 점수, 등급) | 완료 |
-| | 1.4 화면 기본 틀 | Vue 3 앱, 라우터, 홈, 문제 목록, 문제 풀이, 모범답안 마크다운 | 완료 |
-| | 1.5 실행 환경 | DB 없이 띄우는 local 프로필, 환경변수 예시, README | 완료 |
-| 2. 계정과 학습 기록 | 2.1 가입과 로그인 | 간편 로그인, 토큰 발급과 폐기, 닫힌 비밀번호 가입 | 완료 |
-| | 2.2 학습 기록 동기화 | 북마크, 풀이 기록을 계정에 저장하고 기기와 합치기 | 완료 |
-| | 2.3 로그인 상태 확인 | 서버가 받지 않는 토큰은 자동 로그아웃 | 완료 |
-| 3. 시험과 노트 | 3.1 기업별 문제집 | 기업별 모의고사, 영역별 점수, 오답 해설 | 완료 |
-| | 3.2 CS 노트 | 전공 노트 목록과 상세 | 완료 |
-| | 3.3 면접 연습 | 인성, 기술 면접 질문 연습 | 완료 |
-| 4. 함께 하는 기능 | 4.1 랭킹과 대결 | 랭킹, 실시간 대결 | 점검 예정 |
-| | 4.2 라운지와 포인트 | 라운지 대화, 포인트와 티어 | 점검 예정 |
-| | 4.3 학습 메일과 도우미 | 학습 메일 구독, 학습 도우미 | 점검 예정 |
-
-## ERD
-
-학습과 계정의 핵심 표입니다(`backend/src/main/resources/db/schema.sql` 기준). 표를 고치면 이 그림도 같이 고칩니다.
+JPA 엔티티(`backend/.../entity`)의 `@Table`, `@JoinColumn`, 유일 제약 기준입니다. 엔티티를 고치면 이 글도 같이 고칩니다.
 
 ```mermaid
 erDiagram
-    users ||--o{ social_accounts : "간편 로그인"
-    users ||--o{ auth_tokens : "로그인 토큰"
-    users ||--o{ email_tokens : "메일 확인"
+    users ||--o{ social_accounts : "소셜 로그인"
     users ||--o{ exam_progress : "문제집 풀이 기록"
-    users ||--o{ user_question_progress : "문항별 학습"
     users ||--o| user_profiles : "프로필"
-    users ||--o{ account_roles : "권한"
+    users ||--o{ user_question_progress : "문항별 학습"
     users |o--o{ answers : "서술형 답안"
-    categories |o--o{ questions : "분류"
     questions ||--o{ user_question_progress : ""
     questions |o--o{ answers : ""
+    categories |o--o{ questions : "분류"
 
     users {
         bigint id PK
@@ -102,23 +45,11 @@ erDiagram
     }
     social_accounts {
         bigint id PK
-        bigint user_id FK "user_id + provider 유일"
-        varchar provider "provider + provider_user_id 유일"
+        bigint user_id FK
+        varchar provider "provider + provider_user_id 유일, user_id + provider 유일"
         varchar provider_user_id
         varchar email
-    }
-    auth_tokens {
-        bigint id PK
-        bigint user_id FK
-        varchar token_hash UK
         timestamp created_at
-    }
-    email_tokens {
-        bigint id PK
-        bigint user_id FK
-        varchar purpose "VERIFY_EMAIL, RESET_PASSWORD"
-        varchar token_hash UK
-        timestamp expires_at
     }
     exam_progress {
         bigint id PK
@@ -126,6 +57,14 @@ erDiagram
         varchar company
         text data "문항별 풀이 JSON"
         int solved_count
+        timestamp updated_at
+    }
+    user_profiles {
+        bigint id PK
+        bigint user_id UK "users.id, 외래 키 제약 없음"
+        varchar avatar
+        varchar bio
+        varchar theme
     }
     user_question_progress {
         bigint id PK
@@ -133,18 +72,7 @@ erDiagram
         bigint question_id FK
         int study_count
         boolean bookmarked
-    }
-    user_profiles {
-        bigint id PK
-        bigint user_id UK "외래 키 제약 없음"
-        varchar avatar
-        varchar bio
-        varchar theme
-    }
-    account_roles {
-        bigint id PK
-        bigint user_id "user_id + role 유일"
-        varchar role "ADMIN, OWNER, TEAM"
+        timestamp last_studied_at
     }
     answers {
         bigint id PK
@@ -152,16 +80,16 @@ erDiagram
         bigint question_id FK "null 허용"
         text user_answer
         int score
-        text matched_keywords
-        text missed_keywords
+        text feedback
+        timestamp created_at
     }
     questions {
         bigint id PK
         bigint category_id FK "null 허용"
         varchar title
         text content
-        text answer
-        varchar difficulty "BASIC, INTERMEDIATE, ADVANCED"
+        varchar difficulty
+        timestamp created_at
     }
     categories {
         bigint id PK
@@ -171,7 +99,34 @@ erDiagram
     }
 ```
 
-그 밖에 기술블로그(`news_articles`), 학습 메일(`newsletter_*`), 랭킹과 대결(`duels`, `arcade_scores`), 포인트(`point_accounts`, `point_history`) 같은 표가 있습니다. 전체 정의는 `schema.sql`을 봅니다.
+검색과 RAG 색인은 엔티티 관계 없이 자기 키로 관리합니다. `search_vectors`는 pgvector 확장이 있을 때만 만듭니다.
+
+```mermaid
+erDiagram
+    search_documents {
+        bigint id PK
+        varchar bank
+        varchar ref_id
+        varchar title
+        text body
+        text search_text
+    }
+    search_vectors {
+        varchar kind PK
+        varchar ref PK
+        varchar content_hash
+        vector embedding "vector(768)"
+    }
+    chatbot_chunks {
+        varchar hash PK
+        text source
+        text title
+        text body
+        vector embedding "real[] 또는 vector(768)"
+    }
+```
+
+</details>
 
 ## 주요 기능
 
