@@ -90,7 +90,7 @@ onUnmounted(() => stopScenes?.());
       <HeroReel />
       <div class="lp-hero-shade" aria-hidden="true" />
       <div class="lp-hero-inner">
-        <p class="lp-hero-brand lp-rise">나의쿠키</p>
+        <p class="lp-hero-brand lp-rise">마이쿠키</p>
         <h1 class="lp-rise">개발자 취업 준비,<br>여기서 끝까지</h1>
         <p class="lp-hero-sub lp-rise">전공필기부터 기술면접까지, 풀고 기록하고 다시 보는 곳</p>
         <div class="lp-cta lp-rise">

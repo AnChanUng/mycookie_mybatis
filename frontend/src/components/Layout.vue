@@ -35,7 +35,7 @@ const NAV = [
   { to: '/aptitude', label: '취업 준비', menu: 'career', match: p => startsWithAny(p, ['/aptitude', '/ncs', '/certifications', '/algo', '/bug-hunt', '/interview', '/study-coach']) },
 ];
 
-// "취업 준비"를 누르면 펼쳐지는 나의쿠키 안 화면. 성격별로 세 묶음으로 나누고, 칸마다 분야 색과 선 아이콘을 둔다
+// "취업 준비"를 누르면 펼쳐지는 마이쿠키 안 화면. 성격별로 세 묶음으로 나누고, 칸마다 분야 색과 선 아이콘을 둔다
 const CAREER_GROUPS = [
   { title: '필기와 적성', items: [
     { to: '/aptitude', name: 'NCS와 인적성', desc: '언어, 수리, 추리', icon: 'puzzle', tone: 'var(--tone-aptitude, #c9961a)' },
@@ -55,7 +55,7 @@ const APTITUDE_SITES = [
   { name: 'SKCT', desc: 'SK 종합역량검사, 링커리어 CBT', href: 'https://cbt.linkareer.com/exam/detail/1231' },
   { name: '삼성 GSAT', desc: '삼성 직무적성검사, 링커리어 CBT', href: 'https://cbt.linkareer.com/exam/detail/1230' },
   { name: 'LG 인적성', desc: 'LG Way Fit Test, 링커리어 CBT', href: 'https://cbt.linkareer.com/exam/detail/1232' },
-  { name: 'NCS 직업기초', desc: '나의쿠키에서 바로 풀기', to: '/ncs' },
+  { name: 'NCS 직업기초', desc: '마이쿠키에서 바로 풀기', to: '/ncs' },
 ];
 
 // 코딩테스트 사이트 바로가기(새 탭)
@@ -120,7 +120,7 @@ watch(() => route.path, path => { track('view', path); }, { immediate: true });
     <div class="container header-inner">
       <RouterLink to="/" class="logo">
         <img class="logo-cookie" src="/brand-cookie.svg" alt="" width="30" height="30" />
-        <span class="logo-title">나의쿠키</span>
+        <span class="logo-title">마이쿠키</span>
       </RouterLink>
       <nav class="nav-links hd2-nav" aria-label="주 메뉴">
         <template v-for="n in NAV" :key="n.label">
@@ -144,7 +144,7 @@ watch(() => route.path, path => { track('view', path); }, { immediate: true });
     </div>
     <div v-if="openMenu === 'career'" id="ct-panel" ref="menuRef" class="ct-panel hd2-panel">
       <div class="container cm">
-        <nav class="cm-groups" aria-label="나의쿠키에서 준비하기">
+        <nav class="cm-groups" aria-label="마이쿠키에서 준비하기">
           <div v-for="group in CAREER_GROUPS" :key="group.title" class="cm-group">
             <p class="cm-title">{{ group.title }}</p>
             <RouterLink v-for="item in group.items" :key="item.to" :to="item.to" class="cm-item" :style="{ '--tone': item.tone }" @click="openMenu = null">

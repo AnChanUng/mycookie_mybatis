@@ -6,13 +6,13 @@ import './HeroShowcase.css';
 
 // 첫 화면 히어로 오른쪽: 실시간 순위와 "휴대폰 잠금화면 알림"을 10초마다 번갈아 보여 준다.
 // 알림은 실제로 일어나지 않은 남의 일을 꾸며 보여 주지 않는다. 로그인해서 기록이 있으면 내 기록으로,
-// 없으면 나의쿠키로 할 수 있는 일을 알림 모양으로 보여 준다.
+// 없으면 마이쿠키로 할 수 있는 일을 알림 모양으로 보여 준다.
 // 마우스를 올리거나 키보드로 들어오면 멈추고, 움직임 줄이기 설정이면 자동으로 넘기지 않는다
 // 휴대폰 화면은 Phone.vue에 있다
 defineProps({ notes: { type: Array, default: () => [] } });
 
 const SWITCH_MS = 10000;
-const TABS = [['rank', '실시간 순위'], ['phone', '나의쿠키 알림']];
+const TABS = [['rank', '실시간 순위'], ['phone', '마이쿠키 알림']];
 
 const view = ref('rank');
 const hold = ref(false);

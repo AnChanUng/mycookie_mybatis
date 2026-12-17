@@ -72,7 +72,7 @@ class MailFailureTest {
         MailFailure f = failures.findAll().get(0);
         assertThat(f.getRecipient()).isEqualTo("nobody@example.com");
         assertThat(f.getKind()).isEqualTo("인증 번호");
-        assertThat(f.getSubject()).startsWith("[나의쿠키] 학습 메일 인증 번호");
+        assertThat(f.getSubject()).startsWith("[마이쿠키] 학습 메일 인증 번호");
         assertThat(f.getReason()).contains("MailSendException").contains("550");
         // 본문(인증 번호 자체)은 기록에 남기지 않는다
         assertThat(f.getSubject() + f.getReason()).doesNotContain("구독 창에");

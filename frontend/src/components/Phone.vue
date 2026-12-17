@@ -15,7 +15,7 @@ const time = computed(() => `${now.value.getHours()}:${String(now.value.getMinut
 </script>
 
 <template>
-  <div class="hph" aria-label="나의쿠키 알림이 쌓인 휴대폰 화면" role="img">
+  <div class="hph" aria-label="마이쿠키 알림이 쌓인 휴대폰 화면" role="img">
     <div class="hph-screen">
       <div class="hph-status"><b>{{ time }}</b><span class="hph-island" /><span class="hph-sys"><i /><i /><i /><i /><em /></span></div>
       <p class="hph-date">{{ now.getMonth() + 1 }}월 {{ now.getDate() }}일 {{ WEEKDAYS[now.getDay()] }}요일</p>
@@ -24,7 +24,7 @@ const time = computed(() => `${now.value.getHours()}:${String(now.value.getMinut
         <li v-for="(n, i) in notes" :key="n.app" class="hph-note" :style="{ '--i': i, '--tone': n.tone }">
           <img src="/brand-cookie.svg" alt="" width="30" height="30">
           <span class="hph-note-body">
-            <span class="hph-note-head"><b>나의쿠키</b><em>{{ n.app }}</em><small>{{ n.when }}</small></span>
+            <span class="hph-note-head"><b>마이쿠키</b><em>{{ n.app }}</em><small>{{ n.when }}</small></span>
             <span class="hph-note-text">{{ n.text }}</span>
           </span>
         </li>
