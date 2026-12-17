@@ -1,7 +1,16 @@
 import { INTERVIEW_NOTES } from './interviewNotes';
 import { reviseNote } from './noteRevisions';
 
-export const CS_NOTES = [...INTERVIEW_NOTES, {
+// 원문 제목 끝의 작성자 메모(보충필요, 알아만 둡시다 등)는 화면에 보이지 않게 뗀다. ID와 진도는 그대로다
+const MEMO = /\s*\([^)]*(?:보충필요|알아만|간단한 정도|생각보다 어려움)[^)]*\)/g;
+const tidy = text => (typeof text === 'string' ? text.replace(MEMO, '').trim() : text);
+const INTERVIEW = INTERVIEW_NOTES.map(section => ({
+  ...section,
+  title: tidy(section.title),
+  items: section.items.map(item => ({ ...item, title: tidy(item.title), question: tidy(item.question) })),
+}));
+
+export const CS_NOTES = [...INTERVIEW, {
   "id": "bigdata",
   "title": "빅데이터, 기업은행 보충",
   "items": [
