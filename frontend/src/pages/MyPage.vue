@@ -80,7 +80,7 @@ watch(() => props.user?.token, (_token, _old, onCleanup) => {
   onCleanup(() => { alive = false; });
 }, { immediate: true });
 
-// 주소가 바뀔 때마다 다시 읽는 값: 방문 기록의 자리(React 의 location.key 자리)와 링크가 실어 보낸 줄 이름(location.state.row).
+// 주소가 바뀔 때마다 다시 읽는 값: 방문 기록의 자리와 링크가 실어 보낸 줄 이름(location.state.row).
 // vue-router 는 기록을 먼저 바꾸고 route 를 갱신하므로 route.fullPath 가 바뀐 시점의 history.state 가 새 화면의 것이다
 const nav = computed(() => {
   const state = typeof window === 'undefined' ? null : window.history.state;

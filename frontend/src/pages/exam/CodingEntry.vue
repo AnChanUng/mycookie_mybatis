@@ -4,7 +4,7 @@ const props = defineProps({
   coding: { type: Object, required: true },
 });
 
-// 원본은 그릴 때마다 셌다. 여기서는 화면을 만들 때 한 번 센다(이 화면에 머무는 동안 바뀌지 않는 값이다)
+// 화면을 만들 때 한 번 센다(이 화면에 머무는 동안 바뀌지 않는 값이다)
 let solved = 0;
 try {
   for (let i = 0; i < localStorage.length; i++) {

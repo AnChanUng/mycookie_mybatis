@@ -5,7 +5,7 @@ import Code from './Code.vue';
 const CIRC = ['①', '②', '③', '④', '⑤'];
 
 // 풍부한 해설: 기존 풀이 과정(있으면), 다른 보기가 틀린 이유, 고친 코드, 더 알아 둘 점을 나눠 보여 준다(길이보다 종류로 풍부하게)
-// (원본 QuestionExplanation.jsx 안의 DetailedExplanation)
+// 문제 해설의 자세한 설명 칸
 const props = defineProps({
   q: { type: Object, required: true },
   detail: { type: Object, required: true },

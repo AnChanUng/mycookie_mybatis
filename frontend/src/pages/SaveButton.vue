@@ -1,7 +1,7 @@
 <script setup>
 import BookmarkIcon from './BookmarkIcon.vue';
 
-// 나중에 읽기 책갈피 버튼. 원본의 onClick 은 click 이벤트로 알린다
+// 나중에 읽기 책갈피 버튼. 누르면 click 이벤트로 알린다
 defineProps({ saved: Boolean });
 const emit = defineEmits(['click']);
 </script>

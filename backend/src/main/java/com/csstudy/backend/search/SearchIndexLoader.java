@@ -22,7 +22,7 @@ import java.util.Locale;
 // 서버가 뜰 때 search-bank.json(문제은행 문제, 전공노트, 웹노트에서 뽑은 검색용 글)을 search_documents 테이블에 넣는다.
 // 파일 해시를 search_index_state에 적어 두고, 해시가 같고 이미 들어 있으면 다시 넣지 않는다(재시작이 잦아도 DB를 덜 건드린다).
 // 넣을 때는 한 트랜잭션에서 지우고 넣으므로, 넣는 동안 들어온 검색은 PostgreSQL MVCC 덕분에 예전 내용을 그대로 본다.
-// PostgreSQL이면 pg_trgm 확장과 GIN 인덱스도 여기서 만든다(ddl-auto는 확장과 연산자 클래스 인덱스를 만들지 못한다).
+// PostgreSQL이면 pg_trgm 확장과 GIN 인덱스도 여기서 만든다(schema.sql은 DB 종류와 상관없이 쓰므로 확장 인덱스는 따로 만든다).
 // 기술블로그 글은 news_articles를 바로 찾으므로 그 테이블에도 제목과 요약을 합친 식으로 trigram 인덱스를 건다.
 // 확장을 만들 권한이 없거나 실패하면 경고만 남기고 인덱스 없는 LIKE 검색으로 돈다. 서버 시작은 막지 않는다.
 @Slf4j

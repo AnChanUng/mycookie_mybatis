@@ -36,7 +36,7 @@ const FLOWS = {
 };
 
 const props = defineProps({ kind: { type: String, required: true } });
-// 원본의 onClose, onSwitch
+// 닫기와 화면 바꾸기는 close, switch 이벤트
 defineEmits(['close', 'switch']);
 
 const flow = computed(() => FLOWS[props.kind]);

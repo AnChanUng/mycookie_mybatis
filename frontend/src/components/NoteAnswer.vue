@@ -6,7 +6,7 @@ const props = defineProps({
   entry: { type: Object, required: true },
 });
 
-// 원본은 react-markdown(remark-gfm, rehype-raw, rehype-sanitize)으로 그렸다. Markdown.vue 가 같은 일을 한다
+// 답변 본문은 Markdown.vue 로 그린다(GFM 문법, 허용한 HTML만)
 const markdown = computed(() => (props.entry.answerMarkdown || '').replace(/<\/br\s*>/gi, '<br>'));
 </script>
 

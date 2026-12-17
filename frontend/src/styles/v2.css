@@ -3,7 +3,7 @@
    - 화면 제목은 첫 화면 히어로처럼 연보라 둥근 카드
    - 카드는 더 둥글게, 테두리 대신 연한 색 바탕, 올리면 살짝 떠오른다
    - 주요 버튼은 알약 모양, 구역 제목은 크게
-   화면별 CSS를 고치지 않고 inner.css 뒤에서 덮어쓴다(App.jsx). 색은 테마 변수에 섞어 어두운 테마에서도 맞춘다
+   화면별 CSS를 고치지 않고 inner.css 뒤에서 덮어쓴다(App.vue). 색은 테마 변수에 섞어 어두운 테마에서도 맞춘다
    ============================================================ */
 
 :root {
@@ -55,7 +55,7 @@ body .section-title { font-size: clamp(20px, 2vw, 26px); font-weight: 800; lette
 body .hub-section + .hub-section,
 body .hub-feature + .hub-section { margin-top: 56px; }
 
-/* ---------- 메뉴 첫 화면 칸(components/Hub.jsx): 연한 색을 돌아가며 ---------- */
+/* ---------- 메뉴 첫 화면 칸(components/HubHeader.vue): 연한 색을 돌아가며 ---------- */
 .hub-grid > :nth-child(6n + 1) { --tone: var(--tone-exam); }
 .hub-grid > :nth-child(6n + 2) { --tone: var(--tone-web); }
 .hub-grid > :nth-child(6n + 3) { --tone: var(--tone-interview); }

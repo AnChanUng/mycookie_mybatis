@@ -12,7 +12,7 @@ const category = computed(() => {
   const key = route.params.category;
   return key ? EXAM_CATEGORIES.find(c => c.key === key) : undefined;
 });
-// 없는 분류, 따로 메뉴를 가진 분류는 그 주소로 보낸다(원본의 <Navigate replace>)
+// 없는 분류, 따로 메뉴를 가진 분류는 그 주소로 보낸다
 const redirect = computed(() => {
   const key = route.params.category;
   if (key && (!category.value || category.value.key === 'tech')) return '/exam';

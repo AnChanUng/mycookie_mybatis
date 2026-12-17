@@ -6,7 +6,7 @@ import java.util.Optional;
 
 // 모든 매퍼가 함께 쓰는 기본 동작. insert, update, findById 같은 SQL은 매퍼마다 XML(resources/mapper)에 적혀 있고,
 // 여기서는 그 SQL을 묶어 "저장"처럼 자주 쓰는 동작을 만든다.
-// MyBatis는 JPA와 달리 객체를 고쳐도 DB에 알아서 반영하지 않는다. 값을 바꿨으면 반드시 save(또는 update)를 불러야 한다
+// 객체 값을 바꿔도 DB에 저절로 반영되지 않는다. 값을 바꿨으면 반드시 save(또는 update)를 불러야 한다
 public interface CrudMapper<T, ID> {
 
     int insert(T entity);

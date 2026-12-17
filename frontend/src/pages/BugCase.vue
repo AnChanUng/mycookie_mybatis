@@ -9,7 +9,7 @@ const props = defineProps({
   question: { type: Object, required: true },
   answer: { type: Object, default: undefined },
 });
-// 원본의 onSubmit(line, reason) 콜백
+// 답을 내면 submit 이벤트(line, reason)
 const emit = defineEmits(['submit']);
 
 const q = computed(() => props.question);

@@ -3,7 +3,7 @@ import api from '../api';
 
 // 첫 화면의 읽을거리(HomeTicker, HomeReads)가 함께 쓰는 글 불러오기.
 // 기업 기술블로그(/tech-blogs)가 매일 모으는 새 글을 쓴다. 뉴스룸 글은 빼고 개발 글만 고른다.
-// Vue: 원본 HomeReads.jsx 안의 usePosts, usePicks 훅. 컴포넌트를 파일 둘로 나누면서 함께 쓰는 부분을 여기로 옮겼다
+// 글 목록과 추천 글 불러오기. HomeReads.vue와 HomeTicker.vue가 함께 쓴다
 const isDevPost = item => item?.url && item?.title && !/뉴스룸|newsroom/i.test(item.source || '');
 
 let shared = null; // 띠와 읽을거리가 한 번만 불러오게 같은 요청을 나눠 쓴다

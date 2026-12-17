@@ -211,7 +211,7 @@ const friends = computed(() => threads.value.filter(t => t.friendship === 'frien
 const others = computed(() => threads.value.filter(t => t.friendship === 'none' || t.friendship === 'sent'));
 const onlineFriends = computed(() => friends.value.filter(t => onlineNames.value.has(t.nickname)).length);
 const recommend = computed(() => suggested.value.filter(p => p.friendship === 'none' || p.friendship === 'sent'));
-// 친구 목록과 다른 대화는 같은 모양의 줄을 쓴다(React 때의 row 함수)
+// 친구 목록과 다른 대화는 같은 모양의 줄을 쓴다
 const threadSections = computed(() => [
   { key: 'friends', rows: friends.value },
   ...(others.value.length > 0 ? [{ key: 'others', rows: others.value }] : []),

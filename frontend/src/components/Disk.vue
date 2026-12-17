@@ -2,7 +2,7 @@
 import { computed } from 'vue';
 
 // 디스크: 가로는 트랙 번호, 세로는 시간. 헤드가 움직인 자취를 꺾은선으로 그린다
-// (원본 Simulator.jsx 안의 Disk)
+// 디스크 스케줄링 그림
 const props = defineProps({
   sim: { type: Object, required: true },
   step: { type: Number, required: true },

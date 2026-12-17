@@ -9,7 +9,7 @@ const props = defineProps({
   picked: { type: Number, default: null },
   last: { type: Boolean, default: false },
 });
-// 원본의 onChoose, onNext 콜백
+// 보기를 고르면 choose, 다음으로 넘기면 next 이벤트
 const emit = defineEmits(['choose', 'next']);
 
 const optClass = (i) => {

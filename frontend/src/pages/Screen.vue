@@ -1,6 +1,6 @@
 <script setup>
 // 구역마다 보여 줄 큰 화면. 화면에 들어오면 안의 장면이 반복 재생된다
-// Vue: 원본 Landing.jsx 안에 있던 컴포넌트를 따로 뺐다
+// 소개 화면의 장면 하나
 defineProps({ kind: { type: String, required: true } });
 
 const EXAM_OPTIONS = ['상호 배제', '점유와 대기', '선점 가능', '순환 대기'];

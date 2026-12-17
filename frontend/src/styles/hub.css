@@ -1,4 +1,4 @@
-/* 메뉴 첫 화면 공용 틀(components/Hub.jsx). 흰 면 + 얇은 테두리 + 파란 강조 하나 */
+/* 메뉴 첫 화면 공용 틀(components/HubHeader.vue). 흰 면 + 얇은 테두리 + 파란 강조 하나 */
 
 /* 제목 */
 .hub-eyebrow { margin-top: var(--ds-s4); }

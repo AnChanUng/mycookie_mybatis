@@ -2,7 +2,7 @@
 import { REELS_PROFILE, reelLabel } from '../data/interviewReels';
 
 // 아직 주소가 없는 편: 썸네일과 제목만 보이고 누르면 프로필 릴스 목록이 새 탭으로 열린다
-// Vue: 원본 HomeReels.jsx 안에 있던 컴포넌트를 따로 뺐다(class는 HomeReels.css)
+// 숏폼 썸네일 카드(class는 HomeReels.css)
 defineProps({ reel: { type: Object, required: true } });
 </script>
 

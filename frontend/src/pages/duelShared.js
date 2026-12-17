@@ -1,6 +1,6 @@
 import { TOPICS } from '../data/topicBank';
 
-// DuelPage 의 Solo, Lobby, Room, QuestionCard 가 함께 쓰는 값과 도우미(원본 DuelPage.jsx 의 모듈 수준 코드)
+// DuelPage 의 Solo, Lobby, Room, QuestionCard 가 함께 쓰는 값과 도우미
 export const CIRC = ['①', '②', '③', '④', '⑤'];
 export const SIZE = 10;
 // 무료 서버가 잠들어 있으면 깨어나는 데 1분쯤 걸려서 넉넉히 기다린다

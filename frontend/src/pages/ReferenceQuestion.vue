@@ -2,7 +2,7 @@
 import { ref } from 'vue';
 import Answer from './Answer.vue';
 
-// 질문 노트의 한 문항. 원본의 practice 콜백은 @practice 이벤트로 바꿨다
+// 질문 노트의 한 문항. 연습을 누르면 @practice 이벤트
 defineProps({
   question: { type: Object, required: true },
   number: { type: Number, default: undefined },

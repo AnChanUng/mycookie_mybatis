@@ -3,7 +3,7 @@ import { computed } from 'vue';
 import { TOPICS } from '../data/topicBank';
 import QuestionExplanation from '../components/QuestionExplanation.vue';
 
-// 학습 코치의 문제 풀이 칸(원본 StudyCoachPage.jsx 의 Practice). onAnswer(q, choice) → answer 이벤트
+// 학습 코치의 문제 풀이 칸. 답을 고르면 answer 이벤트(q, choice)
 const BY_ID = new Map(TOPICS.questions.map(q => [q.id, q]));
 const props = defineProps({ task: { type: Object, required: true } });
 const emit = defineEmits(['answer']);

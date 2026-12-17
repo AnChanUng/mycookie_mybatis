@@ -2,7 +2,7 @@
 import { quoteForDay } from '../data/quotes';
 
 // 오늘의 한 줄: 맨 위 가운데 작은 한 줄. 하루에 한 문장으로 고정한다
-// Vue: 원본 Main.jsx 안에 있던 컴포넌트를 따로 뺐다
+// 첫 화면의 오늘의 문장
 const quote = quoteForDay();
 </script>
 

@@ -27,7 +27,7 @@ function lastBank(ok) {
 
 /** { to, kind, name, done, total } 또는 null. within(주소 앞부분 목록)을 주면 그 메뉴 안의 문제집만 본다 */
 export function continueTarget(within) {
-  // useState(continueTarget)처럼 인자 없이 불리는 곳도 있어 배열일 때만 거른다
+  // 인자 없이 불리는 곳도 있어 배열일 때만 거른다
   const ok = to => !Array.isArray(within) || within.some(p => to.startsWith(p));
   const quiz = latestUnfinished(ok);
   if (quiz) {

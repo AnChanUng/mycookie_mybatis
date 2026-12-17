@@ -10,8 +10,8 @@ import QuestionSim from './exam/QuestionSim.vue';
 import Rich from './exam/Rich.vue';
 import { CIRC, isRight } from './exam/examUtil';
 
-// 문제 한 개의 다시 보기 카드(채점 결과, 틀린문제, 북마크, 검색 화면이 함께 쓴다). 원본 ExamCompanyPage.jsx 의 ReviewCard.
-// 원본의 extra(JSX) prop 은 #extra 슬롯으로 받는다.
+// 문제 한 개의 다시 보기 카드(채점 결과, 틀린문제, 북마크, 검색 화면이 함께 쓴다).
+// 덧붙일 내용은 #extra 슬롯으로 받는다.
 // onMark 는 @mark="fn" 으로 넘긴다. 넘기지 않으면 원본처럼 북마크 버튼을 그리지 않으려고 emit 대신 prop 으로 선언했다
 const props = defineProps({
   studyBank: { type: String, default: undefined },

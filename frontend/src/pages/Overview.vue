@@ -19,7 +19,7 @@ const props = defineProps({
   loading: { type: Boolean, default: false },
 });
 
-// 계정과 보안의 한 줄을 펼친 채로 연다. 원본의 <Link state={{ row }}> 자리: vue-router 는 to 안에 state 를 넣는다
+// 계정과 보안의 한 줄을 펼친 채로 연다. vue-router 는 to 안에 state 를 넣는다
 const toSettings = row => ({ path: '/account', hash: '#settings', state: { row } });
 const themes = computed(() => TIER_THEMES.filter(t => isUnlocked(t.minTier, props.m?.tier)).length);
 const frames = computed(() => TIER_FRAMES.filter(f => f.key !== 'none' && isUnlocked(f.minTier, props.m?.tier)).length);

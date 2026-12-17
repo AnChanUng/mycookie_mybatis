@@ -36,7 +36,7 @@ import './ProfilePopover.css';
 
 // 채팅 · 순위에서 닉네임을 누르면 뜨는 작은 프로필 카드.
 // 아이콘 · 등급 · 한 줄 소개 · 관심 분야를 보여 주고, 로그인했으면 친구 요청 · 1:1 대화로 바로 이어 준다(목표는 보이지 않는다)
-// returnFocus: 카드를 연 이름 버튼(DOM 요소). 원본은 React ref 객체를 받았다. onClose 는 @close 이벤트
+// returnFocus: 카드를 연 이름 버튼(DOM 요소). 닫을 때는 @close 이벤트
 const props = defineProps({
   nickname: { type: String, required: true },
   anchor: { type: Object, required: true },

@@ -6,7 +6,7 @@ import Disk from './Disk.vue';
 
 // 계산 문제 해설을 그림으로 한 단계씩 보여 준다. 재료(sim)는 문제를 만들 때 함께 계산해 둔 것이다.
 // type: gantt(스케줄링 간트 차트) · frames(페이지 교체 프레임 표) · disk(디스크 헤드 이동)
-// (그림을 그리는 Gantt, Frames, Disk 는 Vue로 옮기며 같은 폴더의 파일로 나눴다)
+// (그림을 그리는 Gantt, Frames, Disk 는 같은 폴더의 파일에 있다)
 const props = defineProps({
   sim: { type: Object, required: true },
 });

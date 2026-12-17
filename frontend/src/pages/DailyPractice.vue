@@ -102,7 +102,7 @@ function start(list) {
   order.value = list; step.value = 0; picked.value = null; done.value = false;
   if (list.length === total.value) results.value = {};
 }
-// React의 autoFocus 자리. 버튼이 화면에 나타날 때 초점을 준다
+// 버튼이 화면에 나타날 때 초점을 준다
 const vFocus = { mounted: el => el.focus() };
 </script>
 

@@ -8,7 +8,7 @@ import './HeroShowcase.css';
 // 알림은 실제로 일어나지 않은 남의 일을 꾸며 보여 주지 않는다. 로그인해서 기록이 있으면 내 기록으로,
 // 없으면 나의쿠키로 할 수 있는 일을 알림 모양으로 보여 준다.
 // 마우스를 올리거나 키보드로 들어오면 멈추고, 움직임 줄이기 설정이면 자동으로 넘기지 않는다
-// Vue: 휴대폰 화면은 Phone.vue로 나눴다
+// 휴대폰 화면은 Phone.vue에 있다
 defineProps({ notes: { type: Array, default: () => [] } });
 
 const SWITCH_MS = 10000;
@@ -31,7 +31,7 @@ const focusIn = e => { if (e.target.matches?.(':focus-visible')) stop(); };
 </script>
 
 <template>
-  <!-- Vue: React의 onFocus, onBlur는 안쪽 요소의 초점도 받으므로 focusin, focusout으로 받는다 -->
+  <!-- 안쪽 요소의 초점도 받아야 하므로 focusin, focusout으로 받는다 -->
   <div :class="['hsc', { hold }]" @mouseenter="stop" @mouseleave="go" @focusin="focusIn" @focusout="go">
     <div class="hsc-tabs" role="group" aria-label="오른쪽 화면 고르기">
       <button v-for="[key, label] in TABS" :key="key" type="button" :class="view === key ? 'on' : ''" :aria-pressed="view === key"

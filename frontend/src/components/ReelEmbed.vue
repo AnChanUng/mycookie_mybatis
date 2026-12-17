@@ -5,7 +5,7 @@ import { EMBED_ORIGIN, embedHeightFrom, estimateEmbedHeight, reelEmbedUrl } from
 // 인스타그램 공식 재생기. 높이를 고정하면 내용(좋아요 줄)이 잘리거나 재생기 안에 스크롤 막대가 생겨,
 // 재생기가 부모 창에 보내는 높이 알림(MEASURE, 인스타그램 embed.js가 쓰는 것과 같은 메시지)에 맞춰 iframe 높이를 바꾼다.
 // 알림이 오기 전이나 오지 않을 때는 카드 너비로 어림한 높이를 쓴다(estimateEmbedHeight)
-// Vue: 원본 HomeReels.jsx 안에 있던 컴포넌트를 따로 뺐다(class는 HomeReels.css)
+// 숏폼 재생기(class는 HomeReels.css)
 defineProps({ reel: { type: Object, required: true } });
 
 const box = useTemplateRef('box');

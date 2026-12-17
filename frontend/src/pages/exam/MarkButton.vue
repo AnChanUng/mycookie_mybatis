@@ -1,5 +1,5 @@
 <script setup>
-// 원본의 onClick prop 은 click 이벤트로 바꿨다(@click)
+// 누르면 click 이벤트(@click)
 defineProps({
   on: { type: Boolean, default: false },
 });

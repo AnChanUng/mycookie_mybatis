@@ -3,7 +3,7 @@ import { computed } from 'vue';
 import { RouterLink } from 'vue-router';
 
 // 줄 오른쪽의 버튼 하나: 누를 수 없는 표시(look: 'off'), 바깥 주소(href, 새 탭), 사이트 안 주소(to)
-// Vue: 원본 HubList.jsx 안에 있던 컴포넌트를 따로 뺐다(class는 styles/hub-list.css)
+// 메뉴 목록 줄의 오른쪽 동작 버튼(class는 styles/hub-list.css)
 const props = defineProps({ a: { type: Object, required: true } });
 const cls = computed(() => `eh-btn${props.a.look ? ` ${props.a.look}` : ''}`);
 </script>

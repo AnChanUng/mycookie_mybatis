@@ -5,7 +5,7 @@ import { frameOf, initialOf } from '../profileLook';
 import '../styles/profile-frames.css';
 
 // 대표 아이콘(고른 이모지 또는 닉네임 첫 글자)과 테두리. 카드, 내 계정 왼쪽 영역이 같이 쓴다.
-// 원본은 ProfileCard.jsx 가 이름으로 내보내던 ProfileAvatar 다. components/ProfileAvatar.vue(다른 컴포넌트)와 이름이 겹쳐 파일 이름만 바꿨다
+// 프로필 카드의 대표 아이콘. components/ProfileAvatar.vue(다른 컴포넌트)와 이름이 겹치지 않게 파일 이름을 나눴다
 const props = defineProps({
   user: { type: Object, default: null },
   profile: { type: Object, default: null },

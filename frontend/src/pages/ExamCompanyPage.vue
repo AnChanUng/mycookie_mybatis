@@ -18,7 +18,7 @@ const ready = computed(() => !!company.value?.ready);
 usePageMeta(() => (ready.value
   ? { title: `${company.value.name} 필기 문제집`, description: companyDescription(company.value), path: companyPath(company.value) }
   : {}));
-// 없는 문제집이거나 아직 준비되지 않았으면 목록으로 돌려보낸다(원본의 <Navigate to="/exam" replace />)
+// 없는 문제집이거나 아직 준비되지 않았으면 목록으로 돌려보낸다
 watch(ready, (ok) => { if (!ok) router.replace('/exam'); }, { immediate: true });
 
 const back = computed(() => {

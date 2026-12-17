@@ -2,7 +2,7 @@
 import { computed } from 'vue';
 
 // 프레임 표: 참조할 때마다 한 열씩 생기고, 부재가 난 열은 붉게 표시된다
-// (원본 Simulator.jsx 안의 Frames)
+// 페이지 교체 프레임 그림
 const props = defineProps({
   sim: { type: Object, required: true },
   step: { type: Number, required: true },

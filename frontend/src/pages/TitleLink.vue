@@ -1,6 +1,6 @@
 <script setup>
 // 원문 링크. 누르면(가운데 버튼 포함) 읽은 글로 표시한다.
-// 원본의 className prop 은 Vue 에서 class 속성이 <a> 에 그대로 붙으므로 따로 받지 않는다. onOpen 은 open 이벤트
+// class 속성은 <a> 에 그대로 붙는다. 열면 open 이벤트
 defineProps({ item: { type: Object, required: true } });
 const emit = defineEmits(['open']);
 </script>

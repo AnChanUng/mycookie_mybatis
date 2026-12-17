@@ -76,7 +76,7 @@ const report = (nextPicks, finished) => {
   flushReport();
 };
 
-// 상대의 진행 상황을 몇 초마다 다시 받아 온다 (원본의 [status, code] effect. 방이 준비된 뒤 한 번 시작한다)
+// 상대의 진행 상황을 몇 초마다 다시 받아 온다 (방이 준비된 뒤 한 번 시작한다)
 const startPolling = () => {
   let fetching = false;
   pollTimer = setInterval(() => {

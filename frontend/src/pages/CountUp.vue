@@ -2,7 +2,7 @@
 import { onMounted, onUnmounted, ref, useTemplateRef } from 'vue';
 
 // 화면에 들어오면 0부터 목표 숫자까지 올라간다
-// Vue: 원본 Landing.jsx 안에 있던 컴포넌트를 따로 뺐다
+// 숫자가 올라가며 나타나는 표시
 const props = defineProps({ to: { type: Number, required: true } });
 
 const reduceMotion = () => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;

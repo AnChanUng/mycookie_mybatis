@@ -7,7 +7,7 @@ import QuestionExplanation from './QuestionExplanation.vue';
 import QuizDialog from './QuizDialog.vue';
 
 // 오늘의 개념 한 가지와 확인 문제 5개. 날짜나 계정이 바뀌면 TodayCs가 :key로 새로 만든다(day, identity는 만들 때 한 번만 읽는다)
-// Vue: 원본 TodayCs.jsx 안에 있던 컴포넌트를 따로 뺐다(class는 TodayCs.css)
+// 오늘의 CS 개념 카드(class는 TodayCs.css)
 const props = defineProps({
   day: { type: Number, required: true },
   identity: { type: String, required: true },

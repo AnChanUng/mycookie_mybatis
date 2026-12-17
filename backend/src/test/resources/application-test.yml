@@ -1,11 +1,11 @@
 spring:
   datasource:
-    # PostgreSQL mode omits the BLOB type Hibernate uses for Donation.data in H2.
+    # PostgreSQL 모드의 H2에는 BLOB 형이 없어 bytea로 만들어 둔다
     url: jdbc:h2:mem:cs_study;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;INIT=CREATE DOMAIN IF NOT EXISTS BLOB AS BYTEA
     username: sa
     password:
     driver-class-name: org.h2.Driver
-  # 컨텍스트가 뜰 때마다 DB를 비운 뒤 표를 만든다(JPA 때의 ddl-auto: create-drop 과 같은 동작)
+  # 컨텍스트가 뜰 때마다 DB를 비운 뒤 표를 새로 만든다
   sql:
     init:
       schema-locations: classpath:db/reset-test.sql,classpath:db/schema.sql

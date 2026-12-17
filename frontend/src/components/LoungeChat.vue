@@ -44,10 +44,10 @@ const props = defineProps({
   directUnread: { type: Number, default: 0 },
   directTarget: { type: Object, default: null },
 });
-// React의 onClose, onOnline, onUnread
+// 닫기, 접속자 수, 안 읽은 글 수를 부모에 알린다
 const emit = defineEmits(['close', 'online', 'unread']);
 
-// 로그인, 로그아웃, 닉네임 변경을 따라간다(React의 useSyncExternalStore 자리)
+// 로그인, 로그아웃, 닉네임 변경을 따라간다
 const identity = ref(accountSnapshot());
 const offAccount = onAccountChange(() => { identity.value = accountSnapshot(); });
 onUnmounted(offAccount);
@@ -65,7 +65,7 @@ let rerolls = 0;
 const naming = ref(false);
 const draftName = ref('');
 const participants = shallowRef([]);
-// 내 접속자 번호(React 때의 self)
+// 내 접속자 번호
 const selfId = ref('');
 const challenging = ref(false);
 const room = ref(null);
@@ -257,7 +257,7 @@ function addEmoji(e) {
   inputRef.value?.focus();
 }
 
-// 닉네임 칸이 그려진 뒤에 초점을 옮긴다(React의 autoFocus)
+// 닉네임 칸이 그려진 뒤에 초점을 옮긴다
 async function openNaming() {
   draftName.value = displayName.value;
   naming.value = true;

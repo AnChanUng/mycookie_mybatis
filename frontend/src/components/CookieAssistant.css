@@ -61,7 +61,7 @@
 .cookie-answer { max-width: 100%; background: var(--ds-surface-2); border-top-left-radius: 6px; line-height: 1.7; }
 .cookie-answer > :first-child { margin-top: 0; }
 .cookie-answer > :last-child { margin-bottom: 0; }
-/* Vue: 답변 본문은 v-html 때문에 .cookie-answer-body 한 겹 안에 그린다. 첫 줄, 끝 줄 여백을 전과 같게 맞춘다 */
+/* 답변 본문은 v-html 때문에 .cookie-answer-body 한 겹 안에 그린다. 첫 줄, 끝 줄 여백을 맞춘다 */
 .cookie-answer-body > :first-child { margin-top: 0; }
 .cookie-answer-body:last-child > :last-child { margin-bottom: 0; }
 .cookie-answer :is(p, ul, ol, pre, blockquote) { margin: .45em 0; }

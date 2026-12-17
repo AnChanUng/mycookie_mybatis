@@ -9,7 +9,7 @@ const COLORS = {
   RUBY: ['#ffb0bf', '#ce355e', '#962246'],
 };
 // 등급 색 쿠키 그림 하나. 등급 배지, 순위 메달, 승급 알림이 같이 쓴다
-// (원본은 TierBadge.jsx 안의 CookieIcon. TierBadge.vue 에서도 같은 이름으로 다시 내보낸다)
+// (TierBadge.vue 에서도 같은 이름으로 다시 내보낸다)
 const props = defineProps({ tier: { type: String, default: '' } });
 const colors = computed(() => COLORS[props.tier] || COLORS.BRONZE);
 </script>

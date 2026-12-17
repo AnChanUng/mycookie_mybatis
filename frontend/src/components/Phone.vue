@@ -3,7 +3,7 @@ import { computed, onMounted, onUnmounted, ref } from 'vue';
 
 // 휴대폰 잠금화면. 알림은 하나씩 아래에서 올라온다(화면이 보일 때마다 다시)
 // 시계는 지금 시각(이 기기 기준)을 보여 주고, 분이 바뀌면 따라 바뀐다
-// Vue: 원본 HeroShowcase.jsx 안에 있던 컴포넌트를 따로 뺐다(class는 HeroShowcase.css)
+// 소개 화면의 휴대폰 틀(class는 HeroShowcase.css)
 defineProps({ notes: { type: Array, default: () => [] } });
 
 const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];

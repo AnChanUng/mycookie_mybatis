@@ -8,7 +8,7 @@ import '../styles/hub.css';
 
 // 화면 제목: (안쪽 화면이면) 뒤로 가기, 작은 라벨, 큰 제목, 설명, 요약 숫자.
 // 최상위 메뉴 화면은 머리말 메뉴가 있으니 "홈으로"를 두지 않는다. art를 주면 첫 화면 분야 카드와 같은 그림을 오른쪽에 둔다
-// Vue: 원본 Hub.jsx의 HubHeader. 쓰는 곳이 없던 HubFeature, HubSection, HubCard는 옮기지 않았다
+// 메뉴 첫 화면 머리
 defineProps({
   back: { type: Object, default: null },
   eyebrow: { type: String, default: '' },

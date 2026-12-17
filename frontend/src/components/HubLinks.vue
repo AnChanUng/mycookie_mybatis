@@ -3,7 +3,7 @@ import { RouterLink } from 'vue-router';
 import '../styles/hub-list.css';
 
 // 과목 연습처럼 다른 화면으로 가는 링크 묶음
-// Vue: 원본 HubList.jsx의 HubLinks
+// 메뉴 목록의 링크 묶음
 defineProps({
   title: { type: String, default: '' },
   note: { type: String, default: '' },

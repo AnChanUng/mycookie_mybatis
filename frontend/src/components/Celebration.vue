@@ -10,7 +10,7 @@ const CONFETTI = Array.from({ length: 96 }, (_, i) => ({
 }));
 
 defineProps({ notice: { type: Object, required: true } });
-// 원본의 dismiss 콜백 prop
+// 닫을 때는 dismiss 이벤트
 const emit = defineEmits(['dismiss']);
 const dismiss = () => emit('dismiss');
 

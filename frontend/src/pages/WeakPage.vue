@@ -94,7 +94,7 @@ const fmtDay = (ts) => {
   return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
 };
 
-// 화면을 열 때 한 번만 모은다(원본의 useMemo(…, []))
+// 화면을 열 때 한 번만 모은다
 const s = collect();
 const daily = dailyWrongRows();
 const worst = s.areas[0];

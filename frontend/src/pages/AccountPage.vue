@@ -7,7 +7,7 @@ import './AccountPage.css';
 
 const snapshot = () => (account() ? `${account().token}:${account().nickname}` : '');
 
-// 로그인, 로그아웃, 닉네임 변경, 다른 탭의 계정 변경을 따라간다(useSyncExternalStore 자리)
+// 로그인, 로그아웃, 닉네임 변경, 다른 탭의 계정 변경을 따라간다
 const snap = ref(snapshot());
 onUnmounted(onAccountChange(() => { snap.value = snapshot(); }));
 const route = useRoute();

@@ -88,7 +88,7 @@ onMounted(() => {
 });
 onUnmounted(() => { stopUsageClicks?.(); request.abort(); });
 
-// 원본의 <Outlet context={{ cookieAssistant }}> 자리. 화면(AskCookieAboutQuestion)이 inject('cookieAssistant') 로 받는다
+// 쿠키 도우미를 안쪽 화면(AskCookieAboutQuestion)에 내려 준다. 화면은 inject('cookieAssistant') 로 받는다
 const cookieAssistant = computed(() => (chatbot.value?.enabled ? {
   banks: chatbot.value.studyBanks,
   openQuestion: (question, opener) => assistant.value?.openQuestion(question, opener),

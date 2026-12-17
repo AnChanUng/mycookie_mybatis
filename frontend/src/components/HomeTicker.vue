@@ -7,7 +7,7 @@ import { usePosts } from './homeReadsPosts';
 import './HomeReads.css';
 
 /** 히어로 아래 흐르는 소식 띠: 새 기술블로그 글과 최근 패치노트. 마우스를 올리면 멈춘다 */
-// Vue: 원본 HomeReads.jsx가 함께 export 하던 컴포넌트를 따로 뺐다.
+// 홈의 소식 띠
 // 띠가 끊기지 않게 같은 줄을 두 번 그린다(둘째 줄은 읽기 도구와 Tab 이동에서 뺀다)
 const dotDate = iso => { const d = new Date(iso); return Number.isNaN(d.getTime()) ? '' : `${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`; };
 

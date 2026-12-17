@@ -16,7 +16,7 @@ const LINKS = [
 ];
 
 // 헤더 오른쪽 내 계정. 누르면 내 등급, 학습 현황, 바로가기, 로그아웃이 담긴 메뉴가 열린다
-// 계정이나 닉네임이 바뀌면 다시 읽는다(원본의 useSyncExternalStore 자리)
+// 계정이나 닉네임이 바뀌면 다시 읽는다
 const read = () => ({ token: account()?.token || '', nickname: account()?.nickname || '', saved: savedNickname() });
 const me = shallowRef(read());
 const refresh = () => { me.value = read(); };

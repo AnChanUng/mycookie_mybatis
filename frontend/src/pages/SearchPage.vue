@@ -78,7 +78,7 @@ const total = computed(() => (fromServer.value ? Math.max(server.value.total, it
 const counts = computed(() => (fromServer.value || (server.value.query === query.value && server.value.counts) ? server.value.counts : null));
 const unit = computed(() => (kind.value === 'question' || (!fromServer.value && kind.value === 'all') ? '문제' : '건'));
 const tabCount = key => (key === 'all' ? KINDS.reduce((sum, x) => sum + (counts.value[x.key] ?? 0), 0) : counts.value[key] ?? 0);
-// React의 autoFocus 자리
+// 화면이 붙으면 검색 칸에 초점을 준다
 const vFocus = { mounted: el => el.focus() };
 </script>
 
@@ -119,7 +119,7 @@ const vFocus = { mounted: el => el.focus() };
       </p>
       <div class="exam-review sr-list">
         <template v-for="{ item, local } in items.slice(0, LIMIT)" :key="local ? local.key : `${item.kind}:${item.bank}:${item.id}`">
-          <!-- 원본의 extra(JSX) prop은 #extra 슬롯으로 넘긴다 -->
+          <!-- 덧붙일 내용은 #extra 슬롯으로 넘긴다 -->
           <ReviewCard v-if="local" :q="local.q" :sections="local.bank.sections">
             <template #extra><span v-if="item.match === 'meaning'" class="sr-meaning">뜻이 비슷함</span><RouterLink :to="local.to" class="exam-chip exam-search-bank">{{ local.bank.name }} →</RouterLink></template>
           </ReviewCard>

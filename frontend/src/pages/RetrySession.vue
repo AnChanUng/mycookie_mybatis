@@ -10,7 +10,7 @@ const props = defineProps({
   records: { type: Object, required: true },
 });
 
-// 처음 받은 기록으로 한 번만 만든다(원본의 useState 초기값)
+// 처음 받은 기록으로 한 번만 만든다
 const retry = buildAccountRetry(props.records);
 // useExamProgress 가 돌려주는 것과 같은 모양({ data: shallowRef, save })으로 풀이 화면에 넘긴다
 const data = shallowRef(retry.data);

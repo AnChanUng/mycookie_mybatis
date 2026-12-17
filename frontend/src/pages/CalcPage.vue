@@ -25,7 +25,7 @@ const optClass = (i) => {
   return cls;
 };
 
-// 키보드: 숫자로 고르고 Enter나 → 로 다음 문제 (Vue 에서는 늘 최신 값을 읽으므로 원본의 keyRef 가 필요 없다)
+// 키보드: 숫자로 고르고 Enter나 → 로 다음 문제
 const onKey = (e) => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (/^[1-4]$/.test(e.key)) { e.preventDefault(); choose(Number(e.key) - 1); }

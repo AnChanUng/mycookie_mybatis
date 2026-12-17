@@ -2,7 +2,7 @@
 import { onBeforeUnmount, onMounted, useTemplateRef } from 'vue';
 
 // 확인 문제 창. 열리면 뒤 화면이 스크롤되지 않게 막고, 닫히면 열었던 버튼으로 초점을 돌려준다
-// Vue: 원본 TodayCs.jsx 안에 있던 컴포넌트를 따로 뺐다. children은 기본 슬롯, onClose는 close 이벤트,
+// 내용은 기본 슬롯, 닫을 때는 close 이벤트,
 // trigger는 창을 연 버튼 요소(부모의 템플릿 ref가 풀려서 넘어온다)
 const props = defineProps({
   id: { type: String, required: true },

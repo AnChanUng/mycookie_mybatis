@@ -1874,7 +1874,7 @@ a.exam-search-bank:hover { color: var(--accent-blue); }
 .sim-disk .head { fill: var(--accent-blue); }
 .sim-disk text { font-size: 11px; fill: var(--text-secondary); font-variant-numeric: tabular-nums; }
 
-/* 코드 색 입히기 (components/Code.jsx). 색은 화면 모드마다 index.css의 --code-* 변수가 정한다 */
+/* 코드 색 입히기 (components/CodeTokens.vue). 색은 화면 모드마다 index.css의 --code-* 변수가 정한다 */
 .tk-kw { color: var(--code-kw); font-weight: 600; }
 .tk-str { color: var(--code-str); }
 .tk-num { color: var(--code-num); }

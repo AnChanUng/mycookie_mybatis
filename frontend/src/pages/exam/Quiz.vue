@@ -10,8 +10,8 @@ import QuestionSim from './QuestionSim.vue';
 import Rich from './Rich.vue';
 import { CIRC, isRight, normAns } from './examUtil';
 
-// 문제를 한 개씩 푸는 화면. 원본 ExamCompanyPage.jsx 의 Quiz.
-// 원본의 콜백 prop 은 이벤트로 바꿨다: onPractice → @practice, onFinish → @finish, onSave → @save, onMark → @mark.
+// 문제를 한 개씩 푸는 화면.
+// 알리는 이벤트: @practice, @finish, @save, @mark.
 // header(title) 함수 prop 은 #header 슬롯(슬롯 값 title)으로 받는다
 const props = defineProps({
   studyBank: { type: String, default: undefined },

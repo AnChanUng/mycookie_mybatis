@@ -2,7 +2,7 @@
 import { computed } from 'vue';
 
 // 간트 차트: 실행 조각이 시간 순서대로 하나씩 채워지고, 끝난 프로세스의 대기 시간이 아래에 적힌다
-// (원본 Simulator.jsx 안의 Gantt)
+// CPU 스케줄링 간트 차트
 const COLORS = ['#6366F1', '#10B981', '#F59E0B', '#EF4444', '#06B6D4', '#8B5CF6'];
 
 const props = defineProps({

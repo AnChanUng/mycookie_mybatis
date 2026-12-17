@@ -1,5 +1,5 @@
 // 문제 풀이 화면(ExamCompanyPage 와 그 하위 컴포넌트)이 함께 쓰는 값과 도우미.
-// 원본은 ExamCompanyPage.jsx 한 파일 안에 있었고, Vue로 옮기며 컴포넌트를 파일로 나누면서 따로 뺐다
+// 문제집 풀이 화면들이 함께 쓰는 도우미
 import { CPP_GROUPS } from '../../data/examQuestions';
 
 export const CIRC = ['①', '②', '③', '④', '⑤'];

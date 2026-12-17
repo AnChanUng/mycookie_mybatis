@@ -21,7 +21,7 @@ import './Main.css';
 // 분야별로 골라 풀기 → 이번 주 읽을거리 순서로 읽힌다. 학습 메일 구독은 상단 오른쪽 [구독] 버튼이 맡고,
 // 예전의 "더 많은 연습" 바로가기는 전공필기 화면(/exam)으로 옮겼다.
 // 학습 기록 요약은 무거운 문제은행 데이터를 쓰므로 화면이 뜬 뒤에 불러온다(첫 화면을 가볍게)
-// Vue: 같은 파일에 있던 QuickStart, QuoteLine, Section은 같은 폴더의 .vue로 나눴다
+// QuickStart, QuoteLine, Section은 같은 폴더의 .vue에 있다
 
 // 분야 카드. tone은 카드 바탕과 그림의 대표 색, art는 HomeFieldArt의 장면 이름
 const FIELDS = [

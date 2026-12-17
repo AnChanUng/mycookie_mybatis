@@ -2,7 +2,7 @@ import MarkdownIt from 'markdown-it';
 import createDOMPurify from 'dompurify';
 
 // 마크다운 글을 안전한 HTML 문자열로 바꾼다(components/Markdown.vue가 쓴다).
-// React 때의 react-markdown + remark-gfm + rehype-raw + rehype-sanitize 조합과 같은 결과를 내도록 맞췄다:
+// 표, 취소선 같은 GFM 문법과 일부 HTML을 허용하고, 위험한 태그와 속성은 걸러 낸다:
 // - 줄바꿈 하나는 <br>로 바꾸지 않는다(문단 사이는 빈 줄)
 // - gfm: 표, 취소선(~~글~~), http(s):// 로 시작하는 주소 자동 링크
 // - 글 안의 HTML 태그는 그대로 살리되, 허용 목록(깃허브 수준)에 없는 태그와 속성(style, class, on* 등)은 지운다
@@ -12,7 +12,7 @@ function build({ gfm, skipHtml }) {
   const md = new MarkdownIt({ html: true, breaks: false, linkify: gfm, typographer: false });
   if (gfm) md.linkify.set({ fuzzyLink: false, fuzzyEmail: false, fuzzyIP: false });
   else md.disable(['table', 'strikethrough']);
-  // skipHtml: 글 안의 HTML 태그를 글자로 보여 주지 않고 버린다(react-markdown의 skipHtml)
+  // skipHtml: 글 안의 HTML 태그를 글자로 보여 주지 않고 버린다
   if (skipHtml) {
     md.renderer.rules.html_block = () => '';
     md.renderer.rules.html_inline = () => '';

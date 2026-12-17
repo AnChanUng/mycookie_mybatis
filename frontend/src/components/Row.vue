@@ -3,7 +3,7 @@ import { RouterLink } from 'vue-router';
 import Act from './Act.vue';
 
 // 목록의 한 줄: 이름과 설명, 오른쪽에 바로 시작 버튼들
-// Vue: 원본 HubList.jsx 안에 있던 컴포넌트를 따로 뺐다(class는 styles/hub-list.css)
+// 메뉴 목록의 한 줄(class는 styles/hub-list.css)
 defineProps({ r: { type: Object, required: true } });
 </script>
 

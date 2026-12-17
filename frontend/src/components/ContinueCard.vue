@@ -29,7 +29,7 @@ function lastBank() {
 
 // 첫 화면에서 하던 공부로 바로 돌아간다. 풀다 만 문제가 있으면 그 문제로,
 // 없으면 마지막으로 연 문제집으로 이어 준다. 둘 다 없으면 아무것도 그리지 않는다
-// 만들 때 한 번만 읽는다(원본의 useState 초기값과 같다)
+// 만들 때 한 번만 읽는다
 function pick() {
   const quiz = latestUnfinished();
   if (quiz) {

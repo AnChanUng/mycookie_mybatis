@@ -7,7 +7,7 @@ import DailyConcept from './DailyConcept.vue';
 import './TodayCs.css';
 
 // 오늘의 CS. 날짜(한국 시간)나 계정이 바뀌면 안쪽(DailyConcept)을 :key로 새로 만든다
-// Vue: 같은 파일에 있던 DailyConcept, QuizDialog는 같은 폴더의 .vue로 나눴다
+// 개념 카드와 퀴즈 창은 DailyConcept.vue, QuizDialog.vue에 있다
 const identitySnapshot = () => (account() ? `account:${account().id || account().token}` : `visitor:${visitorId()}`);
 const day = ref(koreanDay());
 const identity = ref(identitySnapshot());

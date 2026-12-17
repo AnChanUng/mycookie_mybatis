@@ -9,7 +9,7 @@ import './CookieAssistant.css';
 const props = defineProps({ token: { type: String, default: '' } });
 
 const route = useRoute();
-// 문제를 연결한 화면을 떠나면 연결을 보여 주지 않는다. React의 location.key 자리에 주소(fullPath)를 쓴다
+// 문제를 연결한 화면을 떠나면 연결을 보여 주지 않는다. 화면이 바뀐 것은 주소(fullPath)로 안다
 const pageKey = computed(() => route.fullPath);
 const selection = shallowRef(null);
 const study = computed(() => (selection.value?.pageKey === pageKey.value ? selection.value.question : null));
@@ -23,7 +23,7 @@ const toggle = useTemplateRef('toggle');
 const turnsBox = useTemplateRef('turnsBox');
 let opener = null;
 
-// 부모(Layout)가 ref로 부른다(React의 useImperativeHandle)
+// 부모(Layout)가 ref로 부른다
 defineExpose({
   openQuestion(question, trigger) {
     opener = trigger;

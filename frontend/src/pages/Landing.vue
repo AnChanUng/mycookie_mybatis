@@ -10,7 +10,7 @@ import './Landing.css';
 // 서비스 소개. 첫 화면은 계속 움직이는 영상처럼 기능 화면이 흐르고,
 // 아래로 내리면 구역마다 한 문장과 큰 화면이 하나씩 떠오른다.
 // 움직임 줄이기 설정이면 처음부터 멈춘 화면을 보여 준다.
-// Vue: 같은 파일에 있던 CountUp, HeroReel, Screen은 같은 폴더의 .vue로 나눴다
+// CountUp, HeroReel, Screen은 같은 폴더의 .vue에 있다
 
 const reduceMotion = () => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
@@ -39,7 +39,7 @@ const signedIn = !!account()?.token;
 const start = signedIn ? '/account#records' : '/';
 
 // 화면에 들어온 요소에 is-visible을 붙이고, 구역마다 스크롤 진행도(--p, 0~1)를 적어 화면이 커지며 다가오게 한다
-// Vue: 원본의 useScenes 훅. 화면이 붙은 뒤(onMounted) 걸고 떠날 때(onUnmounted) 푼다
+// 장면 전환. 화면이 붙은 뒤(onMounted) 걸고 떠날 때(onUnmounted) 푼다
 let stopScenes = null;
 onMounted(() => {
   const el = rootEl.value;

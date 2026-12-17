@@ -4,7 +4,7 @@ import '../styles/hub-list.css';
 
 // 메뉴 첫 화면(전공필기, 웹 개발, AI, 인적성)이 함께 쓰는 목록.
 // 줄마다 버튼 한 번으로 시험이 바로 열리게 하고, 영역 고르기와 오답은 문제집 화면으로 넘기는 작은 링크로 둔다
-// Vue: 원본 HubList.jsx의 HubHead. 나머지는 HubSection.vue, HubLinks.vue, HubNote.vue(안쪽 줄은 Row.vue, Act.vue)
+// 메뉴 목록 머리. 나머지는 HubSection.vue, HubLinks.vue, HubNote.vue(안쪽 줄은 Row.vue, Act.vue)
 defineProps({
   title: { type: String, default: '' },
   lede: { type: String, default: '' },

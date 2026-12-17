@@ -3,7 +3,7 @@ import { computed, ref } from 'vue';
 
 // 회사 이름과 색으로 만든 타일을 먼저 깔고, 대표 이미지가 다 불러와지면 그 위에 서서히 띄운다.
 // 이미지 서버가 응답하지 않거나 늦어도 빈 회색 칸 대신 타일이 보인다. 불러오기에 실패하면 이미지를 뺀다
-// Vue: 원본 HomeReads.jsx 안에 있던 컴포넌트를 따로 뺐다(class는 HomeReads.css)
+// 글 썸네일(class는 HomeReads.css)
 const props = defineProps({
   post: { type: Object, required: true },
   big: { type: Boolean, default: false },

@@ -5,7 +5,7 @@ spring:
     password: ${SPRING_DATASOURCE_PASSWORD:}
     driver-class-name: org.postgresql.Driver
 
-  # 표는 db/schema.sql로 만든다(이미 있으면 건너뛴다). JPA처럼 실행 중에 표를 고쳐 주지 않으니 열을 바꾸면 이 파일도 고친다
+  # 표는 db/schema.sql로 만든다(이미 있으면 건너뛴다). 열을 바꾸면 이 파일도 함께 고친다
   sql:
     init:
       mode: always

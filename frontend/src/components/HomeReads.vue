@@ -11,7 +11,7 @@ import './HomeReads.css';
 // 기업 기술블로그(/tech-blogs)가 매일 모으는 새 글을 쓴다. 뉴스룸 글은 빼고 개발 글만 고른다.
 // 이번 주 읽을거리는 매주 LLM이 지난 일주일 글에서 골라 둔 추천(GET /news/picks)을 한 줄 이유와 함께 먼저 쓰고, 추천이 없으면 최신 글을 쓴다.
 // 글을 열면 "읽은 글", 책갈피를 누르면 "나중에 읽기"에 담겨 기술블로그 화면과 같은 기록을 쓴다
-// Vue: 소식 띠는 HomeTicker.vue, 썸네일은 Thumb.vue, 글 불러오기는 homeReadsPosts.js로 나눴다
+// 소식 띠는 HomeTicker.vue, 썸네일은 Thumb.vue, 글 불러오기는 homeReadsPosts.js에 있다
 const shortDate = iso => { const d = new Date(iso); return Number.isNaN(d.getTime()) ? '' : `${d.getMonth() + 1}월 ${d.getDate()}일`; };
 
 /** "이번 주 읽을거리": 가장 새 글 하나를 크게, 다음 네 글은 목록으로 */

@@ -11,7 +11,7 @@ const sources = computed(() => (props.turn.grounded ? props.turn.sources ?? [] :
 const selected = computed(() => sources.value.find(source => source.n === expanded.value));
 
 // Only a verified, line-final citation is presentation markup. Code and links are literal.
-// React 때는 rehype 플러그인이 하던 일이다. 여기서는 정리된 HTML을 DOM으로 읽어 같은 규칙으로 고친다
+// 정리된 HTML을 DOM으로 읽어 링크와 코드 블록을 같은 규칙으로 고친다
 function citationMarkers(root, list) {
   const doc = root.ownerDocument;
   const numbers = new Set(list.map(source => source.n));

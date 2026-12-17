@@ -16,7 +16,7 @@ import StatTile from './exam/StatTile.vue';
 import WrongBook from './exam/WrongBook.vue';
 import { fmtDate, isRight, modeLabel, shuffle } from './exam/examUtil';
 
-// 문제집 한 권의 풀이 화면(첫 화면, 풀이, 채점 결과, 틀린문제, 북마크). 원본 ExamCompanyPage.jsx 의 CompanyExamWithProgress.
+// 문제집 한 권의 풀이 화면(첫 화면, 풀이, 채점 결과, 틀린문제, 북마크).
 // progress 는 useExamProgress 가 돌려주는 { data, save }. data 는 ref 여도, 이미 풀린 값이어도 된다.
 // 문제 객체는 그림 해설을 찾을 때 객체 자체로 구분하므로(questionSim 의 tagBank) 반응형으로 감싸지 않는다(shallowRef 만 쓴다)
 const props = defineProps({
@@ -111,7 +111,7 @@ const setView = (next) => { view.value = next; };
 
 onMounted(() => {
   // 표의 바로가기 주소(set, start, secs, wrong, order)는 한 번 쓰고 지운다. 새로고침 때 같은 시험이 다시 열리지 않게
-  // (원본은 history.replaceState 로 지웠다. 라우터가 모르는 주소 변경은 다음 이동 때 되돌려지므로 router.replace 로 지운다)
+  // (라우터가 모르는 주소 변경은 다음 이동 때 되돌려지므로 router.replace 로 지운다)
   const once = ['set', 'start', 'secs', 'wrong', 'order'].filter(k => k in route.query);
   if (once.length && route.path === pagePath) {
     const query = { ...route.query };

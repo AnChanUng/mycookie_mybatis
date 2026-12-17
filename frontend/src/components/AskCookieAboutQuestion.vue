@@ -6,7 +6,7 @@ const props = defineProps({
   question: { type: Object, required: true },
 });
 
-// 원본의 useOutletContext() 자리. Layout 이 provide('cookieAssistant', computed) 로 내려 준다(없으면 null)
+// Layout 이 provide('cookieAssistant', computed) 로 내려 준다(없으면 null)
 const provided = inject('cookieAssistant', null);
 const assistant = computed(() => provided?.value || null);
 

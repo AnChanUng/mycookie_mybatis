@@ -136,7 +136,7 @@ const rows = computed(() => {
   return me.value && !visible.some(r => r.me) ? [...visible, { ...me.value, me: true }] : visible;
 });
 const statusText = computed(() => (settledTick.value !== tick.value ? '저장된 순위, 업데이트 중…' : failed.value ? '업데이트하지 못했어요, 마지막 순위 표시 중' : '최신 조회 결과'));
-// React의 autoFocus 자리
+// 화면이 붙으면 첫 칸에 초점을 준다
 const vFocus = { mounted: el => el.focus() };
 </script>
 

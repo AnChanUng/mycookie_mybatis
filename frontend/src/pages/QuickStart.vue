@@ -5,7 +5,7 @@ import LineIcon from '../components/LineIcon.vue';
 
 // 히어로 왼쪽 "바로 시작": 인사는 한 줄로 줄이고, 지금 누를 일 하나를 크게 보여 준다.
 // 풀던 문제가 있으면 이어 풀기, 없으면 틀린 문제 다시 풀기, 둘 다 없으면 분야 고르기로 내려간다
-// Vue: 원본 Main.jsx 안에 있던 컴포넌트를 따로 뺐다
+// 첫 화면의 바로 시작 칸
 const props = defineProps({
   user: { type: Object, default: null },
   dateLabel: { type: String, default: '' },

@@ -65,7 +65,7 @@ const readUrls = computed(() => new Set(shelf.read.map(a => a.url)));
 const onOpen = item => { shelf.read = addToShelf('read', item); };
 const onToggleSave = item => { shelf.saved = toggleShelf('saved', item); };
 const clearRead = () => { if (window.confirm('읽은 글 표시를 모두 지울까요?')) shelf.read = clearShelf('read'); };
-// 원본은 onOpen · onToggleSave 도 같이 넘겼다. Vue 에서는 이벤트(@open, @toggle-save)로 받는다
+// 글 열기와 저장 바꾸기는 이벤트(@open, @toggle-save)로 받는다
 const rowProps = item => ({ saved: savedUrls.value.has(item.url), read: readUrls.value.has(item.url) });
 
 // key는 지금 담긴 목록이 어느 회사 · 검색어의 것인지 나타낸다. 바뀌면 key가 달라져 "불러오는 중"이 된다
