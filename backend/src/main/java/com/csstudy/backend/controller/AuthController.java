@@ -2,6 +2,8 @@ package com.csstudy.backend.controller;
 
 import com.csstudy.backend.dto.UserResponse;
 import com.csstudy.backend.entity.User;
+import com.csstudy.backend.exception.CookieErrorCode;
+import com.csstudy.backend.exception.CookieException;
 import com.csstudy.backend.mapper.UserMapper;
 import com.csstudy.backend.service.AuthService;
 import com.csstudy.backend.service.CredentialService;
@@ -45,7 +47,7 @@ public class AuthController {
     @PostMapping("/register")
     public ResponseEntity<?> register(@RequestBody Map<String, String> body, HttpServletRequest request) {
         if (!passwordSignupEnabled) {
-            return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Map.of("error", "새 가입은 간편 로그인(카카오 · 구글 · 네이버 등)으로만 받아요."));
+            throw new CookieException(CookieErrorCode.PASSWORD_SIGNUP_CLOSED);
         }
         final String nickname = body.getOrDefault("nickname", "").trim();
         final String password = body.getOrDefault("password", "").trim();

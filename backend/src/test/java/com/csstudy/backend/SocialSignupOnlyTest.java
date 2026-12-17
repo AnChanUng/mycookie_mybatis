@@ -28,7 +28,7 @@ class SocialSignupOnlyTest {
     void passwordSignupIsClosedButExistingAccountsStillLogIn() throws Exception {
         mvc.perform(post("/api/v1/auth/register").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"nickname\":\"new-member\",\"password\":\"long-enough-pw\"}"))
-                .andExpect(status().isForbidden()).andExpect(jsonPath("$.error").exists());
+                .andExpect(status().isForbidden()).andExpect(jsonPath("$.code").value("PASSWORD_SIGNUP_CLOSED")).andExpect(jsonPath("$.error").exists());
 
         User existing = new User();
         existing.setNickname("existing-member");
