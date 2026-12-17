@@ -92,6 +92,8 @@ watch([html, expanded], () => {
   <div class="cookie-answer">
     <!-- eslint-disable-next-line vue/no-v-html -- renderMarkdown이 DOMPurify로 정리한 HTML을 고친 것만 넣는다 -->
     <div ref="body" class="cookie-answer-body" @click="onClick" v-html="html" />
+    <!-- 사이트 자료로 확인하지 못한 개념 설명은 그렇다고 알린다 -->
+    <small v-if="turn.status === 'ANSWERED' && !turn.grounded">사이트 자료에서 출처를 찾지 못한 일반 설명이에요.</small>
     <div v-if="sources.length > 0" class="cookie-sources">
       <small>출처</small>
       <ul>
