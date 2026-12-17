@@ -85,7 +85,8 @@
 }
 @media (max-width: 900px) {
   .mn-hero { grid-template-columns: 1fr; gap: 28px; padding: 16px 0 8px; }
-  .mn-hero::before { inset: 35% -10% -20px -10%; }
+  /* 한 줄 배치에서는 장식이 화면 폭을 넘지 않게 좌우를 칸 안에 둔다 */
+  .mn-hero::before { inset: 35% 0 -20px 0; }
   .mn-intro { padding: 0 6px; }
 }
 
