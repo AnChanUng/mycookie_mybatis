@@ -28,7 +28,16 @@ const pick = next => { if (next !== mode.value) start(next); };
 let alive = true;
 const openPanel = () => start('subscribe');
 onMounted(() => {
-  loadNewsletterEnabled().then(value => { if (alive) enabled.value = value; });
+  loadNewsletterEnabled().then(value => {
+    if (!alive) return;
+    enabled.value = value;
+    // 바로가기 모음(/links)의 "학습 메일 받기"는 /?subscribe=1로 온다. 메일이 켜져 있으면 구독 창을 열고 주소에서 표시를 지운다
+    const url = new URL(window.location.href);
+    if (!value || url.searchParams.get('subscribe') !== '1') return;
+    url.searchParams.delete('subscribe');
+    window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
+    openPanel();
+  });
   window.addEventListener(OPEN_EVENT, openPanel);
 });
 onUnmounted(() => {

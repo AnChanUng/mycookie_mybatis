@@ -24,10 +24,7 @@ const openSubscribe = () => window.dispatchEvent(new Event(OPEN_SUBSCRIBE_EVENT)
     <div class="sf-inner">
       <div class="sf-top">
         <div class="sf-brand">
-          <RouterLink to="/" class="sf-logo">
-            <img src="/brand-cookie.svg" alt="" width="24" height="24" />
-          </RouterLink>
-          <p class="sf-tagline">개발자 취업 준비, 이제 쿠키 하나로.</p>
+          <p class="sf-tagline">개발자 올인원 학습 플랫폼</p>
         </div>
         <nav class="sf-links" aria-label="사이트 안내">
           <div>
