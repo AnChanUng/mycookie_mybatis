@@ -571,3 +571,25 @@ create index if not exists idx_tier_purchases_user
 
 create index if not exists idx_usage_events_day 
    on usage_events (event_day);
+
+-- Spring 서술형 답안 이력. 계정을 지우면 함께 지운다. id는 화면이 정한 요청 번호(UUID 문자열)라 다시 보내도 한 번만 저장된다
+create table if not exists spring_written_attempts (
+    id varchar(36) not null,
+    owner_id bigint not null references users on delete cascade,
+    version bigint not null default 0,
+    question varchar(255),
+    prompt text,
+    answer varchar(2000),
+    grade_json text,
+    created timestamp(6) with time zone,
+    status varchar(255),
+    reason varchar(500),
+    review varchar(500),
+    primary key (id)
+);
+
+create index if not exists idx_spring_attempts_owner
+   on spring_written_attempts (owner_id, question, created);
+
+create index if not exists idx_spring_attempts_status
+   on spring_written_attempts (status, created);
