@@ -1,5 +1,6 @@
 <script setup>
 import { computed, onUnmounted, ref, shallowRef, useTemplateRef, watch } from 'vue';
+import { recordsVersion } from '../hooks/useExamProgress';
 import { RouterLink, useRoute } from 'vue-router';
 import { account, onAccountChange, signOut } from '../sync';
 import { onNicknameChange, savedNickname } from '../nickname';
@@ -49,7 +50,8 @@ watch(open, (now, _old, onCleanup) => {
 });
 
 // 학습 현황은 메뉴를 열 때마다 이 기기 기록에서 다시 센다(문제 데이터가 커서 처음 열 때 불러온다)
-watch([open, identity], ([now], _old, onCleanup) => {
+// 다른 기기 기록을 받아 합치면 학습 현황을 다시 센다
+watch([open, identity, recordsVersion], ([now], _old, onCleanup) => {
   if (!now) return;
   let alive = true;
   import('../learningStats')

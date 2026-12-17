@@ -61,6 +61,21 @@ class CrossDeviceProgressTest {
         assertEquals("t",result.at("/stats/3.2/theme").asText());
         assertEquals("r",result.at("/stats/3.2/last").asText());
     }
+    // 새 기기는 문제집을 하나씩 열지 않고 계정의 모든 기록을 한 번에 받는다. 다른 계정 기록은 섞이지 않고, 로그인하지 않으면 받지 못한다
+    @Test void allRecordsOfTheAccountComeInOneRequest() throws Exception {
+        String phone=token("register","all-records-owner"), other=token("register","all-records-other");
+        save(phone,"ibk","{\"stats\":{\"q1\":{\"w\":1,\"last\":\"w\",\"at\":100}},\"updatedAt\":100}");
+        save(phone,"topics","{\"stats\":{\"ibk:q1\":{\"c\":1,\"last\":\"r\",\"at\":200}},\"updatedAt\":200}");
+        save(other,"ibk","{\"stats\":{\"q9\":{\"c\":1,\"last\":\"r\",\"at\":300}},\"updatedAt\":300}");
+        String pc=token("login","all-records-owner");
+        JsonNode records=json.readTree(mvc.perform(get("/api/v1/exam/progress").header("Authorization",pc))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString()).path("records");
+        assertEquals(2,records.size());
+        assertEquals("w",json.readTree(records.path("ibk").asText()).at("/stats/q1/last").asText());
+        assertEquals("r",json.readTree(records.path("topics").asText()).at("/stats/ibk:q1/last").asText());
+        assertTrue(json.readTree(records.path("ibk").asText()).at("/stats/q9").isMissingNode());
+        mvc.perform(get("/api/v1/exam/progress")).andExpect(status().isUnauthorized());
+    }
     @Test void notesFromBothDevicesKeepUncheckedTombstones() throws Exception {
         String phone=token("register","two-device-notes"),pc=token("login","two-device-notes");
         save(phone,"cs-notes-v1","{\"completed\":{\"db\":{\"done\":true,\"at\":10}}}");

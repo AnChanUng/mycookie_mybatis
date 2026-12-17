@@ -1,5 +1,6 @@
 <script setup>
-import { computed, onMounted, onUnmounted, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
+import { recordsVersion } from '../hooks/useExamProgress';
 import { RouterLink } from 'vue-router';
 import { account } from '../sync';
 import { useAccountToken } from '../hooks/useAccountToken';
@@ -41,13 +42,14 @@ const resume = continueTarget();
 const now = new Date();
 const dateLabel = `${now.getMonth() + 1}월 ${now.getDate()}일 ${WEEKDAYS[now.getDay()]}요일`;
 
-let alive = true;
-onMounted(() => {
+// 다른 기기 기록을 받아 합쳤거나 계정이 바뀌면 다시 센다
+watch(recordsVersion, (_v, _old, onCleanup) => {
+  let alive = true;
   import('../learningStats')
     .then(m => { if (alive) learning.value = m.collectLearning(account()); })
     .catch(() => {});
-});
-onUnmounted(() => { alive = false; });
+  onCleanup(() => { alive = false; });
+}, { immediate: true });
 </script>
 
 <template>

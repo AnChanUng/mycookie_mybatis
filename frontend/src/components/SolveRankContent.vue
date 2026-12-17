@@ -4,9 +4,7 @@ import { RouterLink } from 'vue-router';
 import api from '../api';
 import { visitorId } from '../track';
 import { NICKNAME_MAX, cleanNickname, saveNickname, savedNickname } from '../nickname';
-import { BANKS } from '../data/examQuestions';
-import { syncAllProgress } from '../hooks/useExamProgress';
-import { DAILY_BANK } from '../dailyPracticeRecords';
+import { pullAllProgress } from '../hooks/useExamProgress';
 import { account } from '../sync';
 import { useAccountToken } from '../hooks/useAccountToken';
 import TierBadge from './TierBadge.vue';
@@ -33,27 +31,6 @@ function solvedCount() {
     /* storage unavailable */
   }
   return count;
-}
-
-// 로그인해 있으면 다른 기기에서 푼 기록을 모두 받아 온다. 문제은행을 하나씩 열지 않아도 푼 문제 수가 맞게 나온다.
-// 문제은행 수만큼 서버를 부르므로 한동안은 다시 하지 않는다
-const SYNC_KEYS = [...BANKS.map(b => b.key), 'topics', 'bug-hunt', DAILY_BANK];
-const SYNC_AT = 'sync:all-at';
-const SYNC_EVERY_MS = 10 * 60 * 1000;
-
-function pullOtherDevices() {
-  if (!account()) return null;
-  const key = `${SYNC_AT}:${account().id || account().nickname}`;
-  const token = account().token;
-  try {
-    if (Date.now() - Number(sessionStorage.getItem(key) || 0) < SYNC_EVERY_MS) return null;
-  } catch { /* storage unavailable */ }
-  return syncAllProgress(SYNC_KEYS).then(result => {
-    if (account()?.token === token) {
-      try { sessionStorage.setItem(key, String(Date.now())); } catch { /* storage unavailable */ }
-    }
-    return result;
-  });
 }
 
 function validRank(value) {
@@ -109,7 +86,8 @@ watch([tick, () => props.cacheKey], ([at, cacheKey], _old, onCleanup) => {
   };
   load(0);
   // 다른 기기 기록을 받아 푼 문제 수가 달라졌으면 순위를 다시 받는다
-  pullOtherDevices()?.then(() => { if (!stale && solvedCount() !== count) tick.value += 1; }).catch(() => {});
+  // (받아 오는 일은 공통 틀이 맡는다. 여기서는 그 요청이 끝나기를 기다리기만 하고 따로 부르지 않는다)
+  pullAllProgress().then(() => { if (!stale && solvedCount() !== count) tick.value += 1; }).catch(() => {});
   onCleanup(() => { stale = true; clearTimeout(timer); });
 }, { immediate: true });
 

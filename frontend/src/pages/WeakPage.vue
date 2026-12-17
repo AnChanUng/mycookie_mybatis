@@ -1,8 +1,10 @@
 <script setup>
+import { computed } from 'vue';
 import { RouterLink } from 'vue-router';
 import { allQuestions } from '../data/examQuestions';
 import { ACCOUNT_BANKS, bankPath } from '../accountRecords';
 import { dailyWrongRows } from '../dailyPracticeRecords';
+import { recordsVersion } from '../hooks/useExamProgress';
 import DailyWrongSection from './DailyWrongSection.vue';
 import PracticalLink from './PracticalLink.vue';
 import BarRow from './BarRow.vue';
@@ -12,7 +14,8 @@ import './DailyPracticePage.css';
 import './WeakPage.css';
 
 // 문제은행마다 따로 쌓이는 풀이 기록을 한자리에 모아, 어느 영역이 약한지 보여 준다.
-// 이 브라우저의 기록을 읽는다. 계정에 저장되는 문제집(ACCOUNT_BANKS: 공개 문제은행, 주제별 통합, 버그 찾기)만 돈다
+// 이 브라우저의 기록을 읽는다. 로그인해 있으면 공통 틀이 다른 기기 기록을 받아 여기에 합쳐 두고(useProgressPull), 합쳐지면 다시 센다.
+// 계정에 저장되는 문제집(ACCOUNT_BANKS: 공개 문제은행, 주제별 통합, 버그 찾기)만 돈다
 function readStats(key) {
   try {
     const raw = localStorage.getItem(`exam-progress:${key}`);
@@ -98,12 +101,12 @@ const fmtDay = (ts) => {
   return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
 };
 
-// 화면을 열 때 한 번만 모은다
-const s = collect();
-const daily = dailyWrongRows();
-const worst = s.areas[0];
-const hasExam = s.seen > 0;
-const openTotal = s.banks.reduce((n, b) => n + b.open, 0);
+// 다른 기기 기록을 받아 합쳤거나 계정이 바뀌면 다시 센다(기록은 저장소에 있어 바뀐 횟수로만 다시 읽는다)
+const s = computed(() => { void recordsVersion.value; return collect(); });
+const daily = computed(() => { void recordsVersion.value; return dailyWrongRows(); });
+const worst = computed(() => s.value.areas[0]);
+const hasExam = computed(() => s.value.seen > 0);
+const openTotal = computed(() => s.value.banks.reduce((n, b) => n + b.open, 0));
 </script>
 
 <template>

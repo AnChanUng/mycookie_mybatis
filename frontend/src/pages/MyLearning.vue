@@ -1,5 +1,6 @@
 <script setup>
 import { computed, ref, watch } from 'vue';
+import { recordsVersion } from '../hooks/useExamProgress';
 import { RouterLink } from 'vue-router';
 import TierBadge from '../components/TierBadge.vue';
 import { TIER_NAMES } from '../membership';
@@ -26,7 +27,8 @@ const ago = t => {
 };
 
 const state = ref(null);
-watch(() => props.user, (user, _old, onCleanup) => {
+// 다른 기기 기록을 받아 합치면 다시 센다
+watch([() => props.user, recordsVersion], ([user], _old, onCleanup) => {
   let alive = true;
   import('../learningStats').then(mod => { if (alive) state.value = { data: mod.collectLearning(user), notesTotal: mod.NOTES_TOTAL }; })
     .catch(() => { if (alive) state.value = { failed: true }; });

@@ -15,6 +15,7 @@ import HeaderSubscribe from './HeaderSubscribe.vue';
 import PromotionAnnouncements from './PromotionAnnouncements.vue';
 import LineIcon from './LineIcon.vue';
 import { useAccountToken } from '../hooks/useAccountToken';
+import { useProgressPull } from '../hooks/useExamProgress';
 import './SiteHeader.css';
 import './CareerMenu.css';
 
@@ -80,6 +81,8 @@ const OUT_PARTS = [
 
 // 로그인하지 않았을 때만 머리말에 로그인 버튼을 보여 준다
 const token = useAccountToken();
+// 로그인해 있으면 다른 기기에서 푼 기록을 한 번에 받아 둔다(어느 화면으로 들어와도 학습 통계가 맞게)
+useProgressPull();
 const signedIn = computed(() => Boolean(token.value));
 const assistant = useTemplateRef('assistant');
 const chatbot = ref(null);
