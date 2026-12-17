@@ -1,56 +1,70 @@
 <script setup>
-import { onMounted, onUnmounted, useTemplateRef } from 'vue';
+import { computed, onMounted, onUnmounted, ref, useTemplateRef, watch } from 'vue';
 import CookieIcon from './CookieIcon.vue';
 import { tierFromName } from '../membership';
+import { TIER_COLORS } from '../profileLook';
 
-// PromotionAnnouncements 가 띄우는 승급 축하 화면
-const CONFETTI = Array.from({ length: 96 }, (_, i) => ({
-  left: `${(i * 37) % 100}%`, delay: `${(i % 16) * -0.27}s`,
-  duration: `${3 + (i % 7) * 0.35}s`, color: ['#ffe28a', '#b9a0ff', '#7de3df', '#ff9dbb', '#ffffff'][i % 5],
-}));
+// 승급 알림: 화면을 덮지 않는 작은 카드. 풀던 문제나 채점 결과를 가리지 않게 구석에 뜨고, 초점을 빼앗지 않는다
+const SHOW_MS = 12000;
+const SPARKS = [0, 1, 2, 3, 4, 5];
 
-defineProps({ notice: { type: Object, required: true } });
-// 닫을 때는 dismiss 이벤트
+const props = defineProps({ notice: { type: Object, required: true } });
 const emit = defineEmits(['dismiss']);
-const dismiss = () => emit('dismiss');
+const tier = computed(() => tierFromName(props.notice.tierName) || 'GOLD');
 
-const close = useTemplateRef('close');
+const card = useTemplateRef('card');
+// 마우스와 초점을 따로 기억한다. 한쪽만 빠져나가도 다른 쪽이 남아 있으면 계속 멈춰 둔다
+const hovered = ref(false);
+const focused = ref(false);
+const paused = computed(() => hovered.value || focused.value);
+
 let timer = null;
-let previousFocus = null;
-let previousOverflow = '';
-const keydown = event => {
-  if (event.key === 'Escape') dismiss();
-  if (event.key === 'Tab') { event.preventDefault(); close.value?.focus(); }
+let outside = null;
+// 마우스를 올리거나 초점이 들어와 있는 동안에는 닫히지 않는다
+const schedule = () => {
+  clearTimeout(timer);
+  if (!paused.value) timer = setTimeout(() => emit('dismiss'), SHOW_MS);
 };
+watch(paused, schedule);
+
+// 카드 안에 초점이 있을 때 닫으면, 카드 밖에서 마지막으로 초점이 있던 곳으로 돌려준다
+const close = () => {
+  if (card.value?.contains(document.activeElement) && outside?.isConnected) outside.focus?.();
+  emit('dismiss');
+};
+const keydown = event => { if (event.key === 'Escape') close(); };
+const focusin = event => { if (!card.value?.contains(event.target)) outside = event.target; };
+const blur = event => { if (!event.currentTarget.contains(event.relatedTarget)) focused.value = false; };
+
 onMounted(() => {
-  timer = setTimeout(dismiss, 12000);
-  previousFocus = document.activeElement;
-  previousOverflow = document.body.style.overflow;
-  document.body.style.overflow = 'hidden';
-  close.value?.focus();
+  outside = document.activeElement;
   document.addEventListener('keydown', keydown);
+  document.addEventListener('focusin', focusin);
+  schedule();
 });
 onUnmounted(() => {
   clearTimeout(timer);
-  document.body.style.overflow = previousOverflow;
   document.removeEventListener('keydown', keydown);
-  if (previousFocus?.isConnected) previousFocus.focus?.();
+  document.removeEventListener('focusin', focusin);
 });
 </script>
 
 <template>
-  <div class="promotion-celebration" role="dialog" aria-modal="true" aria-labelledby="promotion-title" aria-describedby="promotion-description">
-    <div class="promotion-confetti" aria-hidden="true"><i v-for="(piece, i) in CONFETTI" :key="i" :style="{ left: piece.left, '--delay': piece.delay, '--duration': piece.duration, '--piece': piece.color }" /></div>
-    <div class="promotion-halo" aria-hidden="true" />
-    <section class="promotion-stage">
-      <div class="promotion-eyebrow">A NEW LEVEL UNLOCKED</div>
-      <div class="promotion-medal" aria-hidden="true"><CookieIcon :tier="tierFromName(notice.tierName) || 'GOLD'" /></div>
-      <h2 id="promotion-title">쿠키 티어 승급!</h2>
-      <div class="promotion-tier">{{ notice.tierName }}</div>
-      <p id="promotion-description"><strong>{{ notice.nickname }}</strong>님이 <strong>{{ notice.tierName }}</strong>로 승급했습니다!</p>
-      <p class="promotion-cheer">차곡차곡 쌓은 실력, 드디어 빛나는 순간.<br>정말 축하합니다! 🎉</p>
-      <button ref="close" type="button" class="promotion-dismiss" aria-label="승급 알림 닫기" @click="dismiss">멋져요! 계속 공부하기 <span aria-hidden="true">→</span></button>
-      <small>12초 후 자동으로 닫혀요, Esc로 닫기</small>
-    </section>
-  </div>
+  <aside ref="card" :class="['promotion-card', { 'is-paused': paused }]" role="status" aria-live="polite" aria-atomic="true"
+    :style="{ '--tier-color': TIER_COLORS[tier] }"
+    @mouseenter="hovered = true" @mouseleave="hovered = false" @focusin="focused = true" @focusout="blur">
+    <div class="promotion-medal" aria-hidden="true">
+      <CookieIcon :tier="tier" />
+      <i v-for="i in SPARKS" :key="i" :style="{ '--i': i }" />
+    </div>
+    <div class="promotion-text">
+      <span class="promotion-label">티어 승급</span>
+      <strong class="promotion-tier">{{ notice.tierName }}</strong>
+      <p>{{ notice.nickname }}님이 새 등급에 올랐어요. 축하해요!</p>
+    </div>
+    <button type="button" class="promotion-close" aria-label="승급 알림 닫기" @click="close">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" /></svg>
+    </button>
+    <span class="promotion-timer" aria-hidden="true" />
+  </aside>
 </template>
