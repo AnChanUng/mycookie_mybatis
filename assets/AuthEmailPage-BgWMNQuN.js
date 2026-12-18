@@ -1,0 +1,1 @@
+import{rt as e}from"./index-D7nf78s7.js";var t=(e,t)=>e?.response?.data?.error||t;function n(t=`token`){let n=new URLSearchParams(window.location.search).get(t)||``;return e(()=>{n&&window.history.replaceState(window.history.state,``,window.location.pathname)}),n}export{n,t};

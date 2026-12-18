@@ -1,0 +1,1 @@
+import{_t as e,n as t,p as n,yt as r}from"./index-D7nf78s7.js";function i(){let i=r(t()?.token||``),a=n(()=>{i.value=t()?.token||``});return e(a),i}export{i as t};

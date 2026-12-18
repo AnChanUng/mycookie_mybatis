@@ -1,0 +1,1 @@
+var e=`/mycookie_mybatis/brand-cookie.svg`;export{e as t};

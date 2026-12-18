@@ -1,0 +1,1 @@
+import{Ct as e,U as t,X as n,ot as r,q as i}from"./index-D7nf78s7.js";import{r as a,t as o}from"./CodeTokens-BpPlPULG.js";var s={__name:`Code`,props:{code:{type:String,default:``},className:{type:String,default:`exam-code`}},setup(s){let c=s,l=t(()=>a(c.code));return(t,a)=>(r(),i(`pre`,{class:e(s.className)},[n(o,{tokens:l.value},null,8,[`tokens`])],2))}};export{s as t};

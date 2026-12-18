@@ -1,0 +1,1 @@
+var e=`마이쿠키 운영자`,t=`mycookie.dev@gmail.com`;export{e as n,t};

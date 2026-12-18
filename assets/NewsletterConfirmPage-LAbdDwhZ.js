@@ -1,0 +1,1 @@
+import{G as e,ot as t}from"./index-D7nf78s7.js";import{t as n}from"./NewsletterLinkPage-CrHlzpJD.js";var r={__name:`NewsletterConfirmPage`,setup(r){return(r,i)=>(t(),e(n,{param:`token`,path:`/newsletter/confirm`,title:`학습 메일 구독`,loading:`구독을 확인하는 중…`,done:`구독이 완료되었어요. 다음 평일 아침 8시 30분부터 학습 메일이 도착합니다(월~금).`,fallback:`구독을 확인하지 못했습니다.`}))}};export{r as default};

@@ -1,0 +1,1 @@
+import{G as e,St as t,ot as n}from"./index-D7nf78s7.js";import{c as r}from"./examQuestions-qJkCxRJT.js";import{t as i}from"./CompanyExam-CoGClAiD.js";var a={__name:`NcsPage`,setup(a){let o={to:`/aptitude`,label:`← NCS/인적성`};return(a,s)=>(n(),e(i,{company:t(r),back:o},null,8,[`company`]))}};export{a as default};

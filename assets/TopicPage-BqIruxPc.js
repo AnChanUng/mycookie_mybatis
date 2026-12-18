@@ -1,0 +1,1 @@
+import{G as e,St as t,ot as n}from"./index-D7nf78s7.js";import{t as r}from"./topicBank-Jgzi4C1f.js";import{t as i}from"./CompanyExam-CoGClAiD.js";var a={__name:`TopicPage`,setup(a){let o={to:`/exam`,label:`← 기업별 기출문제`};return(a,s)=>(n(),e(i,{company:t(r),back:o},null,8,[`company`]))}};export{a as default};
