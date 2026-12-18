@@ -41,6 +41,8 @@ public class ChatbotController {
     }
     private static final Pattern CITED_LINE = Pattern.compile("(.+?)\\s+\\[([1-9][0-9]?)\\]\\.?");
     private static final Pattern CITATION = Pattern.compile("(?m)\\s\\[[1-9][0-9]?\\]\\.?\\s*$");
+    private static final java.util.regex.Pattern OPENING_FENCE = java.util.regex.Pattern.compile("[ \\t]*(`{3,})[^`]*");   // 목록 안 펜스는 더 들여써지므로 들여쓰기 칸 수를 묻지 않는다
+    private static final java.util.regex.Pattern CLOSING_FENCE = java.util.regex.Pattern.compile("[ \\t]*(`{3,})\\s*");
     private static final String CODE_FENCE = "```";
     private static final Pattern LINE_CITATION = Pattern.compile("\\s+\\[[1-9][0-9]?\\](\\.?)\\s*$");
     @GetMapping("/status")
@@ -145,10 +147,27 @@ public class ChatbotController {
     // 사이트 기능, 정책 답은 지금처럼 모든 줄이 자료와 맞아야만 내보낸다.
     private Map<String,Object> unverified(GeminiClient.Intent intent, String answer, int remaining){
         if(intent!=GeminiClient.Intent.CS) return missingEvidence(remaining);
-        String plain=answer.lines().map(line->LINE_CITATION.matcher(line).replaceAll("$1"))
-            .collect(java.util.stream.Collectors.joining("\n")).strip();
+        String plain=stripCitations(answer);
         if(plain.isEmpty() || noEvidence(plain)) return csMissing(remaining);
         return Map.of("status","ANSWERED","answer",plain,"grounded",false,"sources",List.of(),"remainingToday",remaining);
+    }
+
+    // 줄 끝 인용 번호([1])를 뗀다. 코드 블록(```) 안의 줄은 items [1] 같은 코드일 수 있어 그대로 둔다
+    static String stripCitations(String answer){
+        var out=new StringBuilder();
+        int fence=0;   // 열린 코드 블록의 백틱 수(0이면 코드 밖)
+        for(String line:answer.lines().toList()){
+            // CommonMark 규칙: 여는 펜스는 백틱 3개 이상 뒤에 백틱 없는 언어 이름만 올 수 있고(```java),
+            // 닫는 펜스는 여는 펜스 이상 길이의 백틱만 있는 줄이다. ```java``` 같은 인라인 코드는 펜스가 아니다
+            var open=OPENING_FENCE.matcher(line);
+            var close=CLOSING_FENCE.matcher(line);
+            if(fence==0 && open.matches()) fence=open.group(1).length();
+            else if(fence>0 && close.matches() && close.group(1).length()>=fence) fence=0;
+            else if(fence==0) line=LINE_CITATION.matcher(line).replaceAll("$1");
+            if(out.length()>0) out.append('\n');
+            out.append(line);
+        }
+        return out.toString().strip();
     }
 
     private static boolean noEvidence(String answer){ return answer.replaceAll("[\\s.]","").equals("근거부족"); }
