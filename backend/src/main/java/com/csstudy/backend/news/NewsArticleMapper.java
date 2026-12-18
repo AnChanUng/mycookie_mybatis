@@ -5,6 +5,7 @@ import org.apache.ibatis.annotations.Param;
 import com.csstudy.backend.mapper.CrudMapper;
 
 import java.time.Instant;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
@@ -42,4 +43,11 @@ public interface NewsArticleMapper extends CrudMapper<NewsArticle, Long> {
 
     // 학습 메일의 오늘의 기술블로그: 구독자가 마지막으로 받은 글 다음에 수집된 최근 글 하나
     Optional<NewsArticle> findFirstByIdGreaterThanAndPublishedAtAfterOrderByIdAsc(@Param("id") long id, @Param("since") Instant since);
+
+    // 학습 메일의 실무 사례: 제목에 오늘 질문의 낱말이 들어간 기술블로그 글을 최근 것부터 limit개.
+    // 대소문자를 가려서 찾는다(ORM이 Platform 속 orm에 걸리지 않게)
+    List<NewsArticle> findBySourceKeyInAndTitleContaining(@Param("keys") Collection<String> keys, @Param("word") String word, @Param("limit") int limit);
+
+    // 학습 메일의 기업 소식: 기간 안에 올라온 뉴스룸 글을 최근 것부터 40개
+    List<NewsArticle> findTop40BySourceKeyInAndPublishedAtAfterOrderByPublishedAtDesc(@Param("keys") Collection<String> keys, @Param("since") Instant since);
 }

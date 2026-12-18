@@ -7,6 +7,7 @@ import com.csstudy.backend.entity.Question;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 @Mapper
 public interface QuestionMapper extends CrudMapper<Question, Long> {
@@ -46,4 +47,7 @@ public interface QuestionMapper extends CrudMapper<Question, Long> {
 
     // 과목별 학습한 문제 수(과목 이름, 수), 많은 순
     List<CategoryStudyCountRow> countStudiedByCategory();
+
+    // 학습 메일의 오늘의 질문을 사이트 문제 화면으로 잇는다(content 파일의 제목과 과목으로 찾는다)
+    Optional<Question> findFirstByTitleAndCategorySlug(@Param("title") String title, @Param("slug") String slug);
 }

@@ -127,4 +127,13 @@
         order by count(*) desc
     </select>
 
+
+    <select id="findFirstByTitleAndCategorySlug" resultMap="base">
+        select q.id, q.answer, q.category_id, q.content, q.created_at, q.difficulty, q.is_bookmarked, q.last_studied_at, q.study_count, q.tags, q.title, q.updated_at
+        from questions q
+        join categories c on c.id = q.category_id
+        where q.title = #{title} and c.slug = #{slug}
+        order by q.id
+        limit 1
+    </select>
 </mapper>

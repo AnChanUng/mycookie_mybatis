@@ -148,4 +148,20 @@
         limit 1
     </select>
 
+
+    <select id="findBySourceKeyInAndTitleContaining" resultMap="base">
+        select <include refid="columns"/> from news_articles
+        where source_key in <foreach collection="keys" item="k" open="(" separator="," close=")">#{k}</foreach>
+          and position(#{word} in title) &gt; 0
+        order by published_at desc, id desc
+        limit #{limit}
+    </select>
+
+    <select id="findTop40BySourceKeyInAndPublishedAtAfterOrderByPublishedAtDesc" resultMap="base">
+        select <include refid="columns"/> from news_articles
+        where source_key in <foreach collection="keys" item="k" open="(" separator="," close=")">#{k}</foreach>
+          and published_at &gt; #{since}
+        order by published_at desc, id desc
+        limit 40
+    </select>
 </mapper>
