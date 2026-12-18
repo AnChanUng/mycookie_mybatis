@@ -1,0 +1,6 @@
+/* 단독 배포: 전체 사이트로 가는 링크와 서버(AI) 기능 안내를 숨긴다. 녹음, 재생, 다운로드는 브라우저에서 그대로 동작한다 */
+.interview-standalone { max-width: 1280px; margin: 0 auto; padding: 24px 20px 64px; }
+.interview-standalone .notes-heading > a,
+.interview-standalone .ip-answer > a[href^="#/"],
+.interview-standalone .interview-audio > .audio-hint,
+.interview-standalone .interview-audio > button { display: none; }
