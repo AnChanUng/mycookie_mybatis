@@ -8,7 +8,6 @@ import { installUsageClicks } from '../usageInsights';
 import CookieAssistant from './CookieAssistant.vue';
 import StudyCount from './StudyCount.vue';
 import HeaderSearch from './HeaderSearch.vue';
-import RankWelcome from './RankWelcome.vue';
 import AutoAttend from './AutoAttend.vue';
 import MemberMenu from './MemberMenu.vue';
 import HeaderSubscribe from './HeaderSubscribe.vue';
@@ -185,6 +184,5 @@ watch(() => route.path, path => { track('view', path); }, { immediate: true });
   <SiteFooter v-if="!loginOnly && showFooter" />
 
   <PromotionAnnouncements v-if="!loginOnly" />
-  <RankWelcome v-if="!loginOnly" />
   <CookieAssistant v-if="chatbot?.enabled" :key="token" ref="assistant" :token="token" />
 </template>
