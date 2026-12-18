@@ -1,10 +1,10 @@
 <script setup>
 import { computed, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import { COMPANIES, EXAM_CATEGORIES, companyPath } from '../data/examQuestions';
+import { COMPANIES, EXAM_CATEGORIES, companyDescription, companyPath, companyTitle } from '../data/examQuestions';
 import { usePageMeta } from '../seo';
 import CompanyExam from './CompanyExam.vue';
-import { HUB_NAMES, companyDescription } from './exam/examUtil';
+import { HUB_NAMES } from './exam/examUtil';
 
 const route = useRoute();
 const router = useRouter();
@@ -16,7 +16,7 @@ const company = computed(() => {
 const ready = computed(() => !!company.value?.ready);
 // 같은 문제집이 여러 주소(/exam, /web, /cs 등)로 열려도 정규 주소는 메뉴가 쓰는 주소(companyPath) 하나로 모은다
 usePageMeta(() => (ready.value
-  ? { title: `${company.value.name} 필기 문제집`, description: companyDescription(company.value), path: companyPath(company.value) }
+  ? { title: companyTitle(company.value), description: companyDescription(company.value), path: companyPath(company.value) }
   : {}));
 // 없는 문제집이거나 아직 준비되지 않았으면 목록으로 돌려보낸다
 watch(ready, (ok) => { if (!ok) router.replace('/exam'); }, { immediate: true });

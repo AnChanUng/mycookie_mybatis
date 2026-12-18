@@ -5,6 +5,8 @@ import { WEB_ESSENTIALS, WEB_NOTE_SOURCES } from '../data/webEssentials';
 import { LEVELS, levelOf } from '../data/webEssentialLevels';
 import useNotesProgress from '../hooks/useNotesProgress';
 import NoteAnswer from '../components/NoteAnswer.vue';
+import { usePageMeta } from '../seo';
+import { questionDescription, questionTitle, webEssentialPath } from '../questionSeo';
 import './CsNotesPage.css';
 import './WebEssentialsPage.css';
 
@@ -37,12 +39,21 @@ const levelTabs = computed(() => LEVELS.map(l => {
 }));
 const levelName = id => LEVELS[levelOf(id) - 1].name;
 
-// 주소의 #이 가리키는 칸으로 옮긴다. 처음에는 화면이 그려진 뒤(onMounted), 그 뒤로는 #이 바뀔 때마다
-const scrollToHash = () => {
-  if (route.hash) document.getElementById(route.hash.slice(1))?.scrollIntoView({ block: 'start' });
+// 질문 주소(/web-essentials/:id)가 먼저이고, 예전 링크(#id)와 주제 목차(#web-topic-n)도 그대로 연다
+const target = computed(() => route.params.id || route.hash.slice(1));
+const selected = computed(() => entries.find(entry => entry.id === target.value));
+usePageMeta(() => (selected.value ? {
+  title: questionTitle(selected.value.title, '웹 필수지식'),
+  description: questionDescription(selected.value.answerMarkdown || selected.value.answer),
+  path: webEssentialPath(selected.value.id),
+} : {}));
+
+// 주소가 가리키는 칸으로 옮긴다. 처음에는 화면이 그려진 뒤(onMounted), 그 뒤로는 주소가 바뀔 때마다
+const scrollToTarget = () => {
+  if (target.value) document.getElementById(target.value)?.scrollIntoView({ block: 'start' });
 };
-onMounted(scrollToHash);
-watch(() => route.hash, scrollToHash, { flush: 'post' });
+onMounted(scrollToTarget);
+watch(target, scrollToTarget, { flush: 'post' });
 
 const STATUS_TEXT = {
   guest: '학습 완료 기록은 로그인 후 계정에 저장됩니다.', loading: '계정 기록을 불러오는 중…',
@@ -73,7 +84,7 @@ const statusText = computed(() => STATUS_TEXT[status.value]);
           <RouterLink class="web-toc-topic" :to="`/web-essentials#${section.id}`" :aria-current="route.hash === `#${section.id}` ? 'location' : undefined">{{ section.title }}<small>{{ section.items.length }}</small></RouterLink>
           <ul>
             <li v-for="entry in section.items" :key="entry.id">
-              <RouterLink :to="`/web-essentials#${entry.id}`" :class="isDone(entry.id) ? 'is-done' : ''" :aria-current="route.hash === `#${entry.id}` ? 'location' : undefined">
+              <RouterLink :to="webEssentialPath(entry.id)" :class="isDone(entry.id) ? 'is-done' : ''" :aria-current="target === entry.id ? 'location' : undefined">
                 <span>{{ isDone(entry.id) ? '✓' : numbers.get(entry.id) }}</span>{{ entry.title }}
               </RouterLink>
             </li>

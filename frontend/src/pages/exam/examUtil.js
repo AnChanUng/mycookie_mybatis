@@ -42,8 +42,3 @@ export const KINDS = {
   mixed: '복기 + 예상 혼합',
 };
 
-// 검색 결과와 공유 미리보기에 쓸 한두 문장 설명(약 120자)
-export function companyDescription(company) {
-  const text = `${company.name} 필기 대비 문제집. ${company.meta || ''}. ${company.lede || ''}`.replace(/\s*·\s*/g, ', ').replace(/\s+/g, ' ').trim();
-  return text.length > 120 ? `${text.slice(0, 119)}…` : text;
-}

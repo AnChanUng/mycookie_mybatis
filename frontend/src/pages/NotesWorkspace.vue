@@ -4,6 +4,8 @@ import { RouterLink, useRoute, useRouter } from 'vue-router';
 import { CS_NOTES, NOTE_SOURCES } from '../data/csNotes';
 import useNotesProgress from '../hooks/useNotesProgress';
 import NoteAnswer from '../components/NoteAnswer.vue';
+import { usePageMeta } from '../seo';
+import { notePath, questionDescription, questionTitle } from '../questionSeo';
 import './CsNotesPage.css';
 
 const entries = CS_NOTES.flatMap(s => s.items.map(e => ({ ...e, subject: s.title, section: s.id })));
@@ -18,7 +20,8 @@ const STATUS_TEXT = {
 const props = defineProps({ user: { type: Object, default: null } });
 const route = useRoute();
 const router = useRouter();
-const path = route.path;
+// 이 화면(/notes, /notes/:id)에 있는지. 다른 화면으로 떠나는 중에 바뀐 주소를 이 화면 것으로 읽지 않게 한다
+const onPage = () => route.path === '/notes' || route.path.startsWith('/notes/');
 const subject = ref('');
 const query = ref('');
 const hideDone = ref(false);
@@ -26,7 +29,14 @@ const opened = ref({});
 const { data, status, toggle, retry, disabled } = useNotesProgress(props.user);
 
 const isDone = id => !!data.value[id]?.done;
-const selected = computed(() => entries.find(e => e.id === route.hash.slice(1)));
+// 질문 주소(/notes/:id)가 먼저이고, 예전 링크(/notes#id)도 그대로 연다
+const selectedId = computed(() => (onPage() ? (route.params.id || route.hash.slice(1)) : ''));
+const selected = computed(() => entries.find(e => e.id === selectedId.value));
+usePageMeta(() => (selected.value ? {
+  title: questionTitle(selected.value.title, selected.value.subject),
+  description: questionDescription(selected.value.answerMarkdown || selected.value.answer),
+  path: notePath(selected.value.id),
+} : {}));
 const completed = computed(() => entries.filter(e => isDone(e.id)).length);
 const visible = computed(() => {
   const word = query.value.trim().toLowerCase();
@@ -40,13 +50,13 @@ const statusText = computed(() => STATUS_TEXT[status.value]);
 
 const scrollTo = id => document.getElementById(id)?.scrollIntoView({ block: 'start' });
 function choose(id) {
-  router.replace(`/notes#${id}`);
+  router.replace(notePath(id));
   scrollTo(id);
 }
-// 주소의 #이 가리키는 문답으로 내려간다(처음 그린 뒤, 그리고 #이 바뀔 때마다)
-const scrollToHash = () => { if (route.path === path && route.hash) scrollTo(route.hash.slice(1)); };
-onMounted(scrollToHash);
-watch(() => route.hash, scrollToHash, { flush: 'post' });
+// 주소가 가리키는 문답으로 내려간다(처음 그린 뒤, 그리고 주소가 바뀔 때마다)
+const scrollToSelected = () => { if (selectedId.value) scrollTo(selectedId.value); };
+onMounted(scrollToSelected);
+watch(selectedId, scrollToSelected, { flush: 'post' });
 
 // 체크는 기록(data)을 따른다. 기록이 바뀌지 않았으면 칸을 원래대로 돌려놓는다
 function check(event, id) {

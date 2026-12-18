@@ -52,11 +52,11 @@ const siteRoutes = [
       { path: 'interview', component: () => import('../pages/InterviewPracticePage.vue') },
       { path: 'technical-interview', redirect: moved('/cs') },
       { path: 'ai-interview', redirect: moved('/') },
-      { path: 'notes', component: () => import('../pages/CsNotesPage.vue') },
+      { path: 'notes/:id?', component: () => import('../pages/CsNotesPage.vue') },
       // 예전 기업 소식은 기술블로그 화면의 뉴스룸으로 합쳤다. 회사 고르기(?company=)는 그대로 넘긴다
       // beforeEnter가 항상 다른 주소로 보내므로 component는 쓰이지 않는다(라우트 정의에 꼭 있어야 해서 둔다)
       { path: 'news', beforeEnter: newsRedirect, component: () => import('../pages/NotFoundPage.vue') },
-      { path: 'web-essentials', component: () => import('../pages/WebEssentialsPage.vue') },
+      { path: 'web-essentials/:id?', component: () => import('../pages/WebEssentialsPage.vue') },
       { path: 'notes/web-essentials', redirect: to => ({ path: '/web-essentials', query: to.query, hash: to.hash }) },
       { path: 'web', component: () => import('../pages/WebPage.vue') },
       { path: 'tech-blogs', component: () => import('../pages/TechBlogsPage.vue') },
@@ -127,6 +127,8 @@ const router = createRouter({
   scrollBehavior(to, from, saved) {
     if (saved) return { ...saved, behavior: 'instant' };
     if (to.hash || to.path === from.path) return false;
+    // 질문 주소(/notes/:id, /web-essentials/:id)는 화면이 그 질문으로 직접 내려가므로 맨 위로 올리지 않는다
+    if (to.params.id && /^\/(notes|web-essentials)\//.test(to.path)) return false;
     // html에 scroll-behavior: smooth가 걸려 있어, 부드럽게 올라가다 새 화면이 그려지며 멈추지 않게 바로 옮긴다
     return { top: 0, left: 0, behavior: 'instant' };
   },
